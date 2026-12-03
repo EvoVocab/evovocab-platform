@@ -1,6 +1,7 @@
 import type { ErrorResponseDto } from '@evovocab/shared-api';
 import { MutationCache, QueryClient } from '@tanstack/react-query';
-import { HttpStatusCode, isAxiosError } from 'axios';
+import { AxiosError, HttpStatusCode, isAxiosError } from 'axios';
+import { toast } from 'sonner';
 
 const queryClient = new QueryClient({
   mutationCache: new MutationCache({
@@ -14,6 +15,20 @@ const queryClient = new QueryClient({
       if (isAxiosError<ErrorResponseDto>(error)) {
         const responseData = error.response?.data;
         const statusCode = error.response?.status;
+
+        if (error.code === AxiosError.ERR_NETWORK) {
+          toast.error('Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng của bạn.');
+          return;
+        }
+
+        if (error.code === AxiosError.ETIMEDOUT) {
+          toast.error('Kết nối quá hạn. Máy chủ phản hồi quá chậm.');
+          return;
+        }
+
+        if (statusCode === HttpStatusCode.InternalServerError) {
+          toast.error(responseData?.detail || 'Đã xảy ra lỗi. Vui lòng thử lại sau.');
+        }
 
         if (statusCode === HttpStatusCode.UnprocessableEntity) {
           const errors = responseData?.errors;
