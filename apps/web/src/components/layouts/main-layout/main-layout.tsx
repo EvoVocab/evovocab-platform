@@ -1,4 +1,4 @@
-import { Button, ModeToggle, BrandIcon, BrandName } from '@evovocab/ui';
+import { Button, ModeToggle, BrandIcon, BrandName, buttonVariants } from '@evovocab/ui';
 import { isProduction } from '@evovocab/shared-utils';
 import { Link, useMatchRoute } from '@tanstack/react-router';
 import { cn } from 'cn';
@@ -34,12 +34,15 @@ const MainLayout = ({ children }: MainLayoutProps) => {
 
         <div className="flex items-center gap-2">
           {showRegister && (
-            <Button
-              className="sm:block sm:h-10 sm:px-3 sm:text-sm lg:h-11 lg:px-8 lg:text-base"
-              size="sm"
+            <Link
+              to="/register"
+              className={cn(
+                buttonVariants({ size: 'sm' }),
+                'sm:inline-flex sm:h-10 sm:px-3 sm:text-sm lg:h-11 lg:px-8 lg:text-base',
+              )}
             >
-              <Link to="/register">Đăng ký</Link>
-            </Button>
+              Đăng ký
+            </Link>
           )}
           <ModeToggle />
         </div>
