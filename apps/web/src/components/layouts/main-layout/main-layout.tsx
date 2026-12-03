@@ -30,6 +30,13 @@ const MainLayout = ({ children }: MainLayoutProps) => {
           >
             <Link to="/playground">Playground</Link>
           </Button>
+          <Button
+            className="sm:h-10 sm:px-3 sm:text-sm lg:h-11 lg:px-8 lg:text-base"
+            size="sm"
+            variant="link"
+          >
+            <Link to="/test">Thử nghiệm</Link>
+          </Button>
         </div>
 
         <div className="flex items-center gap-2">
