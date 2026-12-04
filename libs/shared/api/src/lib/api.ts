@@ -47,10 +47,10 @@ export interface ApiResponseDtoTask {
     'data'?: Task;
     'timestamp'?: number;
 }
-export interface ApiResponseDtoVocabularyDetail {
+export interface ApiResponseDtoVocabulary {
     'status'?: number;
     'message'?: string;
-    'data'?: VocabularyDetail;
+    'data'?: Vocabulary;
     'timestamp'?: number;
 }
 export interface ApiResponseDtoVoid {
@@ -97,7 +97,6 @@ export interface UpdateTaskRequest {
 }
 export interface Vocabulary {
     'id'?: number;
-    'wordFamily'?: WordFamily;
     'word'?: string;
     'meaningVi'?: string;
     'definitionEn'?: string;
@@ -107,22 +106,6 @@ export interface Vocabulary {
     'exampleEn'?: string;
     'exampleVi'?: string;
     'cefrLevel'?: string;
-}
-export interface VocabularyDetail {
-    'id'?: number;
-    'word'?: string;
-    'meaningVi'?: string;
-    'definitionEn'?: string;
-    'partOfSpeech'?: string;
-    'ipaUk'?: string;
-    'ipaUs'?: string;
-    'exampleEn'?: string;
-    'exampleVi'?: string;
-    'cefrLevel'?: string;
-}
-export interface WordFamily {
-    'id'?: number;
-    'rootWord'?: string;
 }
 
 /**
@@ -1044,15 +1027,15 @@ export const VocabularyControllerApiAxiosParamCreator = function (configuration?
         },
         /**
          * 
-         * @param {number} vocabId 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findWordFamily: async (vocabId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'vocabId' is not null or undefined
-            assertParamExists('findWordFamily', 'vocabId', vocabId)
-            const localVarPath = `/v1/vocabs/word_families/{vocab_id}`
-                .replace('{vocab_id}', encodeURIComponent(String(vocabId)));
+        findWordFamily: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('findWordFamily', 'id', id)
+            const localVarPath = `/v1/vocabs/members/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1131,7 +1114,7 @@ export const VocabularyControllerApiFp = function(configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async findById(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoVocabularyDetail>> {
+        async findById(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoVocabulary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.findById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.findById']?.[localVarOperationServerIndex]?.url;
@@ -1139,12 +1122,12 @@ export const VocabularyControllerApiFp = function(configuration?: Configuration)
         },
         /**
          * 
-         * @param {number} vocabId 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async findWordFamily(vocabId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListVocabulary>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.findWordFamily(vocabId, options);
+        async findWordFamily(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListVocabulary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.findWordFamily(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.findWordFamily']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1177,17 +1160,17 @@ export const VocabularyControllerApiFactory = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findById(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoVocabularyDetail> {
+        findById(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoVocabulary> {
             return localVarFp.findById(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {number} vocabId 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findWordFamily(vocabId: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListVocabulary> {
-            return localVarFp.findWordFamily(vocabId, options).then((request) => request(axios, basePath));
+        findWordFamily(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListVocabulary> {
+            return localVarFp.findWordFamily(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1218,12 +1201,12 @@ export class VocabularyControllerApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} vocabId 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public findWordFamily(vocabId: number, options?: RawAxiosRequestConfig) {
-        return VocabularyControllerApiFp(this.configuration).findWordFamily(vocabId, options).then((request) => request(this.axios, this.basePath));
+    public findWordFamily(id: number, options?: RawAxiosRequestConfig) {
+        return VocabularyControllerApiFp(this.configuration).findWordFamily(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

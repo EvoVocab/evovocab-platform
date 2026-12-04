@@ -7,7 +7,7 @@ docs/ApiResponseDtoListTask.md
 docs/ApiResponseDtoListVocabulary.md
 docs/ApiResponseDtoRegisterResponse.md
 docs/ApiResponseDtoTask.md
-docs/ApiResponseDtoVocabularyDetail.md
+docs/ApiResponseDtoVocabulary.md
 docs/ApiResponseDtoVoid.md
 docs/AuthControllerApi.md
 docs/CreateTaskRequest.md
@@ -20,6 +20,4 @@ docs/TaskControllerApi.md
 docs/UpdateTaskRequest.md
 docs/Vocabulary.md
 docs/VocabularyControllerApi.md
-docs/VocabularyDetail.md
-docs/WordFamily.md
 index.ts

@@ -5,11 +5,11 @@ All URIs are relative to *http://localhost:5000/api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**findById**](#findbyid) | **GET** /v1/vocabs/{id} | |
-|[**findWordFamily**](#findwordfamily) | **GET** /v1/vocabs/word_families/{vocab_id} | |
+|[**findWordFamily**](#findwordfamily) | **GET** /v1/vocabs/members/{id} | |
 |[**search**](#search) | **GET** /v1/vocabs/search | |
 
 # **findById**
-> ApiResponseDtoVocabularyDetail findById()
+> ApiResponseDtoVocabulary findById()
 
 
 ### Example
@@ -39,7 +39,7 @@ const { status, data } = await apiInstance.findById(
 
 ### Return type
 
-**ApiResponseDtoVocabularyDetail**
+**ApiResponseDtoVocabulary**
 
 ### Authorization
 
@@ -73,10 +73,10 @@ import {
 const configuration = new Configuration();
 const apiInstance = new VocabularyControllerApi(configuration);
 
-let vocabId: number; // (default to undefined)
+let id: number; // (default to undefined)
 
 const { status, data } = await apiInstance.findWordFamily(
-    vocabId
+    id
 );
 ```
 
@@ -84,7 +84,7 @@ const { status, data } = await apiInstance.findWordFamily(
 
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
-| **vocabId** | [**number**] |  | defaults to undefined|
+| **id** | [**number**] |  | defaults to undefined|
 
 
 ### Return type

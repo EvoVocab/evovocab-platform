@@ -6,7 +6,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **number** |  | [optional] [default to undefined]
-**wordFamily** | [**WordFamily**](WordFamily.md) |  | [optional] [default to undefined]
 **word** | **string** |  | [optional] [default to undefined]
 **meaningVi** | **string** |  | [optional] [default to undefined]
 **definitionEn** | **string** |  | [optional] [default to undefined]
@@ -24,7 +23,6 @@ import { Vocabulary } from './api';
 
 const instance: Vocabulary = {
     id,
-    wordFamily,
     word,
     meaningVi,
     definitionEn,
