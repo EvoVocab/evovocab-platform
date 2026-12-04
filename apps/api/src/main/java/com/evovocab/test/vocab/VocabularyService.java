@@ -20,12 +20,8 @@ public class VocabularyService {
         return foundVocabulary.isPresent() ? VocabularyDetail.fromEntity(foundVocabulary.get()) : null;
     }
 
-    public WordFamily findWordFamilyByVocabularyId(Integer id) {
-        Optional<VocabularyEntity> foundVocabulary = repository.findByIdAndDeletedAtIsNull(id);
-        if (!foundVocabulary.isPresent()) return null;
-        VocabularyEntity vocabulary = foundVocabulary.get();
-
-        return WordFamily.fromEntity(vocabulary.getWordFamily());
+    public List<Vocabulary> findAllFamilyMemebers(Integer id) {
+        return repository.findAllFamilyMemebers(id).stream().map(Vocabulary::fromEntity).toList();
     }
 
     public List<Vocabulary> search(String keyword, Integer limit) {
@@ -36,7 +32,7 @@ public class VocabularyService {
         }
 
         return repository
-            .findByDeletedAtIsNullAndWordStartingWithIgnoreCaseOrderByWordAsc(keyword, PageRequest.of(0, limit))
+            .searchByWordPrefix(keyword, PageRequest.of(0, limit))
             .stream()
             .map(Vocabulary::fromEntity)
             .toList();

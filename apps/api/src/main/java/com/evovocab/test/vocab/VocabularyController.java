@@ -14,21 +14,21 @@ public class VocabularyController {
 
     private final VocabularyService service;
 
-    @GetMapping("/v1/vocabularies/search")
+    @GetMapping("/v1/vocabs/search")
     public ApiResponseDto<List<Vocabulary>> search(
         @RequestParam String keyword,
         @RequestParam(required = false) Integer limit
     ) {
-        return ApiResponseDto.success(service.search(keyword, limit), "Tra cứu thành công");
+        return ApiResponseDto.success(service.search(keyword, limit));
     }
 
-    @GetMapping("/v1/vocabularies/{id}")
+    @GetMapping("/v1/vocabs/{id}")
     public ApiResponseDto<VocabularyDetail> findById(@PathVariable Integer id) {
-        return ApiResponseDto.success(service.findDetailedVocabularyById(id), "Xem chi tiết từ vựng");
+        return ApiResponseDto.success(service.findDetailedVocabularyById(id));
     }
 
-    @GetMapping("/v1/vocabularies/word_families/{vocab_id}")
-    public ApiResponseDto<WordFamily> findWordFamily(@PathVariable("vocab_id") Integer vocabularyId) {
-        return ApiResponseDto.success(service.findWordFamilyByVocabularyId(vocabularyId), null);
+    @GetMapping("/v1/vocabs/word_families/{vocab_id}")
+    public ApiResponseDto<List<Vocabulary>> findWordFamily(@PathVariable("vocab_id") Integer vocabularyId) {
+        return ApiResponseDto.success(service.findAllFamilyMemebers(vocabularyId));
     }
 }
