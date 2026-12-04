@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import tailwindcss from '@tailwindcss/vite';
 import { ValidateEnv } from '@julr/vite-plugin-validate-env';
+import del from 'rollup-plugin-delete';
+import { resolve } from 'node:path';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '') as unknown as ImportMetaEnv;
@@ -33,6 +35,11 @@ export default defineConfig(({ mode }) => {
       ValidateEnv({
         configFile: './src/config/env',
       }),
+      isProduction &&
+        del({
+          targets: [resolve(import.meta.dirname, 'dist/assets/vocab-*.json')],
+          hook: 'closeBundle',
+        }),
     ],
     // Uncomment this if you are using workers.
     // worker: {

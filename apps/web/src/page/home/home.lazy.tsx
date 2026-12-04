@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrandLogoBackgroundWhite } from '@evovocab/ui';
 import { useActuatorHealth } from '@/features/actuator/hooks/use-actuator-health';
+import { VocabSearchBox } from '@/features/vocab/components/vocab-search-box';
 
 function Home() {
   const { data } = useActuatorHealth();
@@ -22,6 +23,7 @@ function Home() {
           Tra cứu từ vựng nhanh, hiểu sâu ngữ cảnh và lưu trữ lộ trình ghi nhớ của riêng bạn.
         </p>
       </div>
+      <VocabSearchBox />
     </div>
   );
 }
