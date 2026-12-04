@@ -224,6 +224,107 @@
         }
       }
     },
+    "/v1/vocabularies/{id}": {
+      "get": {
+        "tags": [
+          "vocabulary-controller"
+        ],
+        "operationId": "findById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDtoVocabularyDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vocabularies/word_families/{vocab_id}": {
+      "get": {
+        "tags": [
+          "vocabulary-controller"
+        ],
+        "operationId": "findWordFamily",
+        "parameters": [
+          {
+            "name": "vocab_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDtoWordFamily"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vocabularies/search": {
+      "get": {
+        "tags": [
+          "vocabulary-controller"
+        ],
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseDtoListVocabulary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/actuator": {
       "get": {
         "tags": [
@@ -649,6 +750,153 @@
         "type": "object",
         "properties": {
           "email": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiResponseDtoVocabularyDetail": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/VocabularyDetail"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "VocabularyDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "word": {
+            "type": "string"
+          },
+          "meaningVi": {
+            "type": "string"
+          },
+          "definitionEn": {
+            "type": "string"
+          },
+          "partOfSpeech": {
+            "type": "string"
+          },
+          "ipaUk": {
+            "type": "string"
+          },
+          "ipaUs": {
+            "type": "string"
+          },
+          "exampleEn": {
+            "type": "string"
+          },
+          "exampleVi": {
+            "type": "string"
+          },
+          "cefrLevel": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiResponseDtoWordFamily": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/WordFamily"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "WordFamily": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rootWord": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiResponseDtoListVocabulary": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vocabulary"
+            }
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Vocabulary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wordFamily": {
+            "$ref": "#/components/schemas/WordFamily"
+          },
+          "word": {
+            "type": "string"
+          },
+          "meaningVi": {
+            "type": "string"
+          },
+          "definitionEn": {
+            "type": "string"
+          },
+          "partOfSpeech": {
+            "type": "string"
+          },
+          "ipaUk": {
+            "type": "string"
+          },
+          "ipaUs": {
+            "type": "string"
+          },
+          "exampleEn": {
+            "type": "string"
+          },
+          "exampleVi": {
+            "type": "string"
+          },
+          "cefrLevel": {
             "type": "string"
           }
         }
