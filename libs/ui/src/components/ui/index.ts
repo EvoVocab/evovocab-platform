@@ -13,3 +13,4 @@ export * from './field';
 export * from './input-group';
 export * from './separator';
 export * from './tooltip';
+export * from './sheet';
