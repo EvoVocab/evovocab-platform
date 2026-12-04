@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record Vocabulary(
     Integer id,
-    WordFamily wordFamily,
     String word,
     String meaningVi,
     String definitionEn,
@@ -19,7 +18,6 @@ public record Vocabulary(
     public static Vocabulary fromEntity(VocabularyEntity entity) {
         return new Vocabulary(
             entity.getId(),
-            entity.getWordFamily() == null ? null : WordFamily.fromEntity(entity.getWordFamily()),
             entity.getWord(),
             entity.getMeaningVi(),
             entity.getDefinitionEn(),

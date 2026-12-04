@@ -14,10 +14,10 @@ public class VocabularyService {
     private final int MIN_SIZE_SUGESSIONS = 5;
     private final VocabularyRepository repository;
 
-    public VocabularyDetail findDetailedVocabularyById(Integer id) {
+    public Vocabulary findDetailedVocabularyById(Integer id) {
         Optional<VocabularyEntity> foundVocabulary = repository.findByIdAndDeletedAtIsNull(id);
 
-        return foundVocabulary.isPresent() ? VocabularyDetail.fromEntity(foundVocabulary.get()) : null;
+        return foundVocabulary.isPresent() ? Vocabulary.fromEntity(foundVocabulary.get()) : null;
     }
 
     public List<Vocabulary> findAllFamilyMemebers(Integer id) {

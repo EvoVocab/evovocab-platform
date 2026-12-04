@@ -23,12 +23,12 @@ public class VocabularyController {
     }
 
     @GetMapping("/v1/vocabs/{id}")
-    public ApiResponseDto<VocabularyDetail> findById(@PathVariable Integer id) {
+    public ApiResponseDto<Vocabulary> findById(@PathVariable Integer id) {
         return ApiResponseDto.success(service.findDetailedVocabularyById(id));
     }
 
-    @GetMapping("/v1/vocabs/word_families/{vocab_id}")
-    public ApiResponseDto<List<Vocabulary>> findWordFamily(@PathVariable("vocab_id") Integer vocabularyId) {
+    @GetMapping("/v1/vocabs/members/{id}")
+    public ApiResponseDto<List<Vocabulary>> findWordFamily(@PathVariable("id") Integer vocabularyId) {
         return ApiResponseDto.success(service.findAllFamilyMemebers(vocabularyId));
     }
 }
