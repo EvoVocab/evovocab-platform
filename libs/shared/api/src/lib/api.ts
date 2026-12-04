@@ -59,12 +59,6 @@ export interface ApiResponseDtoVoid {
     'data'?: any;
     'timestamp'?: number;
 }
-export interface ApiResponseDtoWordFamily {
-    'status'?: number;
-    'message'?: string;
-    'data'?: WordFamily;
-    'timestamp'?: number;
-}
 export interface CreateTaskRequest {
     'title': string;
     'description'?: string;
@@ -1024,7 +1018,7 @@ export const VocabularyControllerApiAxiosParamCreator = function (configuration?
         findById: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('findById', 'id', id)
-            const localVarPath = `/v1/vocabularies/{id}`
+            const localVarPath = `/v1/vocabs/{id}`
                 .replace('{id}', encodeURIComponent(String(id)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1057,7 +1051,7 @@ export const VocabularyControllerApiAxiosParamCreator = function (configuration?
         findWordFamily: async (vocabId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'vocabId' is not null or undefined
             assertParamExists('findWordFamily', 'vocabId', vocabId)
-            const localVarPath = `/v1/vocabularies/word_families/{vocab_id}`
+            const localVarPath = `/v1/vocabs/word_families/{vocab_id}`
                 .replace('{vocab_id}', encodeURIComponent(String(vocabId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1091,7 +1085,7 @@ export const VocabularyControllerApiAxiosParamCreator = function (configuration?
         search: async (keyword: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'keyword' is not null or undefined
             assertParamExists('search', 'keyword', keyword)
-            const localVarPath = `/v1/vocabularies/search`;
+            const localVarPath = `/v1/vocabs/search`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -1149,7 +1143,7 @@ export const VocabularyControllerApiFp = function(configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async findWordFamily(vocabId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoWordFamily>> {
+        async findWordFamily(vocabId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListVocabulary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.findWordFamily(vocabId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.findWordFamily']?.[localVarOperationServerIndex]?.url;
@@ -1192,7 +1186,7 @@ export const VocabularyControllerApiFactory = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findWordFamily(vocabId: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoWordFamily> {
+        findWordFamily(vocabId: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListVocabulary> {
             return localVarFp.findWordFamily(vocabId, options).then((request) => request(axios, basePath));
         },
         /**

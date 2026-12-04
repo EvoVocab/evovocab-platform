@@ -9,7 +9,6 @@ docs/ApiResponseDtoRegisterResponse.md
 docs/ApiResponseDtoTask.md
 docs/ApiResponseDtoVocabularyDetail.md
 docs/ApiResponseDtoVoid.md
-docs/ApiResponseDtoWordFamily.md
 docs/AuthControllerApi.md
 docs/CreateTaskRequest.md
 docs/ErrorResponseDto.md

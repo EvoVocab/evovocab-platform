@@ -4,9 +4,9 @@ All URIs are relative to *http://localhost:5000/api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**findById**](#findbyid) | **GET** /v1/vocabularies/{id} | |
-|[**findWordFamily**](#findwordfamily) | **GET** /v1/vocabularies/word_families/{vocab_id} | |
-|[**search**](#search) | **GET** /v1/vocabularies/search | |
+|[**findById**](#findbyid) | **GET** /v1/vocabs/{id} | |
+|[**findWordFamily**](#findwordfamily) | **GET** /v1/vocabs/word_families/{vocab_id} | |
+|[**search**](#search) | **GET** /v1/vocabs/search | |
 
 # **findById**
 > ApiResponseDtoVocabularyDetail findById()
@@ -59,7 +59,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **findWordFamily**
-> ApiResponseDtoWordFamily findWordFamily()
+> ApiResponseDtoListVocabulary findWordFamily()
 
 
 ### Example
@@ -89,7 +89,7 @@ const { status, data } = await apiInstance.findWordFamily(
 
 ### Return type
 
-**ApiResponseDtoWordFamily**
+**ApiResponseDtoListVocabulary**
 
 ### Authorization
 

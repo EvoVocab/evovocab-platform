@@ -224,7 +224,7 @@
         }
       }
     },
-    "/v1/vocabularies/{id}": {
+    "/v1/vocabs/{id}": {
       "get": {
         "tags": [
           "vocabulary-controller"
@@ -255,7 +255,7 @@
         }
       }
     },
-    "/v1/vocabularies/word_families/{vocab_id}": {
+    "/v1/vocabs/word_families/{vocab_id}": {
       "get": {
         "tags": [
           "vocabulary-controller"
@@ -278,7 +278,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoWordFamily"
+                  "$ref": "#/components/schemas/ApiResponseDtoListVocabulary"
                 }
               }
             }
@@ -286,7 +286,7 @@
         }
       }
     },
-    "/v1/vocabularies/search": {
+    "/v1/vocabs/search": {
       "get": {
         "tags": [
           "vocabulary-controller"
@@ -809,37 +809,6 @@
           }
         }
       },
-      "ApiResponseDtoWordFamily": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "message": {
-            "type": "string"
-          },
-          "data": {
-            "$ref": "#/components/schemas/WordFamily"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64"
-          }
-        }
-      },
-      "WordFamily": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "rootWord": {
-            "type": "string"
-          }
-        }
-      },
       "ApiResponseDtoListVocabulary": {
         "type": "object",
         "properties": {
@@ -897,6 +866,18 @@
             "type": "string"
           },
           "cefrLevel": {
+            "type": "string"
+          }
+        }
+      },
+      "WordFamily": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rootWord": {
             "type": "string"
           }
         }
