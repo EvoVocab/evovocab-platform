@@ -92,6 +92,11 @@ async function translateTexts(client, texts) {
   return response.body.value.map((item) => item.translations?.[0]?.text?.trim() || '');
 }
 
+function formatCapitalText(str) {
+  const trimmed = str?.trim() ?? '';
+  return trimmed ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase() : '';
+}
+
 async function translateWord(client, wordOrWords) {
   const isBatch = Array.isArray(wordOrWords);
   const translations = await translateTexts(client, isBatch ? wordOrWords : [wordOrWords]);
@@ -115,6 +120,7 @@ module.exports = {
   createTranslator,
   translateWord,
   translateSentence,
+  formatCapitalText,
   clean,
   buildInsert,
 };

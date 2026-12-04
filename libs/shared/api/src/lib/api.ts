@@ -29,6 +29,12 @@ export interface ApiResponseDtoListTask {
     'data'?: Array<Task>;
     'timestamp'?: number;
 }
+export interface ApiResponseDtoListVocabulary {
+    'status'?: number;
+    'message'?: string;
+    'data'?: Array<Vocabulary>;
+    'timestamp'?: number;
+}
 export interface ApiResponseDtoRegisterResponse {
     'status'?: number;
     'message'?: string;
@@ -39,6 +45,12 @@ export interface ApiResponseDtoTask {
     'status'?: number;
     'message'?: string;
     'data'?: Task;
+    'timestamp'?: number;
+}
+export interface ApiResponseDtoVocabulary {
+    'status'?: number;
+    'message'?: string;
+    'data'?: Vocabulary;
     'timestamp'?: number;
 }
 export interface ApiResponseDtoVoid {
@@ -82,6 +94,18 @@ export interface UpdateTaskRequest {
     'title': string;
     'description'?: string;
     'isCompleted': boolean;
+}
+export interface Vocabulary {
+    'id'?: number;
+    'word'?: string;
+    'meaningVi'?: string;
+    'definitionEn'?: string;
+    'partOfSpeech'?: string;
+    'ipaUk'?: string;
+    'ipaUs'?: string;
+    'exampleEn'?: string;
+    'exampleVi'?: string;
+    'cefrLevel'?: string;
 }
 
 /**
@@ -958,6 +982,242 @@ export class TaskControllerApi extends BaseAPI {
      */
     public update(id: number, updateTaskRequest: UpdateTaskRequest, options?: RawAxiosRequestConfig) {
         return TaskControllerApiFp(this.configuration).update(id, updateTaskRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * VocabularyControllerApi - axios parameter creator
+ */
+export const VocabularyControllerApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        findById: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('findById', 'id', id)
+            const localVarPath = `/v1/vocabs/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        findWordFamily: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('findWordFamily', 'id', id)
+            const localVarPath = `/v1/vocabs/members/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} keyword 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        search: async (keyword: string, limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'keyword' is not null or undefined
+            assertParamExists('search', 'keyword', keyword)
+            const localVarPath = `/v1/vocabs/search`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * VocabularyControllerApi - functional programming interface
+ */
+export const VocabularyControllerApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = VocabularyControllerApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async findById(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoVocabulary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.findById(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.findById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async findWordFamily(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListVocabulary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.findWordFamily(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.findWordFamily']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} keyword 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async search(keyword: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListVocabulary>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.search(keyword, limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.search']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * VocabularyControllerApi - factory interface
+ */
+export const VocabularyControllerApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = VocabularyControllerApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        findById(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoVocabulary> {
+            return localVarFp.findById(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        findWordFamily(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListVocabulary> {
+            return localVarFp.findWordFamily(id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} keyword 
+         * @param {number} [limit] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        search(keyword: string, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListVocabulary> {
+            return localVarFp.search(keyword, limit, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * VocabularyControllerApi - object-oriented interface
+ */
+export class VocabularyControllerApi extends BaseAPI {
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public findById(id: number, options?: RawAxiosRequestConfig) {
+        return VocabularyControllerApiFp(this.configuration).findById(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public findWordFamily(id: number, options?: RawAxiosRequestConfig) {
+        return VocabularyControllerApiFp(this.configuration).findWordFamily(id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} keyword 
+     * @param {number} [limit] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public search(keyword: string, limit?: number, options?: RawAxiosRequestConfig) {
+        return VocabularyControllerApiFp(this.configuration).search(keyword, limit, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

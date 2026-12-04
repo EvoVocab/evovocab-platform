@@ -13,7 +13,7 @@ import lombok.Setter;
 @MappedSuperclass
 @Getter
 @Setter
-public abstract class IdAutoIncrement implements Serializable {
+public abstract class LongIdAutoIncrement implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;

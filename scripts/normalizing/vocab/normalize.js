@@ -1,6 +1,12 @@
 const fs = require('fs');
 const path = require('path');
-const { rootDir, createTranslator, translateWord, translateSentence } = require('../../utils');
+const {
+  rootDir,
+  createTranslator,
+  translateWord,
+  translateSentence,
+  formatCapitalText,
+} = require('../../utils');
 require('dotenv').config({ path: path.resolve(rootDir, '.env') });
 // constant size
 const MAX_DEFINITION_SIZE = 500;
@@ -14,13 +20,8 @@ const ROOT_WORD_REGEX = /^[a-z'-]{1,45}$/i;
 const WHITESPACE_REGEX = /\s+/;
 const ALLOWED_CEFR_LEVEL = /^(A1|A2|B1|B2|C1|C2)$/i;
 
-// input raw data
-const inputPath = path.resolve(rootDir, 'data/raw/oxford-5000-full.json');
-// output normalized data
-const outputPath = path.resolve(rootDir, 'data/normalized/vocab_normalized.json');
-
 // Số từ mỗi lần chạy file
-const BATCH_SIZE = 50;
+const BATCH_SIZE = 10;
 
 // Các POS cho phép.
 const ALLOWED_PARTS_OF_SPEECH = new Set([
@@ -36,6 +37,11 @@ const ALLOWED_PARTS_OF_SPEECH = new Set([
   'auxiliary verb',
   'number',
 ]);
+
+// input raw data
+const inputPath = path.resolve(rootDir, 'data/raw/oxford-5000-full.json');
+// output normalized data
+const outputPath = path.resolve(rootDir, 'data/normalized/vocab-normalized.json');
 
 function getFirstValidSense(senses, word) {
   if (!Array.isArray(senses)) return null;
@@ -60,10 +66,9 @@ function getExample(sense) {
   );
 
   // Ưu tiên pattern null nếu không có thì lấy thằng đầu tiên
-  return (
-    usableExamples.find((example) => example.pattern === null)?.text.trim() ||
-    usableExamples[0]?.text.trim() ||
-    ''
+  // Chuẩn hóa hoa đầu khi get
+  return formatCapitalText(
+    usableExamples.find((example) => example.pattern === null)?.text || usableExamples[0]?.text,
   );
 }
 
@@ -155,34 +160,39 @@ async function main() {
     ),
   ]);
 
-  const translatedItems = candidates.map((candidate, index) => ({
-    word: candidate.word,
-    meaning_vi: wordTranslations[index],
-    definition_en: candidate.definition_en,
-    part_of_speech: candidate.part_of_speech,
-    ipa_uk: candidate.ipa_uk,
-    ipa_us: candidate.ipa_us,
-    example_vi: sentenceTranslations[index],
-    example_en: candidate.example_en,
-    cefr_level: candidate.cefr_level,
-    root_word: candidate.root_word,
-  }));
+  const translatedItems = candidates.map((candidate, index) => {
+    // Đôi khi dịch từ bị bất đồng lúc thì viết hoa chữ đầu lúc thì không
+    // Quy tắc: nghĩa luôn viết thường còn example luôn hoa phần đầu
+    const meaningVi = wordTranslations[index].trim().toLowerCase();
+    const exampleVi = formatCapitalText(sentenceTranslations[index]);
+
+    return {
+      word: candidate.word,
+      meaning_vi: meaningVi,
+      definition_en: candidate.definition_en,
+      part_of_speech: candidate.part_of_speech,
+      ipa_uk: candidate.ipa_uk,
+      ipa_us: candidate.ipa_us,
+      example_vi: exampleVi,
+      example_en: candidate.example_en,
+      cefr_level: candidate.cefr_level,
+      root_word: candidate.root_word,
+    };
+  });
 
   // Kiểm tra xem sau dịch có bị vi phạm size không? Nếu lỗi dịch thì xóa từ đó khỏi output
-  const normalizedItems = translatedItems
-    .filter(
-      (item) =>
-        item.meaning_vi &&
-        item.meaning_vi.length <= MAX_VIETNAMESE_MEANING_SIZE &&
-        item.example_vi &&
-        item.example_vi.length <= MAX_VIETNAMESE_EXAMPLE_SIZE,
-    )
-    .map((item, index) => ({ id: index + 1, ...item }));
-  const skippedItems = translatedItems.filter((item) => !normalizedItems.includes(item));
+  const isValidTranslation = (item) =>
+    item.meaning_vi &&
+    item.meaning_vi.length <= MAX_VIETNAMESE_MEANING_SIZE &&
+    item.example_vi &&
+    item.example_vi.length <= MAX_VIETNAMESE_EXAMPLE_SIZE;
 
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(normalizedItems, null, 2), 'utf8');
-  console.log(`Đã chuẩn hóa ${normalizedItems.length} từ.`);
+  const normalizedItems = translatedItems
+    .filter(isValidTranslation)
+    .map((item, index) => ({ id: index + 1, ...item }));
+
+  // Lấy lại các từ bị invalid sau dịch thuật để audit
+  const skippedItems = translatedItems.filter((item) => !isValidTranslation(item));
   if (skippedItems.length > 0) {
     console.log(
       `Đã bỏ ${skippedItems.length} từ do bản dịch trống hoặc vượt 255 ký tự: ${skippedItems
@@ -190,7 +200,11 @@ async function main() {
         .join(', ')}`,
     );
   }
-  console.log(`File kết quả: ${outputPath}`);
+
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, JSON.stringify(normalizedItems, null, 2), 'utf8');
+  console.log(`Đã chuẩn hóa ${normalizedItems.length} từ.`);
+  console.log(`File kết quả tại: ${outputPath}`);
 }
 
 main().catch((error) => {

@@ -1,6 +1,6 @@
 package com.evovocab.test;
 
-import com.evovocab.shared.entities.IdAutoIncrement;
+import com.evovocab.shared.entities.LongIdAutoIncrement;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -13,7 +13,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class TaskEntity extends IdAutoIncrement {
+public class TaskEntity extends LongIdAutoIncrement {
 
     @Column(name = "title", nullable = false, length = 50)
     private String title;
