@@ -96,6 +96,7 @@
     "prettier": "^3.9.10",
     "prettier-plugin-java": "^2.11.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "rollup-plugin-delete": "^3.0.2",
     "shx": "^0.4.0",
     "storybook": "10.6.5",
     "ts-node": "10.9.1",
