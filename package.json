@@ -25,6 +25,7 @@
   },
   "private": true,
   "devDependencies": {
+    "@azure-rest/ai-translation-text": "^2.0.0",
     "@babel/core": "^7.14.5",
     "@babel/preset-react": "^7.14.5",
     "@commitlint/cli": "^21.2.4",
@@ -89,6 +90,7 @@
     "jiti": "2.4.2",
     "jsdom": "~22.1.0",
     "jsonc-eslint-parser": "^2.1.0",
+    "knex": "^3.3.0",
     "knip": "^6.43.0",
     "nx": "22.7.12",
     "prettier": "^3.9.10",
