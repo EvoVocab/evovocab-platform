@@ -101,9 +101,7 @@ function VocabDetail() {
                     type="button"
                     variant="ghost"
                     onClick={() => {
-                      if (vocab.word) {
-                        void handleCopyWord(vocab.word);
-                      }
+                      vocab.word && void handleCopyWord(vocab.word);
                     }}
                   >
                     {copied ? (
@@ -146,7 +144,7 @@ function VocabDetail() {
                     type="button"
                     variant="ghost"
                     onClick={() => {
-                      speakText(vocab.word ?? '', 'en-GB');
+                      vocab.word && speakText(vocab.word, 'en-GB');
                     }}
                   >
                     <Volume2 className="size-3.5" />
@@ -207,7 +205,7 @@ function VocabDetail() {
                       type="button"
                       variant="ghost"
                       onClick={() => {
-                        speakText(vocab.exampleEn ?? '', 'en-US');
+                        vocab.exampleEn && speakText(vocab.exampleEn, 'en-US');
                       }}
                     >
                       <Volume2 className="size-3.5" />
