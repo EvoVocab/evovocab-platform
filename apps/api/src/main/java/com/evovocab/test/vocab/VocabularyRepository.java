@@ -21,6 +21,7 @@ public interface VocabularyRepository extends JpaRepository<VocabularyEntity, In
             FROM VocabularyEntity sourceVocabulary
             WHERE sourceVocabulary.id = :vocabularyId
         )
+        AND vocabulary.id <> :vocabularyId
         """
     )
     List<VocabularyEntity> findAllFamilyMemebers(@Param("vocabularyId") Integer vocabularyId);
