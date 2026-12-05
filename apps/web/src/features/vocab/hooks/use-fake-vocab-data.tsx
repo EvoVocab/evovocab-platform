@@ -2,7 +2,7 @@ import type { RawVocabulary, Vocabulary } from '../type';
 import { mapToVocabulary } from '../utilities';
 
 let vocabData: Promise<Array<Vocabulary>> | null = null;
-const DEFAULT_USE_FAKE_API = import.meta.env.VITE_USE_FAKE_API === true;
+const DEFAULT_USE_FAKE_API = import.meta.env.VITE_USE_FAKE_API === true; // Dùng biến môi trường để quyết xem có nên dùng fake data hay không
 
 function fetchFakeVocabData() {
   if (!vocabData) {

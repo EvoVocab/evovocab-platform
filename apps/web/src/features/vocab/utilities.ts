@@ -1,4 +1,5 @@
-import type { RawVocabulary, Vocabulary } from './type';
+import type { Vocabulary as ApiVocabulary } from '@evovocab/shared-api';
+import type { CefrLevel, RawVocabulary, Vocabulary } from './type';
 
 const mapToVocabulary = (raw: RawVocabulary): Vocabulary => ({
   id: raw.id,
@@ -14,4 +15,18 @@ const mapToVocabulary = (raw: RawVocabulary): Vocabulary => ({
   rootWord: raw.root_word,
 });
 
-export { mapToVocabulary };
+// Map dữ liệu api
+const mapApiVocabulary = (raw: ApiVocabulary): Vocabulary => ({
+  id: raw.id ?? 0,
+  word: raw.word ?? '',
+  meaningVi: raw.meaningVi ?? '',
+  definitionEn: raw.definitionEn ?? '',
+  partOfSpeech: raw.partOfSpeech ?? '',
+  ipaUk: raw.ipaUk ?? '',
+  ipaUs: raw.ipaUs ?? '',
+  exampleVi: raw.exampleVi ?? '',
+  exampleEn: raw.exampleEn ?? '',
+  cefrLevel: (raw.cefrLevel ?? 'A1') as CefrLevel,
+});
+
+export { mapApiVocabulary, mapToVocabulary };
