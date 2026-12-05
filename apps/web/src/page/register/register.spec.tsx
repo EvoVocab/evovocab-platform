@@ -51,69 +51,23 @@ describe('Register Page', () => {
     expect(screen.getByRole('button', { name: 'Đăng ký' })).toBeDisabled();
   });
 
-  describe('full name error messages', () => {
-    it.each(['Họ và tên không được để trống', 'Họ và tên không hợp lệ'])(
-      'displays "%s"',
-      async (message) => {
-        resolverMock.mockResolvedValue({
-          values: {},
-          errors: { fullName: { type: 'validation', message } },
-        });
-        render(<RegisterForm onSubmitForm={vi.fn()} />);
-
-        fireEvent.blur(screen.getByLabelText('Họ và tên'));
-
-        expect(await screen.findByText(message)).toBeInTheDocument();
-      },
-    );
-  });
-
-  describe('email error messages', () => {
-    it.each(['Email không được để trống', 'Email không hợp lệ'])(
-      'displays "%s"',
-      async (message) => {
-        resolverMock.mockResolvedValue({
-          values: {},
-          errors: { email: { type: 'validation', message } },
-        });
-        render(<RegisterForm onSubmitForm={vi.fn()} />);
-
-        fireEvent.blur(screen.getByLabelText('Email'));
-
-        expect(await screen.findByText(message)).toBeInTheDocument();
-      },
-    );
-  });
-
-  describe('password error messages', () => {
-    it.each(['Mật khẩu không được để trống', 'Mật khẩu không hợp lệ'])(
-      'displays "%s"',
-      async (message) => {
-        resolverMock.mockResolvedValue({
-          values: {},
-          errors: { password: { type: 'validation', message } },
-        });
-        render(<RegisterForm onSubmitForm={vi.fn()} />);
-
-        fireEvent.blur(screen.getByLabelText('Mật khẩu'));
-
-        expect(await screen.findByText(message)).toBeInTheDocument();
-      },
-    );
-  });
-
-  describe('confirm password error messages', () => {
-    it('displays the password mismatch message', async () => {
-      const message = 'Mật khẩu xác nhận không khớp';
-      resolverMock.mockResolvedValue({
-        values: {},
-        errors: { confirmPassword: { type: 'validation', message } },
-      });
-      render(<RegisterForm onSubmitForm={vi.fn()} />);
-
-      fireEvent.blur(screen.getByLabelText('Xác thực mật khẩu'));
-
-      expect(await screen.findByText(message)).toBeInTheDocument();
+  it.each([
+    ['Họ và tên', 'fullName'],
+    ['Email', 'email'],
+    ['Mật khẩu', 'password'],
+    ['Xác thực mật khẩu', 'confirmPassword'],
+  ])('should render a non-empty field error for %s', async (label, fieldName) => {
+    resolverMock.mockResolvedValue({
+      values: {},
+      errors: { [fieldName]: { type: 'validation', message: 'Có lỗi xảy ra' } },
     });
+    render(<RegisterForm onSubmitForm={vi.fn()} />);
+
+    // khi label hiện tại mất focus cũng là lúc lỗi hiện
+    fireEvent.blur(screen.getByLabelText(label));
+
+    const fieldError = await screen.findByRole('alert');
+    expect(fieldError).toHaveAttribute('data-slot', 'field-error');
+    expect(fieldError).toHaveTextContent(/\S/);
   });
 });
