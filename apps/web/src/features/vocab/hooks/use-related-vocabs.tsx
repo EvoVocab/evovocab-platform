@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Vocabulary } from '../type';
+import { type Vocabulary, VocabularyControllerApiFactory } from '@evovocab/shared-api';
+import { config } from '@/config/api-config';
 import { fetchFakeVocabData, DEFAULT_USE_FAKE_API } from './use-fake-vocab-data';
+import type { VocabularyWithRooWord } from '../type';
 
 interface UseRelatedVocabsProps {
   currentVocab?: Vocabulary;
@@ -9,7 +11,7 @@ interface UseRelatedVocabsProps {
 }
 
 async function fetchFakeRelatedVocabs(
-  currentVocab: Vocabulary,
+  currentVocab: VocabularyWithRooWord,
   limit: number,
 ): Promise<Array<Vocabulary>> {
   if (!currentVocab.rootWord) return [];
@@ -22,8 +24,10 @@ async function fetchFakeRelatedVocabs(
     .slice(0, limit);
 }
 
+// Lấy từ liên quan
 async function fetchRealRelatedVocabs(vocabId: number, limit: number): Promise<Array<Vocabulary>> {
-  return Promise.resolve([]);
+  const response = await VocabularyControllerApiFactory(config).findWordFamily(vocabId);
+  return (response.data.data ?? []).slice(0, limit);
 }
 
 export function useRelatedVocabs({
@@ -38,7 +42,7 @@ export function useRelatedVocabs({
 
       return useFakeApi
         ? fetchFakeRelatedVocabs(currentVocab, limit)
-        : fetchRealRelatedVocabs(currentVocab.id, limit);
+        : fetchRealRelatedVocabs(currentVocab.id ?? 0, limit);
     },
     enabled: Boolean(currentVocab?.id),
     staleTime: useFakeApi ? Infinity : 5 * 60 * 1000,

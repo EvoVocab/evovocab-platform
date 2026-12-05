@@ -1,16 +1,9 @@
+import type { Vocabulary } from '@evovocab/shared-api';
+
 export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
-export interface Vocabulary {
-  id: number;
-  word: string;
-  meaningVi: string;
-  definitionEn: string;
-  partOfSpeech: string;
-  ipaUk: string;
-  ipaUs: string;
-  exampleVi: string;
-  exampleEn: string;
-  cefrLevel: CefrLevel;
+export interface VocabularyWithRooWord extends Vocabulary {
+  // Nếu kiểu bên shared chưa đáp ứng được giả định thì kế thừa lại tạo thành interface phù hợp
   rootWord?: string;
 }
 

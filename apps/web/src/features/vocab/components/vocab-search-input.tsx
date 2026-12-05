@@ -20,7 +20,7 @@ import {
   cn,
 } from '@evovocab/ui';
 import { Search, X, Loader2, ArrowUpRight } from 'lucide-react';
-import type { Vocabulary } from '../type';
+import type { Vocabulary } from '@evovocab/shared-api';
 
 type VocabLookupInputProps = {
   suggestions?: Array<Vocabulary>;
@@ -56,7 +56,7 @@ export const VocabSearchInput = ({
   };
 
   const handleSelect = (item: Vocabulary) => {
-    setQuery(item.word);
+    setQuery(item.word ?? '');
     setIsOpen(false);
     onSelectWord(item);
   };
