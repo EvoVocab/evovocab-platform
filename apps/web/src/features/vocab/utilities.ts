@@ -1,7 +1,6 @@
-import type { Vocabulary as ApiVocabulary } from '@evovocab/shared-api';
-import type { CefrLevel, RawVocabulary, Vocabulary } from './type';
+import type { RawVocabulary, VocabularyWithRooWord } from './type';
 
-const mapToVocabulary = (raw: RawVocabulary): Vocabulary => ({
+const mapToVocabulary = (raw: RawVocabulary): VocabularyWithRooWord => ({
   id: raw.id,
   word: raw.word,
   meaningVi: raw.meaning_vi,
@@ -14,19 +13,7 @@ const mapToVocabulary = (raw: RawVocabulary): Vocabulary => ({
   cefrLevel: raw.cefr_level,
   rootWord: raw.root_word,
 });
+// RawVocabulary là kiểu được frontend giả định trước sẽ được đưa vào
+// Vocab lúc đầu cũng giả định nhưng phải được thay bằng kịch bản thật bên shared
 
-// Map dữ liệu api
-const mapApiVocabulary = (raw: ApiVocabulary): Vocabulary => ({
-  id: raw.id ?? 0,
-  word: raw.word ?? '',
-  meaningVi: raw.meaningVi ?? '',
-  definitionEn: raw.definitionEn ?? '',
-  partOfSpeech: raw.partOfSpeech ?? '',
-  ipaUk: raw.ipaUk ?? '',
-  ipaUs: raw.ipaUs ?? '',
-  exampleVi: raw.exampleVi ?? '',
-  exampleEn: raw.exampleEn ?? '',
-  cefrLevel: (raw.cefrLevel ?? 'A1') as CefrLevel,
-});
-
-export { mapApiVocabulary, mapToVocabulary };
+export { mapToVocabulary };

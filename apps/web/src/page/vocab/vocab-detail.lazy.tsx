@@ -101,7 +101,9 @@ function VocabDetail() {
                     type="button"
                     variant="ghost"
                     onClick={() => {
-                      void handleCopyWord(vocab.word);
+                      if (vocab.word) {
+                        void handleCopyWord(vocab.word);
+                      }
                     }}
                   >
                     {copied ? (
@@ -117,8 +119,13 @@ function VocabDetail() {
                     {vocab.partOfSpeech}
                   </Badge>
                   <Badge
-                    className={cn('border font-semibold', CEFR_BADGE_STYLES[vocab.cefrLevel])}
                     variant="secondary"
+                    className={cn(
+                      'border font-semibold',
+                      (vocab.cefrLevel
+                        ? CEFR_BADGE_STYLES[vocab.cefrLevel as CefrLevel]
+                        : undefined) ?? CEFR_BADGE_STYLES.A1,
+                    )}
                   >
                     CEFR {vocab.cefrLevel}
                   </Badge>
@@ -139,7 +146,7 @@ function VocabDetail() {
                     type="button"
                     variant="ghost"
                     onClick={() => {
-                      speakText(vocab.word, 'en-GB');
+                      speakText(vocab.word ?? '', 'en-GB');
                     }}
                   >
                     <Volume2 className="size-3.5" />
@@ -159,7 +166,7 @@ function VocabDetail() {
                     type="button"
                     variant="ghost"
                     onClick={() => {
-                      speakText(vocab.word, 'en-US');
+                      vocab.word && speakText(vocab.word, 'en-US');
                     }}
                   >
                     <Volume2 className="size-3.5" />
@@ -200,7 +207,7 @@ function VocabDetail() {
                       type="button"
                       variant="ghost"
                       onClick={() => {
-                        speakText(vocab.exampleEn, 'en-US');
+                        speakText(vocab.exampleEn ?? '', 'en-US');
                       }}
                     >
                       <Volume2 className="size-3.5" />
@@ -261,15 +268,17 @@ function VocabDetail() {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <Badge
-                      variant="secondary"
-                      className={cn(
-                        'border px-1.5 text-[11px] font-semibold',
-                        CEFR_BADGE_STYLES[item.cefrLevel],
-                      )}
-                    >
-                      {item.cefrLevel}
-                    </Badge>
+                    {item.cefrLevel && (
+                      <Badge
+                        variant="secondary"
+                        className={cn(
+                          'border px-1.5 text-[11px] font-semibold',
+                          CEFR_BADGE_STYLES[item.cefrLevel as CefrLevel],
+                        )}
+                      >
+                        {item.cefrLevel}
+                      </Badge>
+                    )}
                     <ArrowUpRight className="text-muted-foreground group-hover:text-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </Link>
