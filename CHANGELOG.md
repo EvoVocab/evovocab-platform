@@ -1,3 +1,13 @@
+## 0.4.1 (2026-12-07)
+
+### 🩹 Fixes
+
+- **api:** add missing migrations ([#33](https://github.com/EvoVocab/evovocab-platform/pull/33))
+
+### ❤️ Thank You
+
+- Van Manh Phan @VanManhPhan
+
 ## 0.4.0 (2026-12-07)
 
 ### 🚀 Features
