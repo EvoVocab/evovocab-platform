@@ -9,3 +9,5 @@ dist/
 !apps/
 !libs/
 !gradle/
+scripts/
+data/

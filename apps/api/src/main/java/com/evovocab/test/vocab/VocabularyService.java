@@ -1,0 +1,40 @@
+package com.evovocab.test.vocab;
+
+import java.util.List;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class VocabularyService {
+
+    private final int MAX_SIZE_SUGESSIONS = 50;
+    private final int MIN_SIZE_SUGESSIONS = 5;
+    private final VocabularyRepository repository;
+
+    public Vocabulary findDetailedVocabularyById(Integer id) {
+        Optional<VocabularyEntity> foundVocabulary = repository.findByIdAndDeletedAtIsNull(id);
+
+        return foundVocabulary.isPresent() ? Vocabulary.fromEntity(foundVocabulary.get()) : null;
+    }
+
+    public List<Vocabulary> findAllFamilyMemebers(Integer id) {
+        return repository.findAllFamilyMemebers(id).stream().map(Vocabulary::fromEntity).toList();
+    }
+
+    public List<Vocabulary> search(String keyword, Integer limit) {
+        if (limit == null || limit < MIN_SIZE_SUGESSIONS) {
+            limit = MIN_SIZE_SUGESSIONS;
+        } else if (limit > MAX_SIZE_SUGESSIONS) {
+            limit = MAX_SIZE_SUGESSIONS;
+        }
+
+        return repository
+            .searchByWordPrefix(keyword, PageRequest.of(0, limit))
+            .stream()
+            .map(Vocabulary::fromEntity)
+            .toList();
+    }
+}

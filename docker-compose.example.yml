@@ -22,6 +22,7 @@ services:
     container_name: evovocab-mysql
     restart: unless-stopped
     environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: evovocab
       MYSQL_USER: testuser
       MYSQL_PASSWORD: testpassword

@@ -1,3 +1,26 @@
+## 0.4.0 (2026-12-07)
+
+### 🚀 Features
+
+- **api:** [EVOVOCAB-14] create rest controller and validation for api creating account ([#19](https://github.com/EvoVocab/evovocab-platform/pull/19))
+- **api:** [EVOVOCAB-16] integrate api to register page ([#25](https://github.com/EvoVocab/evovocab-platform/pull/25))
+- **api:** add api for public searching vocabularies ([#29](https://github.com/EvoVocab/evovocab-platform/pull/29))
+- **web:** Thiết kế giao diện đăng ký bằng biểu mẫu ([c9e9803](https://github.com/EvoVocab/evovocab-platform/commit/c9e9803))
+- **web:** sử dụng sheet menu dành cho thiết bị mobile ([8eb0747](https://github.com/EvoVocab/evovocab-platform/commit/8eb0747))
+- **web:** completed build ui for search vocab ([c80c3d2](https://github.com/EvoVocab/evovocab-platform/commit/c80c3d2))
+- **web:** integrate three vocab apis to web ([#31](https://github.com/EvoVocab/evovocab-platform/pull/31))
+
+### 🩹 Fixes
+
+- **ui:** khắc phục nhấp vào button mà link không được kích hoạt ([944e563](https://github.com/EvoVocab/evovocab-platform/commit/944e563))
+- **web:** dùng hash history để không bị lỗi route ([1c0fc20](https://github.com/EvoVocab/evovocab-platform/commit/1c0fc20))
+
+### ❤️ Thank You
+
+- Huỳnh Nam Kha
+- osamuharu
+- Van Manh Phan @VanManhPhan
+
 ## 0.3.1 (2026-11-16)
 
 ### 🩹 Fixes

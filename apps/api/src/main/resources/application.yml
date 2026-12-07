@@ -38,6 +38,8 @@ security:
     allowed-headers: "*"
     allow-credentials: true
   public-urls:
+    - /v1/vocabs
+    - /v1/vocabs/**
     - /v1/tasks
     - /v1/tasks/**
     - /public/**
@@ -47,6 +49,7 @@ security:
     - /v3/api-docs/**
     - /swagger-ui/**
     - /swagger-ui.html
+    - /v1/auth/**
   jwt:
     secret: ${JWT_SECRET}
     access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION}

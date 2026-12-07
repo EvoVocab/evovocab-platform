@@ -5,7 +5,7 @@ import { GoBack } from '@/components/go-back';
 import { useOAuthStore } from '@evovocab/store';
 import { useGoogleLogin } from '@react-oauth/google';
 
-export function Playground() {
+function Playground() {
   const oauthState = useOAuthStore((state) => state.oauthState);
   const generateOAuthState = useOAuthStore((state) => state.generateOAuthState);
   const resetOAuthState = useOAuthStore((state) => state.resetOAuthState);
@@ -231,4 +231,4 @@ export function Playground() {
   );
 }
 
-export default Playground;
+export { Playground };
