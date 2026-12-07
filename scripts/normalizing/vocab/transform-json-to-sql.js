@@ -4,9 +4,9 @@ const knex = require('knex')({ client: 'mysql2' });
 const { rootDir, clean, buildInsert } = require('../../utils');
 
 // input json data
-const inputPath = path.resolve(rootDir, 'data/normalized/vocab_normalized.json');
+const inputPath = path.resolve(rootDir, 'data/normalized/vocab-normalized.json');
 // output sql script
-const outputPath = path.resolve(rootDir, 'data/sql/script/vocab_script.sql');
+const outputPath = path.resolve(rootDir, 'data/sql/script/vocab-script.sql');
 
 const vocabTable = 'vocabularies';
 const familyTable = 'word_families';

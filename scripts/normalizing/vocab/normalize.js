@@ -21,7 +21,7 @@ const WHITESPACE_REGEX = /\s+/;
 const ALLOWED_CEFR_LEVEL = /^(A1|A2|B1|B2|C1|C2)$/i;
 
 // Số từ mỗi lần chạy file
-const BATCH_SIZE = 10;
+const BATCH_SIZE = 50;
 
 // Các POS cho phép.
 const ALLOWED_PARTS_OF_SPEECH = new Set([
