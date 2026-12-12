@@ -84,3 +84,4 @@ services:
 
 volumes:
   evovocab_mysql_data:
+  evovocab_n8n_data:
