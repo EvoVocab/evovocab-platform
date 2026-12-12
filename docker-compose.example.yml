@@ -35,6 +35,52 @@ services:
       retries: 10
     volumes:
       - evovocab_mysql_data:/var/lib/mysql
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION}
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    env_file:
+      - .env
+    environment:
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_RESTRICT_FILE_ACCESS_TO=/files
+    volumes:
+      - evovocab_n8n_data:/home/node/.n8n
+      - ./local-files:/files
+      - ./n8n/workflows:/workflows:ro
+      - ./n8n/credentials:/credentials:ro
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        if [ -f /credentials/gemini.json ]; then
+          sed "s|\$${GEMINI_API_KEY}|$${GEMINI_API_KEY}|g" /credentials/gemini.json > /tmp/gemini.json
+          n8n import:credentials --input=/tmp/gemini.json
+          rm -f /tmp/gemini.json
+        fi
+
+        if ls /workflows/*.json >/dev/null 2>&1; then
+          n8n import:workflow --separate --input=/workflows
+          for id in $$(node -e '
+            const fs = require("fs");
+            const ids = fs.readdirSync("/workflows")
+              .filter(f => f.endsWith(".json"))
+              .flatMap(f => {
+                const data = JSON.parse(fs.readFileSync("/workflows/" + f, "utf8"));
+                return Array.isArray(data) ? data.map(w => w.id) : [data.id];
+              })
+              .filter(Boolean);
+            console.log(ids.join(" "));
+          '); do
+            n8n unpublish:workflow --id="$$id" >/dev/null 2>&1 || true
+            n8n publish:workflow --id="$$id"
+          done
+        fi
+        exec n8n start
 
 volumes:
   evovocab_mysql_data:
