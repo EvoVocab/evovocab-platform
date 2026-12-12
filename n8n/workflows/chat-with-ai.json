@@ -1,0 +1,113 @@
+{
+  "name": "Chat with AI",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "=chat",
+        "responseMode": "lastNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "id": "33b584cc-ce9b-4f0a-9749-7dd124171eed",
+      "name": "Webhook",
+      "webhookId": "4fbce1db-4662-4049-bbb7-bbff05fe30f3"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-4-hydrogen",
+          "mode": "list",
+          "cachedResultName": "Gemini 4 Hydrogen"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.body.question }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [416, 0],
+      "id": "06b8fe19-bf08-4bc5-b003-caf1f3bbc653",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "4Hk5or4K1hG3563p",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9b0ee9fd-9825-439b-a1d5-7ab095a5949d",
+              "name": "body.question",
+              "value": "={{ $json.body.question }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [224, 0],
+      "id": "f3b8bb39-9984-4195-bd03-845ba6a8f851",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [[]]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7dbac9cc-ff23-4e0a-902b-f023edd083c5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "24591a8352fe589dc54e4893f321565c3698a3e0efcfecd394639b6c196e1d20"
+  },
+  "nodeGroups": [],
+  "id": "urCROcuSX6dBvdwI",
+  "tags": []
+}
