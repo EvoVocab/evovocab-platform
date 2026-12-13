@@ -12,6 +12,7 @@ async function main() {
 
   const outputWebEnvPath = resolvePath(process.env.WEB_ENV_PATH);
   const outputApiEnvPath = resolvePath(process.env.API_ENV_PATH);
+  const outputRepoEnvPath = resolvePath(process.env.REPO_ENV_PATH);
 
   await Promise.all([
     downloadFile({
@@ -25,6 +26,12 @@ async function main() {
       drive,
       fileName: '.env.api.prod',
       outputPath: outputApiEnvPath,
+    }),
+    downloadFile({
+      auth,
+      drive,
+      fileName: '.env.repo.prod',
+      outputPath: outputRepoEnvPath,
     }),
   ]);
 

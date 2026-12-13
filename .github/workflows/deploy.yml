@@ -140,6 +140,9 @@ jobs:
             cat << 'EOF' > apps/api/.env
             ${{ secrets.API_ENV_FILE }}
             EOF
+            cat << 'EOF' > .env
+            ${{ secrets.REPO_ENV_FILE }}
+            EOF
 
             docker compose -f docker-compose.prod.yml up -d --build
             docker image prune -f

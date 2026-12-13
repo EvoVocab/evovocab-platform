@@ -15,6 +15,7 @@ async function main() {
 
     const webEnvPath = resolvePath(process.env.WEB_ENV_PATH);
     const apiEnvPath = resolvePath(process.env.API_ENV_PATH);
+    const repoEnvPath = resolvePath(process.env.REPO_ENV_PATH);
 
     if (!fs.existsSync(webEnvPath) || !fs.existsSync(apiEnvPath)) {
       console.log(
@@ -23,6 +24,7 @@ async function main() {
       console.log('📁 Đường dẫn file .env.prod trên máy tính:');
       console.log('   - Web:', webEnvPath);
       console.log('   - API:', apiEnvPath);
+      console.log('   - Repo:', repoEnvPath);
       return;
     }
 
@@ -39,6 +41,13 @@ async function main() {
         drive,
         filePath: apiEnvPath,
         fileName: '.env.api.prod',
+        folderId: folderId,
+      }),
+      uploadFile({
+        auth,
+        drive,
+        filePath: repoEnvPath,
+        fileName: '.env.repo.prod',
         folderId: folderId,
       }),
     ]);
