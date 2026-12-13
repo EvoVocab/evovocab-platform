@@ -7,7 +7,7 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class TokenRequestDto {
+public class TokenRequest {
 
     private UUID id;
     private String subject;

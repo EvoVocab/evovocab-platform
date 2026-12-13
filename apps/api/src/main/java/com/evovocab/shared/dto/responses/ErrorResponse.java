@@ -10,7 +10,7 @@ import lombok.Setter;
 @Setter
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ErrorResponseDto {
+public class ErrorResponse {
 
     @Builder.Default
     private String type = "about:blank";

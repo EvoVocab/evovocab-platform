@@ -1,4 +1,4 @@
-package com.evovocab.auth.infrastructure.adapter.in.web.deserializer;
+package com.evovocab.auth.infrastructure.adapter.in.web.deserializers;
 
 import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.core.JsonParser;

@@ -64,7 +64,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoTask"
+                  "$ref": "#/components/schemas/ApiResponseTask"
                 }
               }
             }
@@ -74,7 +74,7 @@
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
+                  "$ref": "#/components/schemas/ErrorResponse"
                 },
                 "example": {
                   "type": "about:blank",
@@ -116,7 +116,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoVoid"
+                  "$ref": "#/components/schemas/ApiResponseVoid"
                 }
               }
             }
@@ -136,7 +136,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoListTask"
+                  "$ref": "#/components/schemas/ApiResponseListTask"
                 }
               }
             }
@@ -164,7 +164,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoTask"
+                  "$ref": "#/components/schemas/ApiResponseTask"
                 }
               }
             }
@@ -174,7 +174,7 @@
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
+                  "$ref": "#/components/schemas/ErrorResponse"
                 },
                 "example": {
                   "type": "about:blank",
@@ -216,7 +216,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoRegisterResponse"
+                  "$ref": "#/components/schemas/ApiResponseRegisterResponse"
                 }
               }
             }
@@ -247,7 +247,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoVocabulary"
+                  "$ref": "#/components/schemas/ApiResponseVocabulary"
                 }
               }
             }
@@ -286,7 +286,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoListVocabulary"
+                  "$ref": "#/components/schemas/ApiResponseListVocabulary"
                 }
               }
             }
@@ -317,7 +317,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseDtoListVocabulary"
+                  "$ref": "#/components/schemas/ApiResponseListVocabulary"
                 }
               }
             }
@@ -605,7 +605,7 @@
   },
   "components": {
     "schemas": {
-      "ErrorResponseDto": {
+      "ErrorResponse": {
         "type": "object",
         "properties": {
           "type": {
@@ -658,7 +658,7 @@
           "title"
         ]
       },
-      "ApiResponseDtoTask": {
+      "ApiResponseTask": {
         "type": "object",
         "properties": {
           "status": {
@@ -727,7 +727,7 @@
           }
         }
       },
-      "ApiResponseDtoRegisterResponse": {
+      "ApiResponseRegisterResponse": {
         "type": "object",
         "properties": {
           "status": {
@@ -754,7 +754,7 @@
           }
         }
       },
-      "ApiResponseDtoVocabulary": {
+      "ApiResponseVocabulary": {
         "type": "object",
         "properties": {
           "status": {
@@ -809,7 +809,7 @@
           }
         }
       },
-      "ApiResponseDtoListVocabulary": {
+      "ApiResponseListVocabulary": {
         "type": "object",
         "properties": {
           "status": {
@@ -831,7 +831,7 @@
           }
         }
       },
-      "ApiResponseDtoListTask": {
+      "ApiResponseListTask": {
         "type": "object",
         "properties": {
           "status": {
@@ -864,7 +864,7 @@
           }
         }
       },
-      "ApiResponseDtoVoid": {
+      "ApiResponseVoid": {
         "type": "object",
         "properties": {
           "status": {

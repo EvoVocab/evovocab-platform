@@ -2,9 +2,9 @@ package com.evovocab.auth.infrastructure.adapter.in.web;
 
 import com.evovocab.auth.application.port.in.RegisterByEmailCommand;
 import com.evovocab.auth.application.port.in.RegisterUseCase;
-import com.evovocab.auth.infrastructure.adapter.in.web.dto.RegisterRequest;
-import com.evovocab.auth.infrastructure.adapter.in.web.dto.RegisterResponse;
-import com.evovocab.shared.dto.responses.ApiResponseDto;
+import com.evovocab.auth.infrastructure.adapter.in.web.dto.requests.RegisterRequest;
+import com.evovocab.auth.infrastructure.adapter.in.web.dto.responses.RegisterResponse;
+import com.evovocab.shared.dto.responses.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ public class AuthController {
     private final RegisterUseCase registerUseCase;
 
     @PostMapping("/v1/auth/register")
-    public ResponseEntity<ApiResponseDto<RegisterResponse>> register(@Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<ApiResponse<RegisterResponse>> register(@Valid @RequestBody RegisterRequest request) {
         RegisterByEmailCommand command = new RegisterByEmailCommand(
             request.fullName(),
             request.email(),
@@ -30,6 +30,6 @@ public class AuthController {
         String registeredEmail = registerUseCase.executeForEmail(command);
         RegisterResponse result = new RegisterResponse(registeredEmail);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponseDto.created(result, "Đăng ký thành công"));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.created(result, "Đăng ký thành công"));
     }
 }

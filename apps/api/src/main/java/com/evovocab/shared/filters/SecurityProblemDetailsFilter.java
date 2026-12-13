@@ -1,6 +1,6 @@
 package com.evovocab.shared.filters;
 
-import com.evovocab.shared.dto.responses.ErrorResponseDto;
+import com.evovocab.shared.dto.responses.ErrorResponse;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
@@ -19,11 +19,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class SecurityProblemDetailsFilter {
 
     @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<ErrorResponseDto> handleAuthenticationException(
+    public ResponseEntity<ErrorResponse> handleAuthenticationException(
         AuthenticationException ex,
         HttpServletRequest request
     ) {
-        ErrorResponseDto response = ErrorResponseDto.builder()
+        ErrorResponse response = ErrorResponse.builder()
             .type("about:blank")
             .title("Unauthorized")
             .status(HttpStatus.UNAUTHORIZED.value())
@@ -38,11 +38,11 @@ public class SecurityProblemDetailsFilter {
     }
 
     @ExceptionHandler(AuthorizationDeniedException.class)
-    public ResponseEntity<ErrorResponseDto> handleAccessDeniedException(
+    public ResponseEntity<ErrorResponse> handleAccessDeniedException(
         AuthorizationDeniedException ex,
         HttpServletRequest request
     ) {
-        ErrorResponseDto response = ErrorResponseDto.builder()
+        ErrorResponse response = ErrorResponse.builder()
             .type("about:blank")
             .title("Forbidden")
             .status(HttpStatus.FORBIDDEN.value())
@@ -57,8 +57,8 @@ public class SecurityProblemDetailsFilter {
     }
 
     @ExceptionHandler(JwtException.class)
-    public ResponseEntity<ErrorResponseDto> handleJwtException(JwtException ex, HttpServletRequest request) {
-        ErrorResponseDto response = ErrorResponseDto.builder()
+    public ResponseEntity<ErrorResponse> handleJwtException(JwtException ex, HttpServletRequest request) {
+        ErrorResponse response = ErrorResponse.builder()
             .type("about:blank")
             .title("Invalid Token")
             .status(HttpStatus.UNAUTHORIZED.value())

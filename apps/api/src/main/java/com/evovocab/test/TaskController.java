@@ -1,6 +1,6 @@
 package com.evovocab.test;
 
-import com.evovocab.shared.dto.responses.ApiResponseDto;
+import com.evovocab.shared.dto.responses.ApiResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -19,26 +19,26 @@ public class TaskController {
     private final TaskService service;
 
     @GetMapping("/v1/tasks")
-    public ApiResponseDto<List<Task>> getAll() {
+    public ApiResponse<List<Task>> getAll() {
         List<Task> task = service.findAll();
-        return ApiResponseDto.success(task);
+        return ApiResponse.success(task);
     }
 
     @PostMapping("/v1/tasks")
-    public ApiResponseDto<Task> create(@Valid @RequestBody CreateTaskRequest request) {
+    public ApiResponse<Task> create(@Valid @RequestBody CreateTaskRequest request) {
         Task task = service.create(request);
-        return ApiResponseDto.created(task, "Tạo task thành công");
+        return ApiResponse.created(task, "Tạo task thành công");
     }
 
     @PutMapping("/v1/tasks/{id}")
-    public ApiResponseDto<Task> update(@PathVariable Long id, @Valid @RequestBody UpdateTaskRequest request) {
+    public ApiResponse<Task> update(@PathVariable Long id, @Valid @RequestBody UpdateTaskRequest request) {
         Task task = service.update(id, request);
-        return ApiResponseDto.success(task, "Cập nhật task thành công");
+        return ApiResponse.success(task, "Cập nhật task thành công");
     }
 
     @DeleteMapping("/v1/tasks/{id}")
-    public ApiResponseDto<Void> delete(@PathVariable Long id) {
+    public ApiResponse<Void> delete(@PathVariable Long id) {
         service.deleteById(id);
-        return ApiResponseDto.success(null, "Xóa task thành công");
+        return ApiResponse.success(null, "Xóa task thành công");
     }
 }

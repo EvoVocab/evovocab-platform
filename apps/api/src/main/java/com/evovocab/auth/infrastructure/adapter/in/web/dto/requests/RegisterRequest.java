@@ -1,8 +1,8 @@
-package com.evovocab.auth.infrastructure.adapter.in.web.dto;
+package com.evovocab.auth.infrastructure.adapter.in.web.dto.requests;
 
-import com.evovocab.auth.infrastructure.adapter.in.web.deserializer.EmailDeserializer;
-import com.evovocab.auth.infrastructure.adapter.in.web.deserializer.FullNameDeserializer;
-import com.evovocab.auth.infrastructure.adapter.in.web.validation.ValidRegisterRequest;
+import com.evovocab.auth.infrastructure.adapter.in.web.annotations.ValidRegisterRequest;
+import com.evovocab.auth.infrastructure.adapter.in.web.deserializers.EmailDeserializer;
+import com.evovocab.auth.infrastructure.adapter.in.web.deserializers.FullNameDeserializer;
 import com.evovocab.shared.annotations.SkipNfcNormalization;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 

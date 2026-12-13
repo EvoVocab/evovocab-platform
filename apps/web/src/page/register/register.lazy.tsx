@@ -4,7 +4,7 @@ import { TooltipProvider } from '@evovocab/ui';
 import type { UseFormReturn } from 'react-hook-form';
 import type { RegisterFormValues } from '@/features/auth/schemas/register.schema';
 import { toast } from 'sonner';
-import type { ErrorResponseDto } from '@evovocab/shared-api';
+import type { ErrorResponse } from '@evovocab/shared-api';
 import { HttpStatusCode, isAxiosError } from 'axios';
 import { useRegister } from '@/features/auth/hooks/use-register';
 function Register() {
@@ -32,7 +32,7 @@ function Register() {
                 toast.success(message);
               },
               onError: (error) => {
-                if (isAxiosError<ErrorResponseDto>(error)) {
+                if (isAxiosError<ErrorResponse>(error)) {
                   const responseData = error.response?.data;
                   const statusCode = error.response?.status;
                   if (statusCode === HttpStatusCode.Conflict) {

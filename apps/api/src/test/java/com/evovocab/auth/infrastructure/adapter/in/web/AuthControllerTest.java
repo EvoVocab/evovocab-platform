@@ -12,7 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.evovocab.auth.application.port.in.RegisterByEmailCommand;
 import com.evovocab.auth.application.port.in.RegisterUseCase;
-import com.evovocab.auth.infrastructure.adapter.in.web.dto.RegisterRequest;
+import com.evovocab.auth.infrastructure.adapter.in.web.dto.requests.RegisterRequest;
 import com.evovocab.user.domain.exception.EmailAlreadyExistsException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.stream.Stream;

@@ -1,5 +1,6 @@
-package com.evovocab.auth.infrastructure.adapter.in.web.validation;
+package com.evovocab.auth.infrastructure.adapter.in.web.annotations;
 
+import com.evovocab.auth.infrastructure.adapter.in.web.validation.RegisterRequestValidator;
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
 import java.lang.annotation.Documented;

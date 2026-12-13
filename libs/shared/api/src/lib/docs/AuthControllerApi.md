@@ -7,7 +7,7 @@ All URIs are relative to *http://localhost:5000/api*
 |[**register**](#register) | **POST** /v1/auth/register | |
 
 # **register**
-> ApiResponseDtoRegisterResponse register(registerRequest)
+> ApiResponseRegisterResponse register(registerRequest)
 
 
 ### Example
@@ -38,7 +38,7 @@ const { status, data } = await apiInstance.register(
 
 ### Return type
 
-**ApiResponseDtoRegisterResponse**
+**ApiResponseRegisterResponse**
 
 ### Authorization
 

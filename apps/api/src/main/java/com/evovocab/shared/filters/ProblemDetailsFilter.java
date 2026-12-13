@@ -1,6 +1,6 @@
 package com.evovocab.shared.filters;
 
-import com.evovocab.shared.dto.responses.ErrorResponseDto;
+import com.evovocab.shared.dto.responses.ErrorResponse;
 import com.evovocab.shared.exceptions.AppException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
@@ -22,7 +22,7 @@ public class ProblemDetailsFilter {
 
     @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponseDto> handleValidationExceptions(
+    public ResponseEntity<ErrorResponse> handleValidationExceptions(
         MethodArgumentNotValidException ex,
         HttpServletRequest request
     ) {
@@ -31,7 +31,7 @@ public class ProblemDetailsFilter {
             validationErrors.put(error.getField(), error.getDefaultMessage());
         }
 
-        ErrorResponseDto response = ErrorResponseDto.builder()
+        ErrorResponse response = ErrorResponse.builder()
             .type("about:blank")
             .title("Unprocessable Entity")
             .status(HttpStatus.UNPROCESSABLE_ENTITY.value())
@@ -47,8 +47,8 @@ public class ProblemDetailsFilter {
     }
 
     @ExceptionHandler(AppException.class)
-    public ResponseEntity<ErrorResponseDto> handleAppException(AppException ex, HttpServletRequest request) {
-        ErrorResponseDto response = ErrorResponseDto.builder()
+    public ResponseEntity<ErrorResponse> handleAppException(AppException ex, HttpServletRequest request) {
+        ErrorResponse response = ErrorResponse.builder()
             .type("about:blank")
             .title(ex.getTitle())
             .status(ex.getStatus().value())
@@ -61,10 +61,10 @@ public class ProblemDetailsFilter {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponseDto> handleAllOtherExceptions(Exception ex, HttpServletRequest request) {
+    public ResponseEntity<ErrorResponse> handleAllOtherExceptions(Exception ex, HttpServletRequest request) {
         log.error("Unhandled Exception: ", ex);
 
-        ErrorResponseDto response = ErrorResponseDto.builder()
+        ErrorResponse response = ErrorResponse.builder()
             .type("about:blank")
             .title("Internal Server Error")
             .status(HttpStatus.INTERNAL_SERVER_ERROR.value())

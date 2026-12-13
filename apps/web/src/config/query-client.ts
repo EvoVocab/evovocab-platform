@@ -1,4 +1,4 @@
-import type { ErrorResponseDto } from '@evovocab/shared-api';
+import type { ErrorResponse } from '@evovocab/shared-api';
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 import { AxiosError, HttpStatusCode, isAxiosError } from 'axios';
 import { toast } from 'sonner';
@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError: (error, _query) => {
-      if (isAxiosError<ErrorResponseDto>(error)) {
+      if (isAxiosError<ErrorResponse>(error)) {
         const responseData = error.response?.data;
         const statusCode = error.response?.status;
 
@@ -28,7 +28,7 @@ const queryClient = new QueryClient({
   }),
   mutationCache: new MutationCache({
     onError: (error, _variables, _context, mutation) => {
-      if (isAxiosError<ErrorResponseDto>(error)) {
+      if (isAxiosError<ErrorResponse>(error)) {
         const responseData = error.response?.data;
         const statusCode = error.response?.status;
 

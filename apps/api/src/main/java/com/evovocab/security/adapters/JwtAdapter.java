@@ -1,7 +1,7 @@
 package com.evovocab.security.adapters;
 
 import com.evovocab.security.properties.JwtProperties;
-import com.evovocab.shared.dto.requests.TokenRequestDto;
+import com.evovocab.shared.dto.requests.TokenRequest;
 import com.evovocab.shared.providers.TokenProvider;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
@@ -69,10 +69,10 @@ public class JwtAdapter implements TokenProvider {
     }
 
     @Override
-    public TokenRequestDto extractTokenRequestDto(String token) {
+    public TokenRequest extractTokenRequestDto(String token) {
         Claims claims = Jwts.parser().verifyWith(secretKey()).build().parseSignedClaims(token).getPayload();
 
-        return TokenRequestDto.builder()
+        return TokenRequest.builder()
             .id(UUID.fromString(claims.getId()))
             .subject(claims.getSubject())
             .issuedAt(claims.getIssuedAt().toInstant())

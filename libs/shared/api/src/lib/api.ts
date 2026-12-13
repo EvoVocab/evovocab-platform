@@ -23,37 +23,37 @@ import type { RequestArgs } from './base';
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
-export interface ApiResponseDtoListTask {
+export interface ApiResponseListTask {
     'status'?: number;
     'message'?: string;
     'data'?: Array<Task>;
     'timestamp'?: number;
 }
-export interface ApiResponseDtoListVocabulary {
+export interface ApiResponseListVocabulary {
     'status'?: number;
     'message'?: string;
     'data'?: Array<Vocabulary>;
     'timestamp'?: number;
 }
-export interface ApiResponseDtoRegisterResponse {
+export interface ApiResponseRegisterResponse {
     'status'?: number;
     'message'?: string;
     'data'?: RegisterResponse;
     'timestamp'?: number;
 }
-export interface ApiResponseDtoTask {
+export interface ApiResponseTask {
     'status'?: number;
     'message'?: string;
     'data'?: Task;
     'timestamp'?: number;
 }
-export interface ApiResponseDtoVocabulary {
+export interface ApiResponseVocabulary {
     'status'?: number;
     'message'?: string;
     'data'?: Vocabulary;
     'timestamp'?: number;
 }
-export interface ApiResponseDtoVoid {
+export interface ApiResponseVoid {
     'status'?: number;
     'message'?: string;
     'data'?: any;
@@ -63,7 +63,7 @@ export interface CreateTaskRequest {
     'title': string;
     'description'?: string;
 }
-export interface ErrorResponseDto {
+export interface ErrorResponse {
     'type'?: string;
     'title'?: string;
     'status'?: number;
@@ -652,7 +652,7 @@ export const AuthControllerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async register(registerRequest: RegisterRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoRegisterResponse>> {
+        async register(registerRequest: RegisterRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseRegisterResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.register(registerRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthControllerApi.register']?.[localVarOperationServerIndex]?.url;
@@ -673,7 +673,7 @@ export const AuthControllerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        register(registerRequest: RegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoRegisterResponse> {
+        register(registerRequest: RegisterRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseRegisterResponse> {
             return localVarFp.register(registerRequest, options).then((request) => request(axios, basePath));
         },
     };
@@ -850,7 +850,7 @@ export const TaskControllerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoVoid>> {
+        async _delete(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseVoid>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TaskControllerApi._delete']?.[localVarOperationServerIndex]?.url;
@@ -862,7 +862,7 @@ export const TaskControllerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(createTaskRequest: CreateTaskRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoTask>> {
+        async create(createTaskRequest: CreateTaskRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseTask>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(createTaskRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TaskControllerApi.create']?.[localVarOperationServerIndex]?.url;
@@ -873,7 +873,7 @@ export const TaskControllerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAll(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListTask>> {
+        async getAll(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseListTask>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAll(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TaskControllerApi.getAll']?.[localVarOperationServerIndex]?.url;
@@ -886,7 +886,7 @@ export const TaskControllerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(id: number, updateTaskRequest: UpdateTaskRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoTask>> {
+        async update(id: number, updateTaskRequest: UpdateTaskRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseTask>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(id, updateTaskRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['TaskControllerApi.update']?.[localVarOperationServerIndex]?.url;
@@ -907,7 +907,7 @@ export const TaskControllerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoVoid> {
+        _delete(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseVoid> {
             return localVarFp._delete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -916,7 +916,7 @@ export const TaskControllerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(createTaskRequest: CreateTaskRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoTask> {
+        create(createTaskRequest: CreateTaskRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseTask> {
             return localVarFp.create(createTaskRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -924,7 +924,7 @@ export const TaskControllerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAll(options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListTask> {
+        getAll(options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseListTask> {
             return localVarFp.getAll(options).then((request) => request(axios, basePath));
         },
         /**
@@ -934,7 +934,7 @@ export const TaskControllerApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(id: number, updateTaskRequest: UpdateTaskRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoTask> {
+        update(id: number, updateTaskRequest: UpdateTaskRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseTask> {
             return localVarFp.update(id, updateTaskRequest, options).then((request) => request(axios, basePath));
         },
     };
@@ -1114,7 +1114,7 @@ export const VocabularyControllerApiFp = function(configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async findById(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoVocabulary>> {
+        async findById(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseVocabulary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.findById(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.findById']?.[localVarOperationServerIndex]?.url;
@@ -1126,7 +1126,7 @@ export const VocabularyControllerApiFp = function(configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async findWordFamily(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListVocabulary>> {
+        async findWordFamily(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseListVocabulary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.findWordFamily(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.findWordFamily']?.[localVarOperationServerIndex]?.url;
@@ -1139,7 +1139,7 @@ export const VocabularyControllerApiFp = function(configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async search(keyword: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseDtoListVocabulary>> {
+        async search(keyword: string, limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseListVocabulary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.search(keyword, limit, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VocabularyControllerApi.search']?.[localVarOperationServerIndex]?.url;
@@ -1160,7 +1160,7 @@ export const VocabularyControllerApiFactory = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findById(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoVocabulary> {
+        findById(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseVocabulary> {
             return localVarFp.findById(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1169,7 +1169,7 @@ export const VocabularyControllerApiFactory = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findWordFamily(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListVocabulary> {
+        findWordFamily(id: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseListVocabulary> {
             return localVarFp.findWordFamily(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1179,7 +1179,7 @@ export const VocabularyControllerApiFactory = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        search(keyword: string, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseDtoListVocabulary> {
+        search(keyword: string, limit?: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseListVocabulary> {
             return localVarFp.search(keyword, limit, options).then((request) => request(axios, basePath));
         },
     };
