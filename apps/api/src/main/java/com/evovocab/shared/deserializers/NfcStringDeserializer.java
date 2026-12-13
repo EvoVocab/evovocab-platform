@@ -1,5 +1,6 @@
-package com.evovocab.shared.jackson;
+package com.evovocab.shared.deserializers;
 
+import com.evovocab.shared.annotations.SkipNfcNormalization;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.BeanProperty;
 import com.fasterxml.jackson.databind.DeserializationContext;

@@ -1,6 +1,6 @@
 package com.evovocab.shared.config;
 
-import com.evovocab.shared.jackson.NfcStringDeserializer;
+import com.evovocab.shared.deserializers.NfcStringDeserializer;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
