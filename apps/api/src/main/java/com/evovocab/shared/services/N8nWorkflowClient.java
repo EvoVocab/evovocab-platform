@@ -1,0 +1,11 @@
+package com.evovocab.shared.services;
+
+import com.evovocab.shared.dto.requests.ChatAiRequest;
+import com.evovocab.shared.dto.responses.ChatAiResponse;
+import com.evovocab.shared.dto.responses.N8nResponse;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.service.annotation.HttpExchange;
+import org.springframework.web.service.annotation.PostExchange;
+
+@HttpExchange("/webhook")
+public interface N8nWorkflowClient {}
