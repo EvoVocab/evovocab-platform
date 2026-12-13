@@ -4,7 +4,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "=chat",
+        "path": "=chat-with-ai",
         "responseMode": "lastNode",
         "options": {
           "rawBody": true
@@ -21,9 +21,9 @@
       "parameters": {
         "modelId": {
           "__rl": true,
-          "value": "models/gemini-4-hydrogen",
+          "value": "models/gemini-3.5-flash-lite",
           "mode": "list",
-          "cachedResultName": "Gemini 4 Hydrogen"
+          "cachedResultName": "Gemini 3.5 Flash Lite"
         },
         "messages": {
           "values": [
@@ -34,7 +34,10 @@
         },
         "jsonOutput": true,
         "builtInTools": {},
-        "options": {}
+        "options": {
+          "systemMessage": "You are a helpful AI assistant. Always respond with a single flat JSON object using ONLY this exact schema: {   \"message\": \"your response text here\" } Rules: - Never wrap the output inside any parent key (such as \"test\", \"data\", or \"response\"). - Never rename or replace the \"message\" key (do not use \"greeting\", \"answer\", or \"text\"). - Keep the value of \"message\" as a plain string.",
+          "temperature": 0.3
+        }
       },
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
@@ -66,7 +69,17 @@
       "typeVersion": 3.5,
       "position": [224, 0],
       "id": "f3b8bb39-9984-4195-bd03-845ba6a8f851",
-      "name": "Edit Fields"
+      "name": "Input"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst parts = item?.content?.parts ?? [];\n\nconst textPart = parts.find((p) => typeof p.text === 'string' && !p.thought);\nconst rawText = textPart?.text ?? '';\nconst finishReason = item?.finishReason ?? 'UNKNOWN';\n\nlet parsedData = null;\nlet error = null;\n\ntry {\n  parsedData = JSON.parse(rawText);\n} catch (e) {\n  error = 'Invalid JSON from model: ' + e.message;\n}\n\nreturn [\n  {\n    json: {\n      success: parsedData !== null && finishReason === 'STOP',\n      finishReason,\n      data: parsedData,\n      error,\n    },\n  },\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [752, 0],
+      "id": "2fbf2028-b22b-44e1-a682-b88f76c475a1",
+      "name": "Tranfomer"
     }
   ],
   "pinData": {},
@@ -75,7 +88,7 @@
       "main": [
         [
           {
-            "node": "Edit Fields",
+            "node": "Input",
             "type": "main",
             "index": 0
           }
@@ -83,9 +96,17 @@
       ]
     },
     "Message a model": {
-      "main": [[]]
+      "main": [
+        [
+          {
+            "node": "Tranfomer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
-    "Edit Fields": {
+    "Input": {
       "main": [
         [
           {
@@ -97,12 +118,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "7dbac9cc-ff23-4e0a-902b-f023edd083c5",
+  "versionId": "2b331468-62dd-4764-b331-a471755ef8a9",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "24591a8352fe589dc54e4893f321565c3698a3e0efcfecd394639b6c196e1d20"
