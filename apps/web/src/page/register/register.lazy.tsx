@@ -12,7 +12,7 @@ function Register() {
   const [closeDeplayTooltip] = React.useState(500);
   const [timeoutTooltip] = React.useState(400);
   const [form, setForm] = React.useState<UseFormReturn<RegisterFormValues> | undefined>();
-  const { mutateAsync: registerAsync } = useRegister(form);
+  const { mutateAsync: registerAsync, isPending } = useRegister(form);
 
   return (
     <TooltipProvider closeDelay={closeDeplayTooltip} delay={deplayTooltip} timeout={timeoutTooltip}>
@@ -22,6 +22,7 @@ function Register() {
           // onGoogleLogin={() => {
           //   console.log('Google login clicked');
           // }}
+          isSubmitting={isPending}
           onSubmitForm={async (form, data) => {
             // console.log('Form submitted with data:', data);
             setForm(form);
