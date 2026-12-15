@@ -15,12 +15,17 @@ import {
   cn,
 } from '@evovocab/ui';
 import { isProduction } from '@evovocab/shared-utils';
-import { Link, useMatchRoute } from '@tanstack/react-router';
+import { Link, linkOptions, useMatchRoute } from '@tanstack/react-router';
 import { Menu } from 'lucide-react';
 
 type MainLayoutProps = {
   children?: React.ReactNode;
 };
+
+const ALL_NAV_ITEMS = linkOptions([
+  { to: '/playground', label: 'Playground' },
+  { to: '/test', label: 'Thử nghiệm' },
+]);
 
 const MainLayout = ({ children }: MainLayoutProps) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -28,7 +33,13 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   const matchRoute = useMatchRoute();
 
   const showRegister = !matchRoute({ to: '/register' });
+  const showLogin = !matchRoute({ to: '/login' });
   const isProduction_ = isProduction(import.meta.env);
+
+  const navItems = React.useMemo(
+    () => ALL_NAV_ITEMS.filter((item) => !(isProduction_ && item.to === '/playground')),
+    [isProduction_],
+  );
 
   const isSheetOpen = isMobile && isMenuOpen;
 
@@ -39,102 +50,135 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   };
 
   return (
-    <div className="bg-background mx-auto grid min-h-dvh w-full max-w-360 min-w-80 grid-rows-[56px_1fr] sm:grid-rows-[96px_1fr]">
-      <header className="border-border bg-background/95 sticky top-0 z-10 flex h-full w-full min-w-0 items-center justify-between border-b px-4 sm:px-8 lg:px-28">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-0">
+    <div className="bg-background mx-auto grid min-h-dvh w-full max-w-360 min-w-80 grid-rows-[56px_1fr] sm:grid-rows-[64px_1fr]">
+      <header className="border-border bg-background/95 sticky top-0 z-20 flex h-full w-full min-w-0 items-center justify-between gap-4 border-b px-4 backdrop-blur-md sm:px-8 lg:px-28">
+        {/* Left: Mobile trigger + Logo + Desktop nav */}
+        <div className="flex min-w-0 items-center gap-2 sm:gap-6 lg:gap-8">
           <Sheet open={isSheetOpen} onOpenChange={handleOpenChange}>
             <SheetTrigger>
               <Button
                 aria-label="Mở menu điều hướng"
                 className="sm:hidden"
                 size="icon-sm"
+                type="button"
                 variant="ghost"
               >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
 
-            <SheetContent className="flex w-72 flex-col justify-between" side="left">
+            <SheetContent className="flex w-72 flex-col justify-between p-0" side="left">
               <div>
-                <SheetHeader className="border-border border-b pb-4 text-left">
+                <SheetHeader className="border-border border-b px-4 py-3.5 text-left">
                   <SheetTitle className="flex items-center gap-2">
                     <BrandIcon className="h-6 w-auto" />
                     <BrandName className="h-6 w-auto" />
                   </SheetTitle>
                 </SheetHeader>
 
-                <nav className="mt-4 flex flex-col gap-1 px-2">
-                  {!isProduction_ && (
+                <nav aria-label="Điều hướng di động" className="flex flex-col gap-1 p-3">
+                  {navItems.map((item) => (
+                    <SheetClose key={item.to}>
+                      <Link
+                        to={item.to}
+                        activeProps={{
+                          className: 'bg-accent text-accent-foreground font-semibold',
+                        }}
+                        className={cn(
+                          buttonVariants({ variant: 'ghost', size: 'sm' }),
+                          'h-10 w-full justify-start px-3 text-sm',
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </SheetClose>
+                  ))}
+                </nav>
+              </div>
+
+              {(showRegister || showLogin) && (
+                <div className="border-border flex flex-col gap-2 border-t p-3">
+                  {showRegister && (
                     <SheetClose>
                       <Link
-                        className={cn(buttonVariants({ variant: 'ghost' }), 'w-full')}
-                        to="/playground"
+                        className={cn(buttonVariants({ size: 'sm' }), 'h-10 w-full')}
+                        to="/register"
                       >
-                        Playground
+                        Đăng ký
                       </Link>
                     </SheetClose>
                   )}
 
-                  <SheetClose>
-                    <Link className={cn(buttonVariants({ variant: 'ghost' }), 'w-full')} to="/test">
-                      Thử nghiệm
-                    </Link>
-                  </SheetClose>
-                </nav>
-              </div>
-
-              {showRegister && (
-                <SheetClose className="border-border border-t p-2">
-                  <Link className={cn(buttonVariants(), 'w-full')} to="/register">
-                    Đăng ký
-                  </Link>
-                </SheetClose>
+                  {showLogin && (
+                    <SheetClose>
+                      <Link
+                        to="/login"
+                        className={cn(
+                          buttonVariants({ size: 'sm', variant: 'outline' }),
+                          'h-10 w-full',
+                        )}
+                      >
+                        Đăng nhập
+                      </Link>
+                    </SheetClose>
+                  )}
+                </div>
               )}
             </SheetContent>
           </Sheet>
 
           {/* Logo */}
           <Link className="flex shrink-0 items-center gap-2" to="/">
-            <BrandIcon className="h-6 w-auto sm:h-7 lg:h-8" />
-            <BrandName className="hidden w-auto sm:block sm:h-7 lg:h-8" />
+            <BrandIcon className="h-6 w-auto sm:h-7" />
+            <BrandName className="hidden h-6 w-auto min-[380px]:block sm:h-7" />
           </Link>
 
-          <nav className="hidden items-center sm:flex">
-            {!isProduction_ && (
+          {/* Desktop Navigation */}
+          <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 sm:flex">
+            {navItems.map((item) => (
               <Link
-                to="/playground"
+                key={item.to}
+                to={item.to}
+                activeProps={{
+                  className: 'bg-accent/70 text-foreground font-semibold',
+                }}
                 className={cn(
-                  'sm:h-10 sm:px-3 sm:text-sm lg:h-11 lg:px-8 lg:text-base',
-                  buttonVariants({ size: 'sm', variant: 'link' }),
+                  buttonVariants({ size: 'sm', variant: 'ghost' }),
+                  'text-muted-foreground hover:text-foreground h-9 px-3.5 text-sm font-medium',
                 )}
               >
-                Playground
+                {item.label}
               </Link>
-            )}
-            <Link
-              to="/test"
-              className={cn(
-                buttonVariants({ size: 'sm', variant: 'link' }),
-                'sm:inline-flex sm:h-10 sm:px-3 sm:text-sm lg:h-11 lg:px-8 lg:text-base',
-              )}
-            >
-              Thử nghiệm
-            </Link>
+            ))}
           </nav>
         </div>
 
+        {/* Right: Auth actions + Theme toggle */}
         <div className="flex shrink-0 items-center gap-2">
+          {showLogin && (
+            <Link
+              to="/login"
+              className={cn(
+                buttonVariants({ size: 'sm', variant: 'outline' }),
+                'hidden h-9 px-4 text-sm sm:inline-flex',
+              )}
+            >
+              Đăng nhập
+            </Link>
+          )}
+
           {showRegister && (
             <Link
               to="/register"
               className={cn(
                 buttonVariants({ size: 'sm' }),
-                'sm:inline-flex sm:h-10 sm:px-3 sm:text-sm lg:h-11 lg:px-8 lg:text-base',
+                'hidden h-9 px-4 text-sm sm:inline-flex',
               )}
             >
               Đăng ký
             </Link>
           )}
+
           <ModeToggle />
         </div>
       </header>
