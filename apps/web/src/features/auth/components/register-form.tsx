@@ -20,7 +20,7 @@ import {
 import { normalizeFullName } from '@evovocab/shared-utils';
 
 import { registerSchema, type RegisterFormValues } from '../schemas/register.schema';
-// import { Link } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import { PasswordRequirements } from './password-requirements';
 
 interface RegisterFormProps {
@@ -241,13 +241,12 @@ export function RegisterForm({
         </FieldGroup>
       </form>
 
-      {/* Tính năng đang phát triển */}
-      {/* <p className="text-muted-foreground text-center text-sm">
+      <p className="text-muted-foreground text-center text-sm">
         Đã có tài khoản?
         <Button variant="link">
-          <Link to=".">Đăng nhập</Link>
+          <Link to="/login">Đăng nhập</Link>
         </Button>
-      </p> */}
+      </p>
 
       {/* Tính năng đang phát triển */}
       {/* <FieldSeparator className="w-full">Hoặc</FieldSeparator>
