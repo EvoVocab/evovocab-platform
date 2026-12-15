@@ -16,4 +16,13 @@ const mapToVocabulary = (raw: RawVocabulary): VocabularyWithRooWord => ({
 // RawVocabulary là kiểu được frontend giả định trước sẽ được đưa vào
 // Vocab lúc đầu cũng giả định nhưng phải được thay bằng kịch bản thật bên shared
 
-export { mapToVocabulary };
+const speakText = (text: string, lang: 'en-GB' | 'en-US') => {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang;
+  utterance.rate = 0.95;
+  window.speechSynthesis.speak(utterance);
+};
+
+export { mapToVocabulary, speakText };

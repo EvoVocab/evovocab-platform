@@ -24,6 +24,7 @@ import { useState } from 'react';
 import type { CefrLevel } from '@/features/vocab/type';
 import { toast } from 'sonner';
 import { useRelatedVocabs } from '@/features/vocab/hooks/use-related-vocabs';
+import { speakText } from '@/features/vocab/utilities';
 
 const CEFR_BADGE_STYLES: Record<CefrLevel, string> = {
   A1: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',
@@ -33,15 +34,6 @@ const CEFR_BADGE_STYLES: Record<CefrLevel, string> = {
   C1: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/20',
   C2: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/20',
 };
-
-function speakText(text: string, lang: 'en-GB' | 'en-US') {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang;
-  utterance.rate = 0.95;
-  window.speechSynthesis.speak(utterance);
-}
 
 function VocabDetail() {
   const { id } = useParams({ from: '/_main/vocab/$id/' });
