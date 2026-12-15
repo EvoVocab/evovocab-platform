@@ -55,17 +55,18 @@ const MainLayout = ({ children }: MainLayoutProps) => {
         {/* Left: Mobile trigger + Logo + Desktop nav */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-6 lg:gap-8">
           <Sheet open={isSheetOpen} onOpenChange={handleOpenChange}>
-            <SheetTrigger>
-              <Button
-                aria-label="Mở menu điều hướng"
-                className="sm:hidden"
-                size="icon-sm"
-                type="button"
-                variant="ghost"
-              >
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
+            <SheetTrigger
+              render={
+                <Button
+                  aria-label="Mở menu điều hướng"
+                  className="sm:hidden"
+                  size="icon-sm"
+                  variant="ghost"
+                >
+                  <Menu className="size-5" />
+                </Button>
+              }
+            />
 
             <SheetContent className="flex w-72 flex-col justify-between p-0" side="left">
               <div>

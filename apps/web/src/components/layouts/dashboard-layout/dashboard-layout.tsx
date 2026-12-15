@@ -79,13 +79,8 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <span className="truncate">{label}</span>
         </Link>
       );
-
       if (closeOnSelect) {
-        return (
-          <SheetClose key={itemKey} className="w-full">
-            {linkElement}
-          </SheetClose>
-        );
+        return <SheetClose key={itemKey} nativeButton={false} render={linkElement} />;
       }
 
       return linkElement;
@@ -120,16 +115,18 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       <header className="border-border bg-background/95 sticky top-0 z-10 flex h-full w-full min-w-0 items-center justify-between border-b px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-            <SheetTrigger>
-              <Button
-                aria-label="Mở menu điều hướng"
-                className="lg:hidden"
-                size="icon-sm"
-                variant="ghost"
-              >
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
+            <SheetTrigger
+              render={
+                <Button
+                  aria-label="Mở menu điều hướng"
+                  className="lg:hidden"
+                  size="icon-sm"
+                  variant="ghost"
+                >
+                  <Menu className="size-5" />
+                </Button>
+              }
+            />
 
             <SheetContent className="flex w-72 flex-col justify-between p-0" side="left">
               <div className="flex flex-col">
@@ -154,14 +151,17 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
               </div>
 
               <div className="border-border flex flex-col gap-2 border-t p-3">
-                <SheetClose>
-                  <Link
-                    {...REVIEW_CTA_LINK}
-                    className={cn(buttonVariants({ size: 'sm' }), 'h-10 w-full')}
-                  >
-                    <Sparkles className="size-4" />
-                    <span>Bắt đầu ôn tập</span>
-                  </Link>
+                <SheetClose
+                  nativeButton={false}
+                  render={
+                    <Link
+                      {...REVIEW_CTA_LINK}
+                      className={cn(buttonVariants({ size: 'sm' }), 'h-10 w-full')}
+                    />
+                  }
+                >
+                  <Sparkles className="size-4" />
+                  <span>Bắt đầu ôn tập</span>
                 </SheetClose>
               </div>
             </SheetContent>
