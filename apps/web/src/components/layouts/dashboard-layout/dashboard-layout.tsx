@@ -36,7 +36,7 @@ const PRIMARY_NAV_ITEMS = linkOptions([
   },
   {
     label: 'Phiên ôn tập',
-    to: '/dashboard/sesstion-study',
+    to: '/dashboard/session-study',
     icon: Sparkles,
   },
 ]);
