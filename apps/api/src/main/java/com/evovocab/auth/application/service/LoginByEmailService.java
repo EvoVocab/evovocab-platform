@@ -28,7 +28,7 @@ public class LoginByEmailService implements LoginUseCase {
 
     @Override
     public final String executeForEmail(LoginByEmailCommand command) {
-        UserAuthenticationResult user = userFacadePort.getUser(command.email());
+        UserAuthenticationResult user = userFacadePort.getUserByEmail(command.email());
 
         if (user == null) {
             throw new InvalidEmailOrPasswordException();

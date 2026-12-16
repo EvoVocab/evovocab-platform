@@ -1,6 +1,7 @@
 package com.evovocab.user.application.service;
 
-import com.evovocab.user.application.port.in.GetUserByEmailUseCase;
+import com.evovocab.user.application.port.in.GetUserUseCase;
+import com.evovocab.user.application.port.in.GetUserUseCase;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
 import com.evovocab.user.domain.repository.UserAccountRepository;
 import lombok.RequiredArgsConstructor;
@@ -8,12 +9,12 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class GetUserByEmailService implements GetUserByEmailUseCase {
+public class GetUserService implements GetUserUseCase {
 
     private final UserAccountRepository accountRepository;
 
     @Override
-    public UserAuthenticationResult getUser(String email) {
+    public UserAuthenticationResult getUserByEmail(String email) {
         return accountRepository
             .findByEmail(email)
             .map((account) ->

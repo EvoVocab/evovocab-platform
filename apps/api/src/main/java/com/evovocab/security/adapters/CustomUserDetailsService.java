@@ -15,7 +15,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public CustomUserDetails loadUserByUsername(String email) {
-        UserAuthenticationResult user = userAdapter.getUser(email);
+        UserAuthenticationResult user = userAdapter.getUserByEmail(email);
         if (user == null) {
             throw new UsernameNotFoundException("User not found");
         }

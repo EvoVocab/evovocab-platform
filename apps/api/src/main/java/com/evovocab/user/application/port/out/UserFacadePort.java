@@ -3,5 +3,5 @@ package com.evovocab.user.application.port.out;
 public interface UserFacadePort {
     UserResult createUserAccountByEmail(CreateUserByEmailData data);
 
-    UserAuthenticationResult getUser(String email);
+    UserAuthenticationResult getUserByEmail(String email);
 }

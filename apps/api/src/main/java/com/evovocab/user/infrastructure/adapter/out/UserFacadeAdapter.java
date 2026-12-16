@@ -2,7 +2,7 @@ package com.evovocab.user.infrastructure.adapter.out;
 
 import com.evovocab.user.application.port.in.CreateUserAccountUseCase;
 import com.evovocab.user.application.port.in.CreateUserByEmailCommand;
-import com.evovocab.user.application.port.in.GetUserByEmailUseCase;
+import com.evovocab.user.application.port.in.GetUserUseCase;
 import com.evovocab.user.application.port.out.CreateUserByEmailData;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
 import com.evovocab.user.application.port.out.UserFacadePort;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 public class UserFacadeAdapter implements UserFacadePort {
 
     private final CreateUserAccountUseCase createUserAccountUseCase;
-    private final GetUserByEmailUseCase getUserByEmailUseCase;
+    private final GetUserUseCase getUserUseCase;
 
     @Override
     public UserResult createUserAccountByEmail(CreateUserByEmailData data) {
@@ -27,7 +27,7 @@ public class UserFacadeAdapter implements UserFacadePort {
     }
 
     @Override
-    public UserAuthenticationResult getUser(String email) {
-        return getUserByEmailUseCase.getUser(email);
+    public UserAuthenticationResult getUserByEmail(String email) {
+        return getUserUseCase.getUserByEmail(email);
     }
 }
