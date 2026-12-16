@@ -281,4 +281,4 @@ function VocabDetail() {
   );
 }
 
-export { VocabDetail };
+export default VocabDetail;

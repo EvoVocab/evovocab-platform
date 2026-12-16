@@ -14,4 +14,4 @@ function Test() {
   );
 }
 
-export { Test };
+export default Test;

@@ -231,4 +231,4 @@ function Playground() {
   );
 }
 
-export { Playground };
+export default Playground;
