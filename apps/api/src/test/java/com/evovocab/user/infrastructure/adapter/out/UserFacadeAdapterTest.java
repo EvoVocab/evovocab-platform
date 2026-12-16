@@ -11,6 +11,7 @@ import com.evovocab.user.application.port.in.CreateUserByEmailCommand;
 import com.evovocab.user.application.port.out.CreateUserByEmailData;
 import com.evovocab.user.application.port.out.UserResult;
 import com.evovocab.user.domain.exception.EmailAlreadyExistsException;
+import java.time.Instant;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,7 +32,15 @@ class UserFacadeAdapterTest {
     void mapsEmailRegistrationDataToCommandAndReturnsUseCaseResult() {
         CreateUserByEmailData data = new CreateUserByEmailData("Nguyen Van A", "account@example.com", "TestPassword1!");
         CreateUserByEmailCommand command = new CreateUserByEmailCommand(data.fullName(), data.email(), data.password());
-        UserResult expected = new UserResult(UUID.randomUUID(), data.fullName(), data.email(), "INACTIVE", "EMAIL");
+        UserResult expected = new UserResult(
+            UUID.randomUUID(),
+            data.email(),
+            "EMAIL",
+            "INACTIVE",
+            Instant.now(),
+            Instant.now(),
+            null
+        );
         when(createUserAccountUseCase.executeForEmail(command)).thenReturn(expected);
 
         assertSame(expected, adapter.createUserAccountByEmail(data));

@@ -6,6 +6,7 @@ import com.evovocab.user.application.port.out.CreateUserByEmailData;
 import com.evovocab.user.application.port.out.UserFacadePort;
 import com.evovocab.user.application.port.out.UserResult;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -13,10 +14,16 @@ import org.springframework.stereotype.Service;
 public class RegisterByEmailService implements RegisterUseCase {
 
     private final UserFacadePort userFacadePort;
+    // tạm
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public String executeForEmail(RegisterByEmailCommand command) {
-        CreateUserByEmailData data = new CreateUserByEmailData(command.fullName(), command.email(), command.password());
+        CreateUserByEmailData data = new CreateUserByEmailData(
+            command.fullName(),
+            command.email(),
+            passwordEncoder.encode(command.password())
+        );
         UserResult userResult = userFacadePort.createUserAccountByEmail(data);
         return userResult.email();
     }
