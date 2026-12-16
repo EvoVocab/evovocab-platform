@@ -23,6 +23,6 @@ public class UserController {
     @GetMapping("/v1/users/me")
     @ResponseStatus(HttpStatus.OK)
     public ApiResponse<UserResponse> getMe() {
-        return ApiResponse.success(getUserUseCase.getMe(), "Lấy thông tin người dùng thành công");
+        return ApiResponse.success(getUserUseCase.getMe());
     }
 }
