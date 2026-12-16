@@ -27,19 +27,17 @@ public class ContextManager {
     }
 
     public String getCurrentToken() {
-        {
-            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-            if (authentication == null || !authentication.isAuthenticated()) {
-                return null;
-            }
-
-            if (authentication.getCredentials() instanceof String token && !token.isBlank()) {
-                return token;
-            }
-
+        if (authentication == null || !authentication.isAuthenticated()) {
             return null;
         }
+
+        if (authentication.getCredentials() instanceof String token && !token.isBlank()) {
+            return token;
+        }
+
+        return null;
     }
 
     public UserDetails getCurrentUser() {
