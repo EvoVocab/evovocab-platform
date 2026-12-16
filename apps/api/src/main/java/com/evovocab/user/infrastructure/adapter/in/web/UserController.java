@@ -14,14 +14,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-@SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("isAuthenticated()")
 public class UserController {
 
     private final GetUserUseCase getUserUseCase;
 
     @GetMapping("/v1/users/me")
     @ResponseStatus(HttpStatus.OK)
+    @PreAuthorize("isAuthenticated()")
+    @SecurityRequirement(name = "bearerAuth")
     public ApiResponse<UserResponse> getMe() {
         return ApiResponse.success(getUserUseCase.getMe());
     }
