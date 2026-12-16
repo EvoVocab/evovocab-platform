@@ -6,6 +6,7 @@ import com.evovocab.auth.domain.exception.GoogleLinkedAccountException;
 import com.evovocab.auth.domain.exception.InactiveAccountException;
 import com.evovocab.auth.domain.exception.InvalidEmailOrPasswordException;
 import com.evovocab.security.adapters.ContextManager;
+import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.providers.TokenProvider;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
 import com.evovocab.user.application.port.out.UserFacadePort;
@@ -46,7 +47,7 @@ public class LoginByEmailService implements LoginUseCase {
             throw new InactiveAccountException();
         }
 
-        UserDetails userDetails = userDetailsService.loadUserByUsername(user.email());
+        CustomUserDetails userDetails = (CustomUserDetails) userDetailsService.loadUserByUsername(user.email());
         String acccessToken = tokenProvider.generateToken(userDetails);
 
         adapter.setContextAsUser(userDetails, acccessToken);

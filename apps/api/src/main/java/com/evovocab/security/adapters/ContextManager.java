@@ -15,7 +15,7 @@ public class ContextManager {
 
     private final HttpServletRequest request;
 
-    public void setContextAsUser(UserDetails userDetails, String token) {
+    public void setContextAsUser(CustomUserDetails userDetails, String token) {
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
             userDetails,
             token,
@@ -40,14 +40,14 @@ public class ContextManager {
         return null;
     }
 
-    public UserDetails getCurrentUser() {
+    public CustomUserDetails getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         if (authentication == null || !authentication.isAuthenticated()) {
             return null;
         }
 
-        if (authentication.getPrincipal() instanceof UserDetails userDetails) {
+        if (authentication.getPrincipal() instanceof CustomUserDetails userDetails) {
             return userDetails;
         }
 
