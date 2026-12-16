@@ -5,6 +5,7 @@ configuration.ts
 docs/ActuatorApi.md
 docs/ApiResponseListTask.md
 docs/ApiResponseListVocabulary.md
+docs/ApiResponseLoginResponse.md
 docs/ApiResponseRegisterResponse.md
 docs/ApiResponseTask.md
 docs/ApiResponseVocabulary.md
@@ -13,6 +14,8 @@ docs/AuthControllerApi.md
 docs/CreateTaskRequest.md
 docs/ErrorResponse.md
 docs/Link.md
+docs/LoginRequest.md
+docs/LoginResponse.md
 docs/RegisterRequest.md
 docs/RegisterResponse.md
 docs/Task.md

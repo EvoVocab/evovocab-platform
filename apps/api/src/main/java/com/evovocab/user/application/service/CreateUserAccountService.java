@@ -13,7 +13,6 @@ import com.evovocab.user.domain.model.UserProfile;
 import com.evovocab.user.domain.repository.UserAccountRepository;
 import java.time.Instant;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +21,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class CreateUserAccountService implements CreateUserAccountUseCase {
 
     private final UserAccountRepository accountRepository;
-    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
@@ -35,13 +33,13 @@ public class CreateUserAccountService implements CreateUserAccountUseCase {
 
         UserAccountId id = UserAccountId.generate();
         Instant now = Instant.now();
-        Password password = Password.fromHash(passwordEncoder.encode(command.password()));
+        Password password = Password.fromHash(command.password());
         UserProfile profile = new UserProfile(id, command.fullName(), now, now);
         UserAccount account = new UserAccount(
             id,
             email,
             password,
-            UserAccountStatus.INACTIVE,
+            UserAccountStatus.ACTIVE,
             UserAccountProvider.EMAIL,
             null,
             now,
