@@ -90,10 +90,12 @@ class CreateUserAccountServiceTest {
             () -> assertEquals(account.getCreatedAt(), account.getProfile().getCreatedAt()),
             () -> assertEquals(account.getUpdatedAt(), account.getProfile().getUpdatedAt()),
             () -> assertEquals(account.getId().getValue(), result.id()),
-            () -> assertEquals(account.getProfile().getFullName(), result.fullName()),
             () -> assertEquals(account.getEmail(), result.email()),
+            () -> assertEquals(account.getProvider().name(), result.provider()),
             () -> assertEquals(account.getStatus().name(), result.status()),
-            () -> assertEquals(account.getProvider().name(), result.provider())
+            () -> assertEquals(account.getCreatedAt(), result.createdAt()),
+            () -> assertEquals(account.getUpdatedAt(), result.updatedAt()),
+            () -> assertEquals(account.getDeletedAt(), result.deletedAt())
         );
     }
 
@@ -123,10 +125,12 @@ class CreateUserAccountServiceTest {
         assertEquals(
             new UserResult(
                 savedAccount.getId().getValue(),
-                savedAccount.getProfile().getFullName(),
                 savedAccount.getEmail(),
+                savedAccount.getProvider().name(),
                 savedAccount.getStatus().name(),
-                savedAccount.getProvider().name()
+                savedAccount.getCreatedAt(),
+                savedAccount.getUpdatedAt(),
+                savedAccount.getDeletedAt()
             ),
             result
         );

@@ -54,10 +54,12 @@ public class CreateUserAccountService implements CreateUserAccountUseCase {
 
         return new UserResult(
             savedUserAccount.getId().getValue(),
-            savedUserAccount.getProfile().getFullName(),
             savedUserAccount.getEmail(),
+            savedUserAccount.getProvider().name(),
             savedUserAccount.getStatus().name(),
-            savedUserAccount.getProvider().name()
+            savedUserAccount.getCreatedAt(),
+            savedUserAccount.getUpdatedAt(),
+            savedUserAccount.getDeletedAt()
         );
     }
 }
