@@ -8,5 +8,5 @@ public interface TokenProvider {
 
     boolean validateToken(String token);
 
-    TokenRequest extractTokenRequestDto(String token);
+    TokenRequest extractTokenRequest(String token);
 }

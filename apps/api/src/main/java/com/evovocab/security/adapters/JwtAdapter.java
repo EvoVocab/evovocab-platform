@@ -69,7 +69,7 @@ public class JwtAdapter implements TokenProvider {
     }
 
     @Override
-    public TokenRequest extractTokenRequestDto(String token) {
+    public TokenRequest extractTokenRequest(String token) {
         Claims claims = Jwts.parser().verifyWith(secretKey()).build().parseSignedClaims(token).getPayload();
 
         return TokenRequest.builder()
