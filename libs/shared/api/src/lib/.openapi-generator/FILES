@@ -8,6 +8,7 @@ docs/ApiResponseListVocabulary.md
 docs/ApiResponseLoginResponse.md
 docs/ApiResponseRegisterResponse.md
 docs/ApiResponseTask.md
+docs/ApiResponseUserResponse.md
 docs/ApiResponseVocabulary.md
 docs/ApiResponseVoid.md
 docs/AuthControllerApi.md
@@ -21,6 +22,8 @@ docs/RegisterResponse.md
 docs/Task.md
 docs/TaskControllerApi.md
 docs/UpdateTaskRequest.md
+docs/UserControllerApi.md
+docs/UserResponse.md
 docs/Vocabulary.md
 docs/VocabularyControllerApi.md
 index.ts
