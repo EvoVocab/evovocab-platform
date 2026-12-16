@@ -167,7 +167,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
             </SheetContent>
           </Sheet>
 
-          <Link className="flex shrink-0 items-center gap-2 lg:hidden" to="/">
+          <Link className="flex shrink-0 items-center gap-2 lg:hidden" to="/dashboard">
             <BrandIcon className="h-6 w-auto sm:h-7" />
             <BrandName className="hidden w-auto sm:block sm:h-7" />
           </Link>
