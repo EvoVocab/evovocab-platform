@@ -9,7 +9,7 @@ import {
   cn,
 } from '@evovocab/ui';
 import { useGetVocab } from '@/features/vocab/hooks/use-get-vocab';
-import { Link, useParams } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -35,9 +35,12 @@ const CEFR_BADGE_STYLES: Record<CefrLevel, string> = {
   C2: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/20',
 };
 
-function VocabDetail() {
-  const { id } = useParams({ from: '/_main/vocab/$id/' });
-  const { data: vocab } = useGetVocab({ id: Number(id) });
+interface VocabDetailProps {
+  vocabId: number;
+}
+
+function VocabDetail({ vocabId }: VocabDetailProps) {
+  const { data: vocab } = useGetVocab({ id: vocabId });
   const { data: relatedVocabs = [] } = useRelatedVocabs({ currentVocab: vocab });
   const [copied, setCopied] = useState(false);
 
@@ -56,8 +59,8 @@ function VocabDetail() {
     return (
       <div className="col-span-full mx-auto flex w-full max-w-3xl flex-col items-center justify-center gap-4 py-16 text-center">
         <p className="text-muted-foreground text-base">
-          Không tìm thấy từ vựng với mã <span className="text-foreground font-semibold">#{id}</span>
-          .
+          Không tìm thấy từ vựng với mã{' '}
+          <span className="text-foreground font-semibold">#{vocabId}</span>.
         </p>
         <Link className={buttonVariants({ variant: 'link' })} to="/">
           <ArrowLeft className="mr-2 size-4" />
