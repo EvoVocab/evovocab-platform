@@ -19,3 +19,4 @@ export * from './popover';
 export * from './scroll-area';
 export * from './skeleton';
 export * from './command';
+export * from './avatar';
