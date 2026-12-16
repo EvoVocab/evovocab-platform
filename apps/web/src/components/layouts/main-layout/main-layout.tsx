@@ -52,14 +52,14 @@ const MainLayout = ({ children }: MainLayoutProps) => {
   return (
     <div className="bg-background mx-auto grid min-h-dvh w-full max-w-360 min-w-80 grid-rows-[56px_1fr] sm:grid-rows-[64px_1fr]">
       <header className="border-border bg-background/95 sticky top-0 z-20 flex h-full w-full min-w-0 items-center justify-between gap-4 border-b px-4 backdrop-blur-md sm:px-8 lg:px-28">
-        {/* Left: Mobile trigger + Logo + Desktop nav */}
-        <div className="flex min-w-0 items-center gap-2 sm:gap-6 lg:gap-8">
+        {/* Left: Mobile/Small-screen trigger + Logo + Tablet/Desktop nav */}
+        <div className="flex min-w-0 items-center gap-2 md:gap-6 lg:gap-8">
           <Sheet open={isSheetOpen} onOpenChange={handleOpenChange}>
             <SheetTrigger
               render={
                 <Button
                   aria-label="Mở menu điều hướng"
-                  className="sm:hidden"
+                  className="md:hidden"
                   size="icon-sm"
                   variant="ghost"
                 >
@@ -134,8 +134,8 @@ const MainLayout = ({ children }: MainLayoutProps) => {
             <BrandName className="hidden h-6 w-auto min-[380px]:block sm:h-7" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 sm:flex">
+          {/* Tablet & Desktop Navigation (>= 768px) */}
+          <nav aria-label="Điều hướng chính" className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
               <Link
                 key={item.to}
@@ -161,7 +161,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
               to="/login"
               className={cn(
                 buttonVariants({ size: 'sm', variant: 'outline' }),
-                'hidden h-9 px-4 text-sm sm:inline-flex',
+                'hidden h-9 px-4 text-sm md:inline-flex',
               )}
             >
               Đăng nhập
@@ -173,7 +173,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
               to="/register"
               className={cn(
                 buttonVariants({ size: 'sm' }),
-                'hidden h-9 px-4 text-sm sm:inline-flex',
+                'hidden h-9 px-4 text-sm md:inline-flex',
               )}
             >
               Đăng ký
