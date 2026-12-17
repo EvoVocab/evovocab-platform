@@ -1,10 +1,14 @@
 package com.evovocab.user.application.service;
 
+import com.evovocab.security.adapters.ContextManager;
+import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.user.application.port.in.GetUserUseCase;
 import com.evovocab.user.application.port.in.GetUserUseCase;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
 import com.evovocab.user.domain.repository.UserAccountRepository;
+import com.evovocab.user.infrastructure.adapter.in.web.dto.response.UserResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,6 +16,7 @@ import org.springframework.stereotype.Service;
 public class GetUserService implements GetUserUseCase {
 
     private final UserAccountRepository accountRepository;
+    private final ContextManager contextManager;
 
     @Override
     public UserAuthenticationResult getUserByEmail(String email) {
@@ -25,6 +30,16 @@ public class GetUserService implements GetUserUseCase {
                     account.getProvider().name()
                 )
             )
+            .orElse(null);
+    }
+
+    @Override
+    public UserResponse getMe() {
+        CustomUserDetails userDetails = contextManager.getCurrentUser();
+
+        return accountRepository
+            .findByEmail(userDetails.getUsername())
+            .map((account) -> new UserResponse(account.getEmail(), account.getProfile().getFullName()))
             .orElse(null);
     }
 }
