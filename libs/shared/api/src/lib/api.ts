@@ -41,6 +41,12 @@ export interface ApiResponseLoginResponse {
     'data'?: LoginResponse;
     'timestamp'?: number;
 }
+export interface ApiResponseNotebookVocabBankPageResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: NotebookVocabBankPageResponse;
+    'timestamp'?: number;
+}
 export interface ApiResponseRegisterResponse {
     'status'?: number;
     'message'?: string;
@@ -94,6 +100,23 @@ export interface LoginRequest {
 }
 export interface LoginResponse {
     'accessToken'?: string;
+}
+export interface NotebookVocabBankPageResponse {
+    'items'?: Array<NotebookVocabBankResponse>;
+    'page'?: number;
+    'hasNext'?: boolean;
+    'total'?: number;
+}
+export interface NotebookVocabBankResponse {
+    'id'?: number;
+    'word'?: string;
+    'partOfSpeech'?: string;
+    'ipaUk'?: string;
+    'ipaUs'?: string;
+    'meaningVi'?: string;
+    'cefrLevel'?: string;
+    'topic'?: string;
+    'isSaved'?: boolean;
 }
 export interface RegisterRequest {
     'fullName'?: string;
@@ -779,6 +802,128 @@ export class AuthControllerApi extends BaseAPI {
      */
     public register(registerRequest: RegisterRequest, options?: RawAxiosRequestConfig) {
         return AuthControllerApiFp(this.configuration).register(registerRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * NotebookControllerApi - axios parameter creator
+ */
+export const NotebookControllerApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {string} [keyword] 
+         * @param {Array<string>} [cefrLevels] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        loadVocabBank: async (page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/notebooks/vocab-bank`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+            if (keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
+            }
+
+            if (cefrLevels) {
+                localVarQueryParameter['cefrLevels'] = cefrLevels;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * NotebookControllerApi - functional programming interface
+ */
+export const NotebookControllerApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = NotebookControllerApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {string} [keyword] 
+         * @param {Array<string>} [cefrLevels] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async loadVocabBank(page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseNotebookVocabBankPageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.loadVocabBank(page, size, keyword, cefrLevels, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.loadVocabBank']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * NotebookControllerApi - factory interface
+ */
+export const NotebookControllerApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = NotebookControllerApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {string} [keyword] 
+         * @param {Array<string>} [cefrLevels] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        loadVocabBank(page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseNotebookVocabBankPageResponse> {
+            return localVarFp.loadVocabBank(page, size, keyword, cefrLevels, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * NotebookControllerApi - object-oriented interface
+ */
+export class NotebookControllerApi extends BaseAPI {
+    /**
+     * 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {string} [keyword] 
+     * @param {Array<string>} [cefrLevels] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public loadVocabBank(page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).loadVocabBank(page, size, keyword, cefrLevels, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
