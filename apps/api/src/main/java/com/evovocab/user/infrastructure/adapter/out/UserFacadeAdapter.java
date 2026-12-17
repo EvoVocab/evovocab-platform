@@ -7,6 +7,8 @@ import com.evovocab.user.application.port.out.CreateUserByEmailData;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
 import com.evovocab.user.application.port.out.UserFacadePort;
 import com.evovocab.user.application.port.out.UserResult;
+import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -29,5 +31,10 @@ public class UserFacadeAdapter implements UserFacadePort {
     @Override
     public UserAuthenticationResult getUserByEmail(String email) {
         return getUserUseCase.getUserByEmail(email);
+    }
+
+    @Override
+    public Optional<UUID> findAccountIdByEmail(String email) {
+        return getUserUseCase.findAccountIdByEmail(email);
     }
 }

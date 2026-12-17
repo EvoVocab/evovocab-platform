@@ -3,12 +3,12 @@ package com.evovocab.user.application.service;
 import com.evovocab.security.adapters.ContextManager;
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.user.application.port.in.GetUserUseCase;
-import com.evovocab.user.application.port.in.GetUserUseCase;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
 import com.evovocab.user.domain.repository.UserAccountRepository;
 import com.evovocab.user.infrastructure.adapter.in.web.dto.response.UserResponse;
+import java.util.Optional;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -31,6 +31,11 @@ public class GetUserService implements GetUserUseCase {
                 )
             )
             .orElse(null);
+    }
+
+    @Override
+    public Optional<UUID> findAccountIdByEmail(String email) {
+        return accountRepository.findByEmail(email).map((account) -> account.getId().getValue());
     }
 
     @Override

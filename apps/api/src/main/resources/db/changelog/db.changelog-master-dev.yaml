@@ -38,3 +38,11 @@ databaseChangeLog:
   - include:
       file: test/20261217-05-create-learner-profiles.sql
       relativeToChangelogFile: true
+
+  - include:
+      file: test/20261218-06-create-notebook-entries.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261218-07-create-personalized-examples.sql
+      relativeToChangelogFile: true

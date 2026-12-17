@@ -2,6 +2,7 @@ package com.evovocab.test.vocab;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -11,6 +12,29 @@ public interface VocabularyRepository extends JpaRepository<VocabularyEntity, In
     Optional<VocabularyEntity> findByIdAndDeletedAtIsNull(Integer id);
 
     Optional<VocabularyEntity> findByDeletedAtIsNullAndWord(String word);
+
+    @Query(
+        value = """
+        SELECT vocabulary
+        FROM VocabularyEntity vocabulary
+        WHERE vocabulary.deletedAt IS NULL
+          AND (:keyword IS NULL OR LOWER(vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%')))
+          AND vocabulary.cefrLevel IN :cefrLevels
+        ORDER BY vocabulary.word ASC
+        """,
+        countQuery = """
+        SELECT COUNT(vocabulary)
+        FROM VocabularyEntity vocabulary
+        WHERE vocabulary.deletedAt IS NULL
+          AND (:keyword IS NULL OR LOWER(vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%')))
+          AND vocabulary.cefrLevel IN :cefrLevels
+        """
+    )
+    Page<VocabularyEntity> searchVocabularyBank(
+        @Param("keyword") String keyword,
+        @Param("cefrLevels") List<String> cefrLevels,
+        Pageable pageable
+    );
 
     @Query(
         """
