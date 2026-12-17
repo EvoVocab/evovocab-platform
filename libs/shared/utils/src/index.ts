@@ -11,4 +11,14 @@ function normalizeFullName(raw: string): string {
     .join(' ');
 }
 
-export { isDevelopment, isProduction, normalizeFullName };
+function normalizeSearchKeyword(raw: string): string {
+  return raw.slice(0, 100).trim().toLowerCase().normalize('NFC');
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+export { isDevelopment, isProduction, normalizeFullName, normalizeSearchKeyword, sleep };

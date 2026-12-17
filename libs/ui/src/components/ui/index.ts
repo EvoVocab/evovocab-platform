@@ -20,3 +20,7 @@ export * from './scroll-area';
 export * from './skeleton';
 export * from './command';
 export * from './avatar';
+export * from './select';
+export * from './alert-dialog';
+export * from './switch';
+export * from './progress';
