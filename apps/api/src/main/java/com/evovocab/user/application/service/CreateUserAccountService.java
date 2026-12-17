@@ -34,7 +34,19 @@ public class CreateUserAccountService implements CreateUserAccountUseCase {
         UserAccountId id = UserAccountId.generate();
         Instant now = Instant.now();
         Password password = Password.fromHash(command.password());
-        UserProfile profile = new UserProfile(id, command.fullName(), now, now);
+        UserProfile profile = new UserProfile(
+            id,
+            command.fullName(),
+            now,
+            now,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            false
+        );
         UserAccount account = new UserAccount(
             id,
             email,

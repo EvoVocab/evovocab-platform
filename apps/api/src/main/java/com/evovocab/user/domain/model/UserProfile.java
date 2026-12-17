@@ -6,22 +6,41 @@ import java.util.List;
 public class UserProfile {
 
     private final UserAccountId accountId;
-    private String fullName;
+    private final String fullName;
     private final Instant createdAt;
-    private Instant updatedAt;
-    private String englishVariant;
-    private String currentLevel;
-    private String learningGoal;
-    private String occupation;
-    private String preferredTone;
-    private List<String> interests;
-    private boolean onboardingCompleted;
+    private final Instant updatedAt;
+    private final String englishVariant;
+    private final String currentLevel;
+    private final String learningGoal;
+    private final String occupation;
+    private final String preferredTone;
+    private final List<String> interests;
+    private final boolean onboardingCompleted;
 
-    public UserProfile(UserAccountId accountId, String fullName, Instant createdAt, Instant updatedAt) {
+    public UserProfile(
+        UserAccountId accountId,
+        String fullName,
+        Instant createdAt,
+        Instant updatedAt,
+        String englishVariant,
+        String currentLevel,
+        String learningGoal,
+        String occupation,
+        String preferredTone,
+        List<String> interests,
+        boolean onboardingCompleted
+    ) {
         this.accountId = accountId;
         this.fullName = fullName;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+        this.englishVariant = englishVariant;
+        this.currentLevel = currentLevel;
+        this.learningGoal = learningGoal;
+        this.occupation = occupation;
+        this.preferredTone = preferredTone;
+        this.interests = interests == null ? null : List.copyOf(interests);
+        this.onboardingCompleted = onboardingCompleted;
     }
 
     public UserAccountId getAccountId() {
@@ -66,33 +85,5 @@ public class UserProfile {
 
     public boolean isOnboardingCompleted() {
         return onboardingCompleted;
-    }
-
-    public void setEnglishVariant(String value) {
-        englishVariant = value;
-    }
-
-    public void setCurrentLevel(String value) {
-        currentLevel = value;
-    }
-
-    public void setLearningGoal(String value) {
-        learningGoal = value;
-    }
-
-    public void setOccupation(String value) {
-        occupation = value;
-    }
-
-    public void setPreferredTone(String value) {
-        preferredTone = value;
-    }
-
-    public void setInterests(List<String> value) {
-        interests = value;
-    }
-
-    public void setOnboardingCompleted(boolean value) {
-        onboardingCompleted = value;
     }
 }
