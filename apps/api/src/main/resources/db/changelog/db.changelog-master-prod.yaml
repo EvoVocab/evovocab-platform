@@ -30,3 +30,11 @@ databaseChangeLog:
   - include:
       file: test/20261203-03-create-vocabularies.sql
       relativeToChangelogFile: true
+
+  - include:
+      file: test/20261217-04-drop-user-profiles.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261217-05-create-learner-profiles.sql
+      relativeToChangelogFile: true
