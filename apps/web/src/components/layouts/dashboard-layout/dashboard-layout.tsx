@@ -88,23 +88,23 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
 
   return (
     <div className="bg-background mx-auto grid min-h-dvh w-full max-w-360 min-w-80 grid-rows-[56px_1fr] lg:grid-cols-[260px_1fr] lg:grid-rows-[64px_1fr]">
-      <aside className="border-border bg-background hidden lg:row-span-2 lg:flex lg:flex-col lg:justify-between lg:border-r">
-        <div className="flex flex-col">
-          <div className="border-border flex h-16 items-center border-b px-6">
+      <aside className="border-border bg-background hidden lg:sticky lg:top-0 lg:row-span-2 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:border-r">
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="border-border flex h-16 shrink-0 items-center border-b px-6">
             <Link className="flex shrink-0 items-center gap-2.5" to="/dashboard">
               <BrandIcon className="h-7 w-auto" />
               <BrandName className="h-7 w-auto" />
             </Link>
           </div>
 
-          <div className="flex flex-col gap-6 p-4">
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4">
             <nav aria-label="Điều hướng chính" className="flex flex-col gap-1">
               {renderNavLinks(PRIMARY_NAV_ITEMS)}
             </nav>
           </div>
         </div>
 
-        <div className="border-border flex flex-col gap-2 border-t p-3">
+        <div className="border-border flex shrink-0 flex-col gap-2 border-t p-3">
           <Link {...REVIEW_CTA_LINK} className={cn(buttonVariants({ size: 'sm' }), 'h-10 w-full')}>
             <Sparkles className="size-4" />
             <span>Bắt đầu ôn tập</span>
