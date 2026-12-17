@@ -42,12 +42,10 @@ public interface UserAccountMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "auditMetadata.createdAt", source = "createdAt")
     @Mapping(target = "auditMetadata.updatedAt", source = "updatedAt")
-    @Mapping(target = "onboardingCompleted", source = "onboardingCompleted")
     UserProfileEntity toJpaEntity(UserProfile profile);
 
     @Mapping(target = "createdAt", source = "auditMetadata.createdAt")
     @Mapping(target = "updatedAt", source = "auditMetadata.updatedAt")
     @Mapping(target = "accountId", source = "id")
-    @Mapping(target = "onboardingCompleted", source = "onboardingCompleted")
     UserProfile toDomainEntity(UserProfileEntity entity);
 }
