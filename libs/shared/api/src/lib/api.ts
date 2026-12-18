@@ -41,6 +41,24 @@ export interface ApiResponseLoginResponse {
     'data'?: LoginResponse;
     'timestamp'?: number;
 }
+export interface ApiResponseNotebookEntryPageResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: NotebookEntryPageResponse;
+    'timestamp'?: number;
+}
+export interface ApiResponseNotebookEntryResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: NotebookEntryResponse;
+    'timestamp'?: number;
+}
+export interface ApiResponseNotebookVocabBankPageResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: NotebookVocabBankPageResponse;
+    'timestamp'?: number;
+}
 export interface ApiResponseRegisterResponse {
     'status'?: number;
     'message'?: string;
@@ -51,6 +69,12 @@ export interface ApiResponseTask {
     'status'?: number;
     'message'?: string;
     'data'?: Task;
+    'timestamp'?: number;
+}
+export interface ApiResponseUpdateNotebookEntryResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: UpdateNotebookEntryResponse;
     'timestamp'?: number;
 }
 export interface ApiResponseUserResponse {
@@ -70,6 +94,9 @@ export interface ApiResponseVoid {
     'message'?: string;
     'data'?: any;
     'timestamp'?: number;
+}
+export interface CreateNotebookEntryRequest {
+    'vocabularyId': number;
 }
 export interface CreateTaskRequest {
     'title': string;
@@ -95,6 +122,51 @@ export interface LoginRequest {
 export interface LoginResponse {
     'accessToken'?: string;
 }
+export interface NotebookEntryPageResponse {
+    'items'?: Array<NotebookEntryResponse>;
+    'page'?: number;
+    'hasNext'?: boolean;
+    'total'?: number;
+}
+export interface NotebookEntryResponse {
+    'id'?: string;
+    'vocabId'?: string;
+    'word'?: string;
+    'partOfSpeech'?: string;
+    'ipaUk'?: string;
+    'ipaUs'?: string;
+    'cefrLevel'?: string;
+    'topic'?: string;
+    'meaningVi'?: string;
+    'definitionEn'?: string;
+    'exampleEn'?: string;
+    'exampleVi'?: string;
+    'thumbnailUrl'?: string;
+    'status'?: string;
+    'proficiencyScore'?: number;
+    'nextLevelRequiredScore'?: number;
+    'currentLevel'?: number;
+    'highestLevelReached'?: number;
+    'levelCounter'?: { [key: string]: any | null; };
+    'dueAt'?: string;
+}
+export interface NotebookVocabBankPageResponse {
+    'items'?: Array<NotebookVocabBankResponse>;
+    'page'?: number;
+    'hasNext'?: boolean;
+    'total'?: number;
+}
+export interface NotebookVocabBankResponse {
+    'id'?: number;
+    'word'?: string;
+    'partOfSpeech'?: string;
+    'ipaUk'?: string;
+    'ipaUs'?: string;
+    'meaningVi'?: string;
+    'cefrLevel'?: string;
+    'topic'?: string;
+    'isSaved'?: boolean;
+}
 export interface RegisterRequest {
     'fullName'?: string;
     'email'?: string;
@@ -108,6 +180,10 @@ export interface Task {
     'title'?: string;
     'description'?: string;
     'isCompleted'?: boolean;
+}
+export interface UpdateNotebookEntryResponse {
+    'id'?: string;
+    'status'?: string;
 }
 export interface UpdateTaskRequest {
     'title': string;
@@ -779,6 +855,394 @@ export class AuthControllerApi extends BaseAPI {
      */
     public register(registerRequest: RegisterRequest, options?: RawAxiosRequestConfig) {
         return AuthControllerApiFp(this.configuration).register(registerRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * NotebookControllerApi - axios parameter creator
+ */
+export const NotebookControllerApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {CreateNotebookEntryRequest} createNotebookEntryRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createEntry: async (createNotebookEntryRequest: CreateNotebookEntryRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'createNotebookEntryRequest' is not null or undefined
+            assertParamExists('createEntry', 'createNotebookEntryRequest', createNotebookEntryRequest)
+            const localVarPath = `/v1/notebooks/entries`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/problem+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(createNotebookEntryRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEntry: async (entryId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('deleteEntry', 'entryId', entryId)
+            const localVarPath = `/v1/notebooks/entries/{entryId}`
+                .replace('{entryId}', encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEntries: async (page?: number, size?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/notebooks/entries`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {string} [keyword] 
+         * @param {Array<string>} [cefrLevels] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        loadVocabBank: async (page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/notebooks/vocab-bank`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+            if (keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
+            }
+
+            if (cefrLevels) {
+                localVarQueryParameter['cefrLevels'] = cefrLevels;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateEntryStatus: async (entryId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'entryId' is not null or undefined
+            assertParamExists('updateEntryStatus', 'entryId', entryId)
+            const localVarPath = `/v1/notebooks/entries/{entryId}`
+                .replace('{entryId}', encodeURIComponent(String(entryId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PATCH', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * NotebookControllerApi - functional programming interface
+ */
+export const NotebookControllerApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = NotebookControllerApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {CreateNotebookEntryRequest} createNotebookEntryRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createEntry(createNotebookEntryRequest: CreateNotebookEntryRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseNotebookEntryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createEntry(createNotebookEntryRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.createEntry']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteEntry(entryId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseVoid>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteEntry(entryId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.deleteEntry']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getEntries(page?: number, size?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseNotebookEntryPageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getEntries(page, size, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.getEntries']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {string} [keyword] 
+         * @param {Array<string>} [cefrLevels] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async loadVocabBank(page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseNotebookVocabBankPageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.loadVocabBank(page, size, keyword, cefrLevels, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.loadVocabBank']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {string} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseUpdateNotebookEntryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateEntryStatus(entryId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.updateEntryStatus']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * NotebookControllerApi - factory interface
+ */
+export const NotebookControllerApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = NotebookControllerApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {CreateNotebookEntryRequest} createNotebookEntryRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createEntry(createNotebookEntryRequest: CreateNotebookEntryRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseNotebookEntryResponse> {
+            return localVarFp.createEntry(createNotebookEntryRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteEntry(entryId: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseVoid> {
+            return localVarFp.deleteEntry(entryId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getEntries(page?: number, size?: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseNotebookEntryPageResponse> {
+            return localVarFp.getEntries(page, size, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {string} [keyword] 
+         * @param {Array<string>} [cefrLevels] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        loadVocabBank(page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseNotebookVocabBankPageResponse> {
+            return localVarFp.loadVocabBank(page, size, keyword, cefrLevels, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} entryId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseUpdateNotebookEntryResponse> {
+            return localVarFp.updateEntryStatus(entryId, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * NotebookControllerApi - object-oriented interface
+ */
+export class NotebookControllerApi extends BaseAPI {
+    /**
+     * 
+     * @param {CreateNotebookEntryRequest} createNotebookEntryRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createEntry(createNotebookEntryRequest: CreateNotebookEntryRequest, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).createEntry(createNotebookEntryRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} entryId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deleteEntry(entryId: string, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).deleteEntry(entryId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getEntries(page?: number, size?: number, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).getEntries(page, size, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {string} [keyword] 
+     * @param {Array<string>} [cefrLevels] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public loadVocabBank(page?: number, size?: number, keyword?: string, cefrLevels?: Array<string>, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).loadVocabBank(page, size, keyword, cefrLevels, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} entryId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).updateEntryStatus(entryId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
