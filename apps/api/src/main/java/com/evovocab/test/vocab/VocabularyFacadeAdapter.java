@@ -2,8 +2,10 @@ package com.evovocab.test.vocab;
 
 import com.evovocab.vocab.application.port.out.VocabularyBankItem;
 import com.evovocab.vocab.application.port.out.VocabularyBankPage;
+import com.evovocab.vocab.application.port.out.VocabularyDetails;
 import com.evovocab.vocab.application.port.out.VocabularyFacadePort;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -48,5 +50,43 @@ public class VocabularyFacadeAdapter implements VocabularyFacadePort {
             .toList();
 
         return new VocabularyBankPage(items, result.getNumber(), result.hasNext(), result.getTotalElements());
+    }
+
+    @Override
+    public Optional<VocabularyBankItem> findById(Integer id) {
+        return vocabularyRepository
+            .findByIdAndDeletedAtIsNull(id)
+            .map((vocabulary) ->
+                new VocabularyBankItem(
+                    vocabulary.getId(),
+                    vocabulary.getWord(),
+                    vocabulary.getPartOfSpeech(),
+                    vocabulary.getIpaUk(),
+                    vocabulary.getIpaUs(),
+                    vocabulary.getMeaningVi(),
+                    vocabulary.getCefrLevel()
+                )
+            );
+    }
+
+    @Override
+    public Optional<VocabularyDetails> findDetailsById(Integer id) {
+        return vocabularyRepository
+            .findByIdAndDeletedAtIsNull(id)
+            .map((vocabulary) ->
+                new VocabularyDetails(
+                    vocabulary.getId(),
+                    vocabulary.getWord(),
+                    vocabulary.getPartOfSpeech(),
+                    vocabulary.getIpaUk(),
+                    vocabulary.getIpaUs(),
+                    vocabulary.getCefrLevel(),
+                    vocabulary.getWordFamily() == null ? null : vocabulary.getWordFamily().getRootWord(),
+                    vocabulary.getMeaningVi(),
+                    vocabulary.getDefinitionEn(),
+                    vocabulary.getExampleEn(),
+                    vocabulary.getExampleVi()
+                )
+            );
     }
 }

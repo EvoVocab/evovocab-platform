@@ -1,10 +1,11 @@
-package com.evovocab.notebook.application;
+package com.evovocab.notebook.application.service;
 
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookVocabBankPageResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookVocabBankResponse;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookVocabBankRepository;
 import com.evovocab.user.application.port.out.UserFacadePort;
 import com.evovocab.user.domain.exception.UserIdentityNotFoundException;
+import com.evovocab.vocab.application.port.out.VocabularyBankPage;
 import com.evovocab.vocab.application.port.out.VocabularyFacadePort;
 import java.util.List;
 import java.util.Set;
@@ -29,11 +30,8 @@ public class NotebookVocabBankService {
         String keyword,
         List<String> cefrLevels
     ) {
-        UUID accountId =
-            accountEmail == null || accountEmail.isBlank()
-                ? null
-                : userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
-        var vocabularyPage = vocabularyFacade.findBankPage(keyword, cefrLevels, page, size);
+        UUID accountId = accountEmail == null || accountEmail.isBlank() ? null : requireAccountId(accountEmail);
+        VocabularyBankPage vocabularyPage = vocabularyFacade.findBankPage(keyword, cefrLevels, page, size);
         List<Integer> vocabularyIds = vocabularyPage
             .items()
             .stream()
@@ -68,5 +66,12 @@ public class NotebookVocabBankService {
             vocabularyPage.hasNext(),
             vocabularyPage.total()
         );
+    }
+
+    private UUID requireAccountId(String accountEmail) {
+        if (accountEmail == null || accountEmail.isBlank()) {
+            throw new UserIdentityNotFoundException();
+        }
+        return userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
     }
 }

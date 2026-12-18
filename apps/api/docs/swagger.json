@@ -194,6 +194,57 @@
         }
       }
     },
+    "/v1/notebooks/entries": {
+      "post": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "createEntry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateNotebookEntryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseNotebookEntryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dữ liệu không hợp lệ",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Unprocessable Entity",
+                  "status": 422,
+                  "detail": "Dữ liệu không hợp lệ.",
+                  "instance": "/api/v1/...",
+                  "errors": {
+                    "vocabularyId": "must not be null"
+                  },
+                  "timestamp": 1763188800000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/auth/register": {
       "post": {
         "tags": [
@@ -850,6 +901,109 @@
         "required": [
           "title"
         ]
+      },
+      "CreateNotebookEntryRequest": {
+        "type": "object",
+        "properties": {
+          "vocabularyId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "vocabularyId"
+        ]
+      },
+      "ApiResponseNotebookEntryResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NotebookEntryResponse"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "NotebookEntryResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vocabId": {
+            "type": "string"
+          },
+          "word": {
+            "type": "string"
+          },
+          "partOfSpeech": {
+            "type": "string"
+          },
+          "ipaUk": {
+            "type": "string"
+          },
+          "ipaUs": {
+            "type": "string"
+          },
+          "cefrLevel": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "meaningVi": {
+            "type": "string"
+          },
+          "definitionEn": {
+            "type": "string"
+          },
+          "exampleEn": {
+            "type": "string"
+          },
+          "exampleVi": {
+            "type": "string"
+          },
+          "thumbnailUrl": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "proficiencyScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nextLevelRequiredScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "highestLevelReached": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "levelCounter": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "dueAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
       },
       "RegisterRequest": {
         "type": "object",

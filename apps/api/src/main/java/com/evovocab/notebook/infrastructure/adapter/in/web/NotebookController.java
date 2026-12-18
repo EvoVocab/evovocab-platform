@@ -1,13 +1,21 @@
 package com.evovocab.notebook.infrastructure.adapter.in.web;
 
-import com.evovocab.notebook.application.NotebookVocabBankService;
+import com.evovocab.notebook.application.service.CreateNotebookEntryService;
+import com.evovocab.notebook.application.service.NotebookVocabBankService;
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.CreateNotebookEntryRequest;
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookVocabBankPageResponse;
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.dto.responses.ApiResponse;
+import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class NotebookController {
 
     private final NotebookVocabBankService notebookVocabBankService;
+    private final CreateNotebookEntryService createNotebookEntryService;
 
     @GetMapping("/v1/notebooks/vocab-bank")
     public ApiResponse<NotebookVocabBankPageResponse> loadVocabBank(
@@ -33,6 +42,16 @@ public class NotebookController {
                 keyword,
                 cefrLevels
             )
+        );
+    }
+
+    @PostMapping("/v1/notebooks/entries")
+    public ResponseEntity<ApiResponse<NotebookEntryResponse>> createEntry(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @Valid @RequestBody CreateNotebookEntryRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+            ApiResponse.created(createNotebookEntryService.create(currentUser.getUsername(), request.vocabularyId()))
         );
     }
 }

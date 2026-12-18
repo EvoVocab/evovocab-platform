@@ -7,6 +7,7 @@ import com.evovocab.user.application.port.out.CreateUserByEmailData;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
 import com.evovocab.user.application.port.out.UserFacadePort;
 import com.evovocab.user.application.port.out.UserResult;
+import com.evovocab.user.domain.model.UserProfile;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -36,5 +37,10 @@ public class UserFacadeAdapter implements UserFacadePort {
     @Override
     public Optional<UUID> findAccountIdByEmail(String email) {
         return getUserUseCase.findAccountIdByEmail(email);
+    }
+
+    @Override
+    public Optional<UserProfile> findProfileByEmail(String email) {
+        return getUserUseCase.findProfileByEmail(email);
     }
 }

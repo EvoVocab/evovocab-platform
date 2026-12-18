@@ -4,6 +4,7 @@ import com.evovocab.security.adapters.ContextManager;
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.user.application.port.in.GetUserUseCase;
 import com.evovocab.user.application.port.out.UserAuthenticationResult;
+import com.evovocab.user.domain.model.UserProfile;
 import com.evovocab.user.domain.repository.UserAccountRepository;
 import com.evovocab.user.infrastructure.adapter.in.web.dto.response.UserResponse;
 import java.util.Optional;
@@ -36,6 +37,11 @@ public class GetUserService implements GetUserUseCase {
     @Override
     public Optional<UUID> findAccountIdByEmail(String email) {
         return accountRepository.findByEmail(email).map((account) -> account.getId().getValue());
+    }
+
+    @Override
+    public Optional<UserProfile> findProfileByEmail(String email) {
+        return accountRepository.findByEmail(email).map((account) -> account.getProfile());
     }
 
     @Override
