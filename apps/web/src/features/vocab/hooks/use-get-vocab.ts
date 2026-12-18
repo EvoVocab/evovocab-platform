@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { type Vocabulary, VocabularyControllerApiFactory } from '@evovocab/shared-api';
-import { config } from '@/config/api-config';
+import type { Vocabulary } from '@evovocab/shared-api';
 import { fetchFakeVocabData } from '../__mock__/vocab-mock';
 import { DEFAULT_USE_FAKE_API } from '@/utilities';
+import { vocabApi } from '../api';
 
 interface UseGetVocabProps {
   id?: number;
@@ -16,7 +16,7 @@ async function fetchFakeVocab(id: number): Promise<Vocabulary | undefined> {
 
 // Implement hàm lấy data thật
 async function fetchRealVocab(id: number): Promise<Vocabulary | undefined> {
-  const response = await VocabularyControllerApiFactory(config).findById(id);
+  const response = await vocabApi.findById(id);
   return response.data.data;
 }
 

@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { type Vocabulary, VocabularyControllerApiFactory } from '@evovocab/shared-api';
-import { config } from '@/config/api-config';
+import type { Vocabulary } from '@evovocab/shared-api';
 import { fetchFakeVocabData } from '../__mock__/vocab-mock';
 import { DEFAULT_USE_FAKE_API } from '@/utilities';
 import type { VocabularyWithRooWord } from '../type';
+import { vocabApi } from '../api';
 
 interface UseRelatedVocabsProps {
   currentVocab?: Vocabulary;
@@ -27,7 +27,7 @@ async function fetchFakeRelatedVocabs(
 
 // Lấy từ liên quan
 async function fetchRealRelatedVocabs(vocabId: number, limit: number): Promise<Array<Vocabulary>> {
-  const response = await VocabularyControllerApiFactory(config).findWordFamily(vocabId);
+  const response = await vocabApi.findWordFamily(vocabId);
   return (response.data.data ?? []).slice(0, limit);
 }
 

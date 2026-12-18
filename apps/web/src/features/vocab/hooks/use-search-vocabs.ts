@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { type Vocabulary, VocabularyControllerApiFactory } from '@evovocab/shared-api';
-import { config } from '@/config/api-config';
+import type { Vocabulary } from '@evovocab/shared-api';
 import { fetchFakeVocabData } from '../__mock__/vocab-mock';
 import { DEFAULT_USE_FAKE_API } from '@/utilities';
+import { vocabApi } from '../api';
 
 interface UseSearchVocabsProps {
   query?: string;
@@ -30,7 +30,7 @@ async function fetchRealSearchVocabs(
   normalizedQuery: string,
   limit?: number,
 ): Promise<Array<Vocabulary>> {
-  const response = await VocabularyControllerApiFactory(config).search(normalizedQuery, limit);
+  const response = await vocabApi.search(normalizedQuery, limit);
   return response.data.data ?? [];
 }
 
