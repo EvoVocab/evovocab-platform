@@ -24,7 +24,7 @@ spring:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master-dev.yaml
     contexts: dev
-    drop-first: false
+    drop-first: true
 
 logging:
   config: classpath:log4j2-dev.yaml
