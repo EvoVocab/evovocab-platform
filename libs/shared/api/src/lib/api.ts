@@ -65,16 +65,16 @@ export interface ApiResponseRegisterResponse {
     'data'?: RegisterResponse;
     'timestamp'?: number;
 }
-export interface ApiResponseString {
-    'status'?: number;
-    'message'?: string;
-    'data'?: string;
-    'timestamp'?: number;
-}
 export interface ApiResponseTask {
     'status'?: number;
     'message'?: string;
     'data'?: Task;
+    'timestamp'?: number;
+}
+export interface ApiResponseUpdateNotebookEntryResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: UpdateNotebookEntryResponse;
     'timestamp'?: number;
 }
 export interface ApiResponseUserResponse {
@@ -180,6 +180,10 @@ export interface Task {
     'title'?: string;
     'description'?: string;
     'isCompleted'?: boolean;
+}
+export interface UpdateNotebookEntryResponse {
+    'id'?: string;
+    'status'?: string;
 }
 export interface UpdateTaskRequest {
     'title': string;
@@ -1116,7 +1120,7 @@ export const NotebookControllerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseString>> {
+        async updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseUpdateNotebookEntryResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateEntryStatus(entryId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.updateEntryStatus']?.[localVarOperationServerIndex]?.url;
@@ -1177,7 +1181,7 @@ export const NotebookControllerApiFactory = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseString> {
+        updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseUpdateNotebookEntryResponse> {
             return localVarFp.updateEntryStatus(entryId, options).then((request) => request(axios, basePath));
         },
     };
