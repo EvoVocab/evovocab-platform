@@ -6,6 +6,7 @@ docs/ActuatorApi.md
 docs/ApiResponseListTask.md
 docs/ApiResponseListVocabulary.md
 docs/ApiResponseLoginResponse.md
+docs/ApiResponseNotebookEntryPageResponse.md
 docs/ApiResponseNotebookEntryResponse.md
 docs/ApiResponseNotebookVocabBankPageResponse.md
 docs/ApiResponseRegisterResponse.md
@@ -22,6 +23,7 @@ docs/Link.md
 docs/LoginRequest.md
 docs/LoginResponse.md
 docs/NotebookControllerApi.md
+docs/NotebookEntryPageResponse.md
 docs/NotebookEntryResponse.md
 docs/NotebookVocabBankPageResponse.md
 docs/NotebookVocabBankResponse.md

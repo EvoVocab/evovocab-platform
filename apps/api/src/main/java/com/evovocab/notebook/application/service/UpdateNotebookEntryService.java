@@ -1,5 +1,6 @@
 package com.evovocab.notebook.application.service;
 
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.UpdateNotebookEntryResponse;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookEntryEntity;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookVocabBankRepository;
 import com.evovocab.shared.exceptions.AppException;
@@ -20,7 +21,7 @@ public class UpdateNotebookEntryService {
     private final NotebookVocabBankRepository notebookVocabBankRepository;
 
     @Transactional
-    public String updateStatus(String accountEmail, UUID notebookEntryId) {
+    public UpdateNotebookEntryResponse updateStatus(String accountEmail, UUID notebookEntryId) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         NotebookEntryEntity entry = notebookVocabBankRepository
             .findByIdAndAccountIdAndDeletedAtIsNull(notebookEntryId, accountId)
@@ -48,6 +49,6 @@ public class UpdateNotebookEntryService {
         entry.setStatus(newStatus);
         entry.setUpdatedAt(Instant.now());
         notebookVocabBankRepository.save(entry);
-        return newStatus;
+        return new UpdateNotebookEntryResponse(entry.getId(), newStatus);
     }
 }

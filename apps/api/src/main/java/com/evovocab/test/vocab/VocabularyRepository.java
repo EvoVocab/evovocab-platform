@@ -11,6 +11,15 @@ import org.springframework.data.repository.query.Param;
 public interface VocabularyRepository extends JpaRepository<VocabularyEntity, Integer> {
     Optional<VocabularyEntity> findByIdAndDeletedAtIsNull(Integer id);
 
+    @Query(
+        """
+        SELECT vocabulary
+        FROM VocabularyEntity vocabulary
+        WHERE vocabulary.id IN :ids
+        """
+    )
+    List<VocabularyEntity> findDetailsByIds(@Param("ids") List<Integer> ids);
+
     Optional<VocabularyEntity> findByDeletedAtIsNullAndWord(String word);
 
     @Query(

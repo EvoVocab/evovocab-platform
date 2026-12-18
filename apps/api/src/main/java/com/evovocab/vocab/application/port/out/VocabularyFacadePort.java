@@ -9,4 +9,6 @@ public interface VocabularyFacadePort {
     Optional<VocabularyBankItem> findById(Integer id);
 
     Optional<VocabularyDetails> findDetailsById(Integer id);
+
+    List<VocabularyDetails> findDetailsByIds(List<Integer> ids);
 }

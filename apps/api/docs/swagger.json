@@ -195,6 +195,46 @@
       }
     },
     "/v1/notebooks/entries": {
+      "get": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "getEntries",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseNotebookEntryPageResponse"
+                }
+              }
+            }
+          }
+        }
+      },
       "post": {
         "tags": [
           "notebook-controller"
@@ -379,7 +419,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseString"
+                  "$ref": "#/components/schemas/ApiResponseUpdateNotebookEntryResponse"
                 }
               }
             }
@@ -1152,7 +1192,7 @@
           }
         }
       },
-      "ApiResponseString": {
+      "ApiResponseUpdateNotebookEntryResponse": {
         "type": "object",
         "properties": {
           "status": {
@@ -1163,11 +1203,23 @@
             "type": "string"
           },
           "data": {
-            "type": "string"
+            "$ref": "#/components/schemas/UpdateNotebookEntryResponse"
           },
           "timestamp": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "UpdateNotebookEntryResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
           }
         }
       },
@@ -1371,6 +1423,47 @@
           },
           "isSaved": {
             "type": "boolean"
+          }
+        }
+      },
+      "ApiResponseNotebookEntryPageResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/NotebookEntryPageResponse"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "NotebookEntryPageResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotebookEntryResponse"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasNext": {
+            "type": "boolean"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },

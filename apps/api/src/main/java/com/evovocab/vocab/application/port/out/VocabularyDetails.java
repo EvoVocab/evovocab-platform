@@ -7,7 +7,6 @@ public record VocabularyDetails(
     String ipaUk,
     String ipaUs,
     String cefrLevel,
-    String topic,
     String meaningVi,
     String definitionEn,
     String exampleEn,

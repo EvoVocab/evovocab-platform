@@ -2,11 +2,14 @@ package com.evovocab.notebook.infrastructure.adapter.in.web;
 
 import com.evovocab.notebook.application.service.CreateNotebookEntryService;
 import com.evovocab.notebook.application.service.DeleteNotebookEntryService;
+import com.evovocab.notebook.application.service.GetNotebookEntriesService;
 import com.evovocab.notebook.application.service.NotebookVocabBankService;
 import com.evovocab.notebook.application.service.UpdateNotebookEntryService;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.CreateNotebookEntryRequest;
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryPageResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookVocabBankPageResponse;
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.UpdateNotebookEntryResponse;
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.dto.responses.ApiResponse;
 import jakarta.validation.Valid;
@@ -33,6 +36,7 @@ public class NotebookController {
     private final CreateNotebookEntryService createNotebookEntryService;
     private final DeleteNotebookEntryService deleteNotebookEntryService;
     private final UpdateNotebookEntryService updateNotebookEntryService;
+    private final GetNotebookEntriesService getNotebookEntriesService;
 
     @GetMapping("/v1/notebooks/vocab-bank")
     public ApiResponse<NotebookVocabBankPageResponse> loadVocabBank(
@@ -63,6 +67,15 @@ public class NotebookController {
         );
     }
 
+    @GetMapping("/v1/notebooks/entries")
+    public ApiResponse<NotebookEntryPageResponse> getEntries(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "20") int size
+    ) {
+        return ApiResponse.success(getNotebookEntriesService.getEntries(currentUser.getUsername(), page, size));
+    }
+
     @DeleteMapping("/v1/notebooks/entries/{entryId}")
     public ApiResponse<Void> deleteEntry(
         @AuthenticationPrincipal CustomUserDetails currentUser,
@@ -73,11 +86,14 @@ public class NotebookController {
     }
 
     @PatchMapping("/v1/notebooks/entries/{entryId}")
-    public ApiResponse<String> updateEntryStatus(
+    public ApiResponse<UpdateNotebookEntryResponse> updateEntryStatus(
         @AuthenticationPrincipal CustomUserDetails currentUser,
         @PathVariable UUID entryId
     ) {
-        String status = updateNotebookEntryService.updateStatus(currentUser.getUsername(), entryId);
-        return ApiResponse.success(status, "Cập nhật trạng thái mục từ thành công");
+        UpdateNotebookEntryResponse response = updateNotebookEntryService.updateStatus(
+            currentUser.getUsername(),
+            entryId
+        );
+        return ApiResponse.success(response, "Cập nhật trạng thái mục từ thành công");
     }
 }

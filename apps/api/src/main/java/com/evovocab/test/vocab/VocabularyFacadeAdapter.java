@@ -81,12 +81,33 @@ public class VocabularyFacadeAdapter implements VocabularyFacadePort {
                     vocabulary.getIpaUk(),
                     vocabulary.getIpaUs(),
                     vocabulary.getCefrLevel(),
-                    vocabulary.getWordFamily() == null ? null : vocabulary.getWordFamily().getRootWord(),
                     vocabulary.getMeaningVi(),
                     vocabulary.getDefinitionEn(),
                     vocabulary.getExampleEn(),
                     vocabulary.getExampleVi()
                 )
             );
+    }
+
+    @Override
+    public List<VocabularyDetails> findDetailsByIds(List<Integer> ids) {
+        return vocabularyRepository
+            .findDetailsByIds(ids)
+            .stream()
+            .map((vocabulary) ->
+                new VocabularyDetails(
+                    vocabulary.getId(),
+                    vocabulary.getWord(),
+                    vocabulary.getPartOfSpeech(),
+                    vocabulary.getIpaUk(),
+                    vocabulary.getIpaUs(),
+                    vocabulary.getCefrLevel(),
+                    vocabulary.getMeaningVi(),
+                    vocabulary.getDefinitionEn(),
+                    vocabulary.getExampleEn(),
+                    vocabulary.getExampleVi()
+                )
+            )
+            .toList();
     }
 }

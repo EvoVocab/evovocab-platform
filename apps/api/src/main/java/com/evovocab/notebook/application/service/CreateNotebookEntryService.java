@@ -42,6 +42,14 @@ public class CreateNotebookEntryService {
     @Transactional
     public NotebookEntryResponse create(String accountEmail, Integer vocabularyId) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
+        if (notebookVocabBankRepository.existsActiveEntry(accountId, vocabularyId)) {
+            throw new AppException(
+                HttpStatus.CONFLICT,
+                "Notebook entry already exists",
+                "Từ vựng này đã có trong sổ tay của bạn."
+            );
+        }
+
         VocabularyDetails vocabulary = vocabularyFacade
             .findDetailsById(vocabularyId)
             .orElseThrow(() ->
@@ -87,7 +95,7 @@ public class CreateNotebookEntryService {
             vocabulary.ipaUk(),
             vocabulary.ipaUs(),
             vocabulary.cefrLevel(),
-            vocabulary.topic(),
+            null,
             vocabulary.meaningVi(),
             vocabulary.definitionEn(),
             vocabulary.exampleEn(),
