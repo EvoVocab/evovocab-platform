@@ -8,7 +8,7 @@ import {
   DialogTitle,
   Switch,
 } from '@evovocab/ui';
-import { STATUS_LABEL } from '../../__mock__/notebook.mock';
+import { STATUS_LABEL } from '../../__mock__/notebook-mock';
 import type { NotebookEntryItem } from '../../type';
 
 export type ToggleableNotebookStatus = typeof STATUS_LABEL.REVIEWING;

@@ -13,7 +13,7 @@ import {
 import { Badge, Button, Card, CardContent, cn, useInfiniteScroll } from '@evovocab/ui';
 import { useGetNotebookEntries, type Filter } from '../hooks/use-get-notebook-entries';
 import type { NotebookEntryItem, NotebookEntryStatus } from '../type';
-import { STATUS_BADGE_CLASS, STATUS_LABEL } from '../__mock__/notebook.mock';
+import { STATUS_BADGE_CLASS, STATUS_LABEL } from '../__mock__/notebook-mock';
 
 interface NoteBookEntryListProps {
   filter: Filter;

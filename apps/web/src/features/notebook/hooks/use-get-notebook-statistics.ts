@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { DEFAULT_USE_FAKE_API } from '@/features/vocab/hooks/use-fake-vocab-data';
 import type { NotebookStatistics } from '../type';
 
-import { MOCK_NOTEBOOK_STATISTICS } from '../__mock__/notebook.mock';
+import { MOCK_NOTEBOOK_STATISTICS } from '../__mock__/notebook-mock';
 
 interface UseGetVocabProps {
   useFakeApi?: boolean;

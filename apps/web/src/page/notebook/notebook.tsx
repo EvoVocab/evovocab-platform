@@ -22,7 +22,7 @@ import { normalizeSearchKeyword } from '@evovocab/shared-utils';
 import { EditNotebookEntryDialog } from '@/features/notebook/components/dialog/edit-notebook-entry-dialog';
 import { NoteBookEntryList } from '@/features/notebook/components/notebook-entry-list';
 import { NotebookEntryDetailSheet } from '@/features/notebook/components/sheet/notebook-entry-detail-sheet';
-import { STATUS_LABEL } from '@/features/notebook/__mock__/notebook.mock';
+import { STATUS_LABEL } from '@/features/notebook/__mock__/notebook-mock';
 import type { Filter } from '@/features/notebook/hooks/use-get-notebook-entries';
 
 const CEFR_OPTIONS: Array<CefrLevel> = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];

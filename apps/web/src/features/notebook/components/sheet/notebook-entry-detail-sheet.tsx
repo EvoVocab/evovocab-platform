@@ -10,7 +10,7 @@ import {
   cn,
 } from '@evovocab/ui';
 import type { NotebookEntryItem, NotebookEntryStatus } from '../../type';
-import { STATUS_BADGE_CLASS, STATUS_LABEL } from '../../__mock__/notebook.mock';
+import { STATUS_BADGE_CLASS, STATUS_LABEL } from '../../__mock__/notebook-mock';
 import { speakText } from '@/features/vocab/utilities';
 import { CalendarClock, Trophy, Volume2 } from 'lucide-react';
 

@@ -1,32 +1,33 @@
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { DEFAULT_USE_FAKE_API } from '@/features/vocab/hooks/use-fake-vocab-data';
-import type { VocabBankItem } from '../type';
-import { MOCK_VOCAB_BANK } from '../__mock__/notebook.mock';
+import type { NotebookEntryItem, NotebookEntryStatus, ProficiencyLevel } from '../type';
 import type { CefrLevel } from '@/features/vocab/type';
+import { MOCK_NOTEBOOK_ENTRIES } from '../__mock__/notebook-mock';
 import { sleep } from '@evovocab/shared-utils';
 
 export interface Filter {
   keyword: string;
+  statuses: Array<NotebookEntryStatus>;
+  currentLevels: Array<ProficiencyLevel>;
   cefrLevels: Array<CefrLevel>;
 }
 
-export interface NotebookVocabBanksPage {
-  items: Array<VocabBankItem>;
+export interface NotebookEntriesPage {
+  items: Array<NotebookEntryItem>;
   page: number;
   hasNext: boolean;
   total: number;
 }
 
-interface UseGetNotebookVocabBanksProps {
+interface UseGetNotebookEntriesProps {
   filter: Filter;
   pageSize?: number;
-  enabled?: boolean;
   useFakeApi?: boolean;
 }
 
 const DEFAULT_PAGE_SIZE = 20;
 
-async function fetchFakeNotebookVocabBanks({
+async function fetchFakeNotebookEntries({
   filter,
   pageParam,
   pageSize,
@@ -34,16 +35,20 @@ async function fetchFakeNotebookVocabBanks({
   filter: Filter;
   pageParam: number;
   pageSize: number;
-}): Promise<NotebookVocabBanksPage> {
+}): Promise<NotebookEntriesPage> {
   await sleep(300);
 
   const keyword = filter.keyword.trim().toLowerCase();
-  const filtered = (await MOCK_VOCAB_BANK).filter((item) => {
+  const filtered = (await MOCK_NOTEBOOK_ENTRIES).filter((item) => {
     if (keyword && !item.word?.toLowerCase().includes(keyword)) return false;
+    if (filter.statuses.length > 0 && !filter.statuses.includes(item.status as NotebookEntryStatus))
+      return false;
     if (
-      filter.cefrLevels.length > 0 &&
-      !filter.cefrLevels.includes((item.cefrLevel as CefrLevel) ?? 'A1')
+      filter.currentLevels.length > 0 &&
+      !filter.currentLevels.includes(item.currentLevel as ProficiencyLevel)
     )
+      return false;
+    if (filter.cefrLevels.length > 0 && !filter.cefrLevels.includes(item.cefrLevel as CefrLevel))
       return false;
     return true;
   });
@@ -59,26 +64,24 @@ async function fetchFakeNotebookVocabBanks({
   };
 }
 
-export function useGetNotebookVocabBanks({
+export function useGetNotebookEntries({
   filter,
   pageSize = DEFAULT_PAGE_SIZE,
-  enabled = true,
   useFakeApi = DEFAULT_USE_FAKE_API,
-}: UseGetNotebookVocabBanksProps) {
+}: UseGetNotebookEntriesProps) {
   return useInfiniteQuery({
-    queryKey: ['notebook', 'vocab', filter, pageSize, useFakeApi ? 'fake' : 'api'],
+    queryKey: ['notebook', 'entries', filter, pageSize, useFakeApi ? 'fake' : 'api'],
     initialPageParam: 0,
     queryFn: async ({ pageParam, signal }) => {
       if (useFakeApi) {
-        return fetchFakeNotebookVocabBanks({ filter, pageParam, pageSize });
+        return fetchFakeNotebookEntries({ filter, pageParam, pageSize });
       }
 
       void signal;
-      throw new Error('Chưa tích hợp API thật cho kho từ vựng');
+      throw new Error('Chưa tích hợp API thật cho sổ tay từ vựng');
     },
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.page + 1 : undefined),
     placeholderData: keepPreviousData,
-    enabled,
     staleTime: useFakeApi ? Infinity : 5 * 60 * 1000,
   });
 }
