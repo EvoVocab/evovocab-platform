@@ -35,15 +35,15 @@ public class GetNotebookEntriesService {
         int page,
         int size,
         String keyword,
-        Integer currentLevel,
-        String status,
-        String cefrLevel,
-        String partOfSpeech
+        List<Integer> currentLevel,
+        List<String> status,
+        List<String> cefrLevel,
+        List<String> partOfSpeech
     ) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         int safePage = Math.max(0, page);
         int safeSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
-        Page<NotebookEntryEntity> entryPage = notebookVocabBankRepository.findNotebookEntriesByAccountId(
+        Page<NotebookEntryEntity> entryPage = notebookVocabBankRepository.findNotebookEntries(
             accountId,
             keyword,
             currentLevel,

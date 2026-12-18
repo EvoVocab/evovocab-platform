@@ -4,7 +4,6 @@ import com.evovocab.shared.dto.responses.ApiResponse;
 import com.evovocab.user.application.port.in.GetUserUseCase;
 import com.evovocab.user.infrastructure.adapter.in.web.dto.response.UserResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import java.nio.file.attribute.UserPrincipalNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;

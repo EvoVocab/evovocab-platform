@@ -2,6 +2,7 @@ package com.evovocab.notebook.application.service;
 
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookEntryEntity;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookVocabBankRepository;
+import com.evovocab.notebook.infrastructure.adapter.out.persistence.PersonalizedExampleRepository;
 import com.evovocab.shared.exceptions.AppException;
 import com.evovocab.user.application.port.out.UserFacadePort;
 import com.evovocab.user.domain.exception.UserIdentityNotFoundException;
@@ -18,6 +19,7 @@ public class DeleteNotebookEntryService {
 
     private final UserFacadePort userFacade;
     private final NotebookVocabBankRepository notebookVocabBankRepository;
+    private final PersonalizedExampleRepository personalizedExampleRepository;
 
     @Transactional
     public void delete(String accountEmail, UUID notebookEntryId) {
@@ -35,5 +37,6 @@ public class DeleteNotebookEntryService {
         Instant now = Instant.now();
         entry.setDeletedAt(now);
         notebookVocabBankRepository.save(entry);
+        personalizedExampleRepository.markActiveExamplesDeleted(notebookEntryId, now);
     }
 }

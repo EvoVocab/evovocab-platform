@@ -21,7 +21,7 @@ public class UpdateNotebookEntryService {
     private final NotebookVocabBankRepository notebookVocabBankRepository;
 
     @Transactional
-    public UpdateNotebookEntryResponse updateStatus(String accountEmail, UUID notebookEntryId) {
+    public UpdateNotebookEntryResponse updateEntryStatus(String accountEmail, UUID notebookEntryId) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         NotebookEntryEntity entry = notebookVocabBankRepository
             .findByIdAndAccountIdAndDeletedAtIsNull(notebookEntryId, accountId)
@@ -42,7 +42,7 @@ public class UpdateNotebookEntryService {
             throw new AppException(
                 HttpStatus.CONFLICT,
                 "Invalid notebook entry status",
-                "Chỉ có thể chuyển trạng thái giữa REVIEWING và PAUSED."
+                "Chuyển trạng thái không thành công"
             );
         }
 

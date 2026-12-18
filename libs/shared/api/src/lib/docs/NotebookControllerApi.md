@@ -9,7 +9,7 @@ All URIs are relative to *http://localhost:5000/api*
 |[**getEntries**](#getentries) | **GET** /v1/notebooks/entries | |
 |[**getStatistics**](#getstatistics) | **GET** /v1/notebooks/statistics | |
 |[**loadVocabBank**](#loadvocabbank) | **GET** /v1/notebooks/vocab-bank | |
-|[**updateEntryStatus**](#updateentrystatus) | **PATCH** /v1/notebooks/entries/{entryId} | |
+|[**updateEntryStatus**](#updateentrystatus) | **PATCH** /v1/notebooks/entries/{entryId}/status | |
 
 # **createEntry**
 > ApiResponseNotebookEntryResponse createEntry(createNotebookEntryRequest)
@@ -131,10 +131,10 @@ const apiInstance = new NotebookControllerApi(configuration);
 let page: number; // (optional) (default to 0)
 let size: number; // (optional) (default to 20)
 let keyword: string; // (optional) (default to undefined)
-let currentLevel: number; // (optional) (default to undefined)
-let status: string; // (optional) (default to undefined)
-let cefrLevel: string; // (optional) (default to undefined)
-let partOfSpeech: string; // (optional) (default to undefined)
+let currentLevel: Array<number>; // (optional) (default to undefined)
+let status: Array<string>; // (optional) (default to undefined)
+let cefrLevel: Array<string>; // (optional) (default to undefined)
+let partOfSpeech: Array<string>; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getEntries(
     page,
@@ -154,10 +154,10 @@ const { status, data } = await apiInstance.getEntries(
 | **page** | [**number**] |  | (optional) defaults to 0|
 | **size** | [**number**] |  | (optional) defaults to 20|
 | **keyword** | [**string**] |  | (optional) defaults to undefined|
-| **currentLevel** | [**number**] |  | (optional) defaults to undefined|
-| **status** | [**string**] |  | (optional) defaults to undefined|
-| **cefrLevel** | [**string**] |  | (optional) defaults to undefined|
-| **partOfSpeech** | [**string**] |  | (optional) defaults to undefined|
+| **currentLevel** | **Array&lt;number&gt;** |  | (optional) defaults to undefined|
+| **status** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
+| **cefrLevel** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
+| **partOfSpeech** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 
 
 ### Return type
