@@ -10,9 +10,11 @@ import com.evovocab.shared.dto.responses.N8nResponse;
 import com.evovocab.shared.dto.responses.PersonalizedExampleResponse;
 import com.evovocab.shared.exceptions.AppException;
 import com.evovocab.shared.services.N8nWorkflowClient;
+import com.evovocab.test.vocab.VocabularyEntity;
 import com.evovocab.user.application.port.out.UserFacadePort;
 import com.evovocab.user.domain.exception.UserIdentityNotFoundException;
 import com.evovocab.user.domain.model.UserProfile;
+import com.evovocab.user.infrastructure.adapter.out.persistence.UserAccountEntity;
 import com.evovocab.vocab.application.port.out.VocabularyDetails;
 import com.evovocab.vocab.application.port.out.VocabularyFacadePort;
 import java.time.Instant;
@@ -49,8 +51,13 @@ public class CreateNotebookEntryService {
         Instant now = Instant.now();
         NotebookEntryEntity entry = new NotebookEntryEntity();
         entry.setId(UUID.randomUUID());
-        entry.setAccountId(accountId);
-        entry.setVocabularyId(vocabulary.id());
+        UserAccountEntity account = new UserAccountEntity();
+        account.setId(accountId);
+        entry.setAccount(account);
+
+        VocabularyEntity vocabularyEntity = new VocabularyEntity();
+        vocabularyEntity.setId(vocabulary.id());
+        entry.setVocabulary(vocabularyEntity);
         entry.setStatus("NEW");
         entry.setProficiencyScore(0);
         entry.setCurrentLevel(1);
@@ -74,7 +81,7 @@ public class CreateNotebookEntryService {
 
         return new NotebookEntryResponse(
             savedEntry.getId(),
-            savedEntry.getVocabularyId().toString(),
+            vocabulary.id().toString(),
             vocabulary.word(),
             vocabulary.partOfSpeech(),
             vocabulary.ipaUk(),
@@ -123,7 +130,7 @@ public class CreateNotebookEntryService {
             Instant now = Instant.now();
             PersonalizedExampleEntity entity = new PersonalizedExampleEntity();
             entity.setId(UUID.randomUUID());
-            entity.setNotebookEntryId(entry.getId());
+            entity.setNotebookEntry(entry);
             entity.setExample(response.getData().example());
             entity.setStatus("ACTIVE");
             entity.setCreatedAt(now);

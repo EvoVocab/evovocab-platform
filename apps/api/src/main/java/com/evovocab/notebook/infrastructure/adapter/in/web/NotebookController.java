@@ -1,6 +1,7 @@
 package com.evovocab.notebook.infrastructure.adapter.in.web;
 
 import com.evovocab.notebook.application.service.CreateNotebookEntryService;
+import com.evovocab.notebook.application.service.DeleteNotebookEntryService;
 import com.evovocab.notebook.application.service.NotebookVocabBankService;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.CreateNotebookEntryRequest;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryResponse;
@@ -9,11 +10,14 @@ import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.dto.responses.ApiResponse;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -25,6 +29,7 @@ public class NotebookController {
 
     private final NotebookVocabBankService notebookVocabBankService;
     private final CreateNotebookEntryService createNotebookEntryService;
+    private final DeleteNotebookEntryService deleteNotebookEntryService;
 
     @GetMapping("/v1/notebooks/vocab-bank")
     public ApiResponse<NotebookVocabBankPageResponse> loadVocabBank(
@@ -53,5 +58,14 @@ public class NotebookController {
         return ResponseEntity.status(HttpStatus.CREATED).body(
             ApiResponse.created(createNotebookEntryService.create(currentUser.getUsername(), request.vocabularyId()))
         );
+    }
+
+    @DeleteMapping("/v1/notebooks/entries/{entryId}")
+    public ApiResponse<Void> deleteEntry(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @PathVariable UUID entryId
+    ) {
+        deleteNotebookEntryService.delete(currentUser.getUsername(), entryId);
+        return ApiResponse.success(null, "Xóa mục từ thành công");
     }
 }
