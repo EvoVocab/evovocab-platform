@@ -30,12 +30,26 @@ public class GetNotebookEntriesService {
     private final NotebookVocabBankRepository notebookVocabBankRepository;
 
     @Transactional(readOnly = true)
-    public NotebookEntryPageResponse getEntries(String accountEmail, int page, int size) {
+    public NotebookEntryPageResponse getEntries(
+        String accountEmail,
+        int page,
+        int size,
+        String keyword,
+        Integer currentLevel,
+        String status,
+        String cefrLevel,
+        String partOfSpeech
+    ) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         int safePage = Math.max(0, page);
         int safeSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
         Page<NotebookEntryEntity> entryPage = notebookVocabBankRepository.findNotebookEntriesByAccountId(
             accountId,
+            keyword,
+            currentLevel,
+            status,
+            cefrLevel,
+            partOfSpeech,
             PageRequest.of(safePage, safeSize)
         );
 
@@ -66,7 +80,7 @@ public class GetNotebookEntriesService {
     private NotebookEntryResponse toResponse(NotebookEntryEntity entry, VocabularyDetails vocabulary) {
         return new NotebookEntryResponse(
             entry.getId(),
-            vocabulary.id().toString(),
+            vocabulary.id(),
             vocabulary.word(),
             vocabulary.partOfSpeech(),
             vocabulary.ipaUk(),

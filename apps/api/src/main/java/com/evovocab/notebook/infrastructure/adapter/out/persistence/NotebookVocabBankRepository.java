@@ -1,6 +1,7 @@
 package com.evovocab.notebook.infrastructure.adapter.out.persistence;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -11,6 +12,17 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntryEntity, UUID> {
+    @Query(
+        """
+        SELECT entry.currentLevel AS level, COUNT(entry) AS count
+        FROM NotebookEntryEntity entry
+        WHERE entry.account.id = :accountId
+          AND entry.deletedAt IS NULL
+        GROUP BY entry.currentLevel
+        """
+    )
+    List<NotebookLevelCount> countActiveEntriesByLevel(@Param("accountId") UUID accountId);
+
     @Query(
         """
         SELECT CASE WHEN COUNT(entry) > 0 THEN true ELSE false END
@@ -28,6 +40,11 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         FROM NotebookEntryEntity entry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
+          AND (:keyword IS NULL OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%')))
+          AND (:currentLevel IS NULL OR entry.currentLevel = :currentLevel)
+          AND (:status IS NULL OR entry.status = :status)
+          AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel = :cefrLevel)
+          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech = :partOfSpeech)
         ORDER BY entry.dueAt ASC, entry.id ASC
         """,
         countQuery = """
@@ -35,9 +52,22 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         FROM NotebookEntryEntity entry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
+          AND (:keyword IS NULL OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%')))
+          AND (:currentLevel IS NULL OR entry.currentLevel = :currentLevel)
+          AND (:status IS NULL OR entry.status = :status)
+          AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel = :cefrLevel)
+          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech = :partOfSpeech)
         """
     )
-    Page<NotebookEntryEntity> findNotebookEntriesByAccountId(@Param("accountId") UUID accountId, Pageable pageable);
+    Page<NotebookEntryEntity> findNotebookEntriesByAccountId(
+        @Param("accountId") UUID accountId,
+        @Param("keyword") String keyword,
+        @Param("currentLevel") Integer currentLevel,
+        @Param("status") String status,
+        @Param("cefrLevel") String cefrLevel,
+        @Param("partOfSpeech") String partOfSpeech,
+        Pageable pageable
+    );
 
     @Query(
         """

@@ -89,7 +89,7 @@ public class CreateNotebookEntryService {
 
         return new NotebookEntryResponse(
             savedEntry.getId(),
-            vocabulary.id().toString(),
+            vocabulary.id(),
             vocabulary.word(),
             vocabulary.partOfSpeech(),
             vocabulary.ipaUk(),

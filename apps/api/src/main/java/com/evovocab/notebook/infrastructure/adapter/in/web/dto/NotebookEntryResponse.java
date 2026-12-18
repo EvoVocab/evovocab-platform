@@ -6,7 +6,7 @@ import java.util.UUID;
 
 public record NotebookEntryResponse(
     UUID id,
-    String vocabId,
+    int vocabId,
     String word,
     String partOfSpeech,
     String ipaUk,
