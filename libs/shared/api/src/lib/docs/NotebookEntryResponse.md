@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  | [optional] [default to undefined]
-**vocabId** | **string** |  | [optional] [default to undefined]
+**vocabId** | **number** |  | [optional] [default to undefined]
 **word** | **string** |  | [optional] [default to undefined]
 **partOfSpeech** | **string** |  | [optional] [default to undefined]
 **ipaUk** | **string** |  | [optional] [default to undefined]
