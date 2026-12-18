@@ -101,7 +101,7 @@ function Notebook() {
         </CardHeader>
         <CardContent className="flex flex-col justify-between gap-4">
           <div className="text-foreground text-4xl font-bold tracking-tight">
-            {stats && stats.totalWords}
+            {stats ? stats.totalWords : 0}
           </div>
           <p className="text-muted-foreground text-xs">
             Tổng hợp trên tất cả 5 cấp độ thông thạo hiện có.
