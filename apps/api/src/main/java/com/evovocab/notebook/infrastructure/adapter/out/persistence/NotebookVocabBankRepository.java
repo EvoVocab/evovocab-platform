@@ -56,7 +56,6 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
           AND (:currentLevel IS NULL OR entry.currentLevel IN :currentLevel)
           AND (:status IS NULL OR entry.status IN :status)
           AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel IN :cefrLevel)
-          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech IN :partOfSpeech)
         """
     )
     Page<NotebookEntryEntity> findNotebookEntries(
@@ -65,7 +64,6 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         @Param("currentLevel") List<Integer> currentLevel,
         @Param("status") List<String> status,
         @Param("cefrLevel") List<String> cefrLevel,
-        @Param("partOfSpeech") List<String> partOfSpeech,
         Pageable pageable
     );
 

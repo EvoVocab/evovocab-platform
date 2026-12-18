@@ -37,8 +37,7 @@ public class GetNotebookEntriesService {
         String keyword,
         List<Integer> currentLevel,
         List<String> status,
-        List<String> cefrLevel,
-        List<String> partOfSpeech
+        List<String> cefrLevel
     ) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         int safePage = Math.max(0, page);
@@ -49,7 +48,6 @@ public class GetNotebookEntriesService {
             currentLevel,
             status,
             cefrLevel,
-            partOfSpeech,
             PageRequest.of(safePage, safeSize)
         );
 

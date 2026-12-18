@@ -134,7 +134,6 @@ let keyword: string; // (optional) (default to undefined)
 let currentLevel: Array<number>; // (optional) (default to undefined)
 let status: Array<string>; // (optional) (default to undefined)
 let cefrLevel: Array<string>; // (optional) (default to undefined)
-let partOfSpeech: Array<string>; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getEntries(
     page,
@@ -142,8 +141,7 @@ const { status, data } = await apiInstance.getEntries(
     keyword,
     currentLevel,
     status,
-    cefrLevel,
-    partOfSpeech
+    cefrLevel
 );
 ```
 
@@ -157,7 +155,6 @@ const { status, data } = await apiInstance.getEntries(
 | **currentLevel** | **Array&lt;number&gt;** |  | (optional) defaults to undefined|
 | **status** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 | **cefrLevel** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
-| **partOfSpeech** | **Array&lt;string&gt;** |  | (optional) defaults to undefined|
 
 
 ### Return type

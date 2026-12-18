@@ -96,8 +96,7 @@ public class NotebookController {
         @RequestParam(required = false) String keyword,
         @RequestParam(required = false) List<Integer> currentLevel,
         @RequestParam(required = false) List<String> status,
-        @RequestParam(required = false) List<String> cefrLevel,
-        @RequestParam(required = false) List<String> partOfSpeech
+        @RequestParam(required = false) List<String> cefrLevel
     ) {
         return ApiResponse.success(
             getNotebookEntriesService.getEntries(
@@ -107,8 +106,7 @@ public class NotebookController {
                 keyword,
                 currentLevel,
                 status,
-                cefrLevel,
-                partOfSpeech
+                cefrLevel
             )
         );
     }

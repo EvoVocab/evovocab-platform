@@ -262,17 +262,6 @@
                 "type": "string"
               }
             }
-          },
-          {
-            "name": "partOfSpeech",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
           }
         ],
         "responses": {
