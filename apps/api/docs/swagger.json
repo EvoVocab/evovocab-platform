@@ -430,46 +430,12 @@
         }
       }
     },
-    "/v1/notebooks/entries/{entryId}": {
-      "delete": {
-        "tags": [
-          "notebook-controller"
-        ],
-        "operationId": "deleteEntry",
-        "parameters": [
-          {
-            "name": "entryId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseVoid"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
-      },
+    "/v1/notebooks/entries/{entryId}/status": {
       "patch": {
         "tags": [
           "notebook-controller"
         ],
-        "operationId": "updateEntry",
+        "operationId": "updateEntryStatus",
         "parameters": [
           {
             "name": "entryId",
@@ -992,6 +958,42 @@
             "description": "Not Found"
           }
         }
+      }
+    },
+    "/v1/notebooks/entries/{entryId}": {
+      "delete": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "deleteEntry",
+        "parameters": [
+          {
+            "name": "entryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     }
   },

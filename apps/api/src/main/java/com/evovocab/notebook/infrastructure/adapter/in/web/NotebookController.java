@@ -124,14 +124,17 @@ public class NotebookController {
         return ApiResponse.success(null, "Xóa mục từ thành công");
     }
 
-    @PatchMapping("/v1/notebooks/entries/{entryId}")
+    @PatchMapping("/v1/notebooks/entries/{entryId}/status")
     @SecurityRequirement(name = "bearerAuth")
     @PreAuthorize("isAuthenticated()")
-    public ApiResponse<UpdateNotebookEntryResponse> updateEntry(
+    public ApiResponse<UpdateNotebookEntryResponse> updateEntryStatus(
         @AuthenticationPrincipal CustomUserDetails currentUser,
         @PathVariable UUID entryId
     ) {
-        UpdateNotebookEntryResponse response = updateNotebookEntryService.update(currentUser.getUsername(), entryId);
+        UpdateNotebookEntryResponse response = updateNotebookEntryService.updateEntryStatus(
+            currentUser.getUsername(),
+            entryId
+        );
         return ApiResponse.success(response, "Cập nhật mục từ thành công");
     }
 }

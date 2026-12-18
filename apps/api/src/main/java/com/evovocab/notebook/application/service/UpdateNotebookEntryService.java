@@ -21,7 +21,7 @@ public class UpdateNotebookEntryService {
     private final NotebookVocabBankRepository notebookVocabBankRepository;
 
     @Transactional
-    public UpdateNotebookEntryResponse update(String accountEmail, UUID notebookEntryId) {
+    public UpdateNotebookEntryResponse updateEntryStatus(String accountEmail, UUID notebookEntryId) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         NotebookEntryEntity entry = notebookVocabBankRepository
             .findByIdAndAccountIdAndDeletedAtIsNull(notebookEntryId, accountId)

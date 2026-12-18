@@ -9,7 +9,7 @@ All URIs are relative to *http://localhost:5000/api*
 |[**getEntries**](#getentries) | **GET** /v1/notebooks/entries | |
 |[**getStatistics**](#getstatistics) | **GET** /v1/notebooks/statistics | |
 |[**loadVocabBank**](#loadvocabbank) | **GET** /v1/notebooks/vocab-bank | |
-|[**updateEntry**](#updateentry) | **PATCH** /v1/notebooks/entries/{entryId} | |
+|[**updateEntryStatus**](#updateentrystatus) | **PATCH** /v1/notebooks/entries/{entryId}/status | |
 
 # **createEntry**
 > ApiResponseNotebookEntryResponse createEntry(createNotebookEntryRequest)
@@ -283,8 +283,8 @@ const { status, data } = await apiInstance.loadVocabBank(
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **updateEntry**
-> ApiResponseUpdateNotebookEntryResponse updateEntry()
+# **updateEntryStatus**
+> ApiResponseUpdateNotebookEntryResponse updateEntryStatus()
 
 
 ### Example
@@ -300,7 +300,7 @@ const apiInstance = new NotebookControllerApi(configuration);
 
 let entryId: string; // (default to undefined)
 
-const { status, data } = await apiInstance.updateEntry(
+const { status, data } = await apiInstance.updateEntryStatus(
     entryId
 );
 ```
