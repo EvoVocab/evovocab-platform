@@ -14,9 +14,11 @@ import {
   useBreakpoint,
   cn,
 } from '@evovocab/ui';
-import { Link, linkOptions } from '@tanstack/react-router';
+import { Link, linkOptions, useRouter } from '@tanstack/react-router';
 import { Menu, Sparkles, Notebook, FolderSearch } from 'lucide-react';
 import { UserProfileDropdown } from './user-profile-dropdown';
+import { useAuthStore } from '@evovocab/store';
+import { useGetMe } from '@/features/user/hooks/use-get-me';
 
 type DashboardLayoutProps = {
   children?: React.ReactNode;
@@ -53,6 +55,9 @@ type NavItem = (typeof PRIMARY_NAV_ITEMS)[number] | (typeof SECONDARY_NAV_ITEMS)
 const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const { isMobile } = useBreakpoint();
+  const { data: me } = useGetMe({});
+  const clearAccessToken = useAuthStore((state) => state.clearAccessToken);
+  const router = useRouter();
 
   React.useEffect(() => {
     if (!isMobile) {
@@ -85,6 +90,14 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
 
       return linkElement;
     });
+
+  const handleLogout = () => {
+    clearAccessToken();
+    void router.navigate({
+      to: '/login',
+      replace: true,
+    });
+  };
 
   return (
     <div className="bg-background mx-auto grid min-h-dvh w-full max-w-360 min-w-80 grid-rows-[56px_1fr] lg:grid-cols-[260px_1fr] lg:grid-rows-[64px_1fr]">
@@ -180,11 +193,11 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <span aria-hidden="true" className="bg-border h-5 w-px" />
           <UserProfileDropdown
             user={{
-              email: 'john.doe@gmail.com',
-              name: 'John Doe',
+              email: me?.email || 'john.doe@gmail.com',
+              name: me?.fullname || 'John Doe',
             }}
             onLogout={() => {
-              console.log('Đăng xuất');
+              handleLogout();
             }}
           />
         </div>
