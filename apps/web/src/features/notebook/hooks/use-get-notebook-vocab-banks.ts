@@ -4,6 +4,7 @@ import type { VocabBankItem } from '../type';
 import { MOCK_VOCAB_BANK } from '../__mock__/notebook-mock';
 import type { CefrLevel } from '@/features/vocab/type';
 import { sleep } from '@evovocab/shared-utils';
+import { notebookApi } from '../api';
 
 export interface Filter {
   keyword: string;
@@ -59,6 +60,30 @@ async function fetchFakeNotebookVocabBanks({
   };
 }
 
+async function fetchRealNotebookVocabBanks({
+  filter,
+  pageParam,
+  pageSize,
+}: {
+  filter: Filter;
+  pageParam: number;
+  pageSize: number;
+}): Promise<NotebookVocabBanksPage> {
+  const response = await notebookApi.loadVocabBank(
+    pageParam,
+    pageSize,
+    filter.keyword === '' ? undefined : filter.keyword,
+    filter.cefrLevels,
+  );
+
+  return {
+    items: response.data.data?.items ?? [],
+    page: pageParam,
+    hasNext: response.data.data?.hasNext ?? false,
+    total: response.data.data?.total ?? 0,
+  };
+}
+
 export function useGetNotebookVocabBanks({
   filter,
   pageSize = DEFAULT_PAGE_SIZE,
@@ -66,15 +91,14 @@ export function useGetNotebookVocabBanks({
   useFakeApi = DEFAULT_USE_FAKE_API,
 }: UseGetNotebookVocabBanksProps) {
   return useInfiniteQuery({
-    queryKey: ['notebook', 'vocab', filter, pageSize, useFakeApi ? 'fake' : 'api'],
+    queryKey: ['notebook', 'vocab-bank', filter, pageSize, useFakeApi ? 'fake' : 'api'],
     initialPageParam: 0,
-    queryFn: async ({ pageParam, signal }) => {
+    queryFn: async ({ pageParam }) => {
       if (useFakeApi) {
         return fetchFakeNotebookVocabBanks({ filter, pageParam, pageSize });
       }
 
-      void signal;
-      throw new Error('Chưa tích hợp API thật cho kho từ vựng');
+      return fetchRealNotebookVocabBanks({ filter, pageParam, pageSize });
     },
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.page + 1 : undefined),
     placeholderData: keepPreviousData,
