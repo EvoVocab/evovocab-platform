@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { DEFAULT_USE_FAKE_API } from '@/features/vocab/hooks/use-fake-vocab-data';
+import { DEFAULT_USE_FAKE_API } from '@/utilities';
 import type { NotebookStatistics } from '../type';
 
 import { MOCK_NOTEBOOK_STATISTICS } from '../__mock__/notebook-mock';

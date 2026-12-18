@@ -7,7 +7,7 @@ import type {
   ProficiencyLevel,
   VocabBankItem,
 } from '../type';
-import { fetchFakeVocabData } from '@/features/vocab/hooks/use-fake-vocab-data';
+import { fetchFakeVocabData } from '@/features/vocab/__mock__/vocab-mock';
 
 // Cố định seed để dữ liệu không bị nhảy lung tung mỗi lần Vite HMR reload
 faker.seed(2026);

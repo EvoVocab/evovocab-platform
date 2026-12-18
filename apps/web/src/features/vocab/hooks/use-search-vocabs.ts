@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { type Vocabulary, VocabularyControllerApiFactory } from '@evovocab/shared-api';
 import { config } from '@/config/api-config';
-import { fetchFakeVocabData, DEFAULT_USE_FAKE_API } from './use-fake-vocab-data';
+import { fetchFakeVocabData } from '../__mock__/vocab-mock';
+import { DEFAULT_USE_FAKE_API } from '@/utilities';
 
 interface UseSearchVocabsProps {
   query?: string;

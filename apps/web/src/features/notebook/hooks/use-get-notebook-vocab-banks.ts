@@ -1,5 +1,5 @@
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
-import { DEFAULT_USE_FAKE_API } from '@/features/vocab/hooks/use-fake-vocab-data';
+import { DEFAULT_USE_FAKE_API } from '@/utilities';
 import type { VocabBankItem } from '../type';
 import { MOCK_VOCAB_BANK } from '../__mock__/notebook-mock';
 import type { CefrLevel } from '@/features/vocab/type';
