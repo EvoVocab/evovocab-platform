@@ -23,7 +23,7 @@ function useAddNotebookVocabBank() {
     },
     onSuccess: () => {
       void Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['notebook', 'vocab'] }),
+        queryClient.invalidateQueries({ queryKey: ['notebook', 'vocab-bank'] }),
         queryClient.invalidateQueries({ queryKey: ['notebook', 'entries'] }),
         queryClient.invalidateQueries({ queryKey: ['notebook', 'statistics'] }),
       ]);

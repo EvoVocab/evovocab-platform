@@ -78,6 +78,9 @@ async function fetchRealNotebookEntries({
     pageParam,
     pageSize,
     filter.keyword === '' ? undefined : filter.keyword,
+    filter.currentLevels.length > 0 ? filter.currentLevels : undefined,
+    filter.statuses.length > 0 ? filter.statuses : undefined,
+    filter.cefrLevels.length > 0 ? filter.cefrLevels : undefined,
   );
 
   return {
