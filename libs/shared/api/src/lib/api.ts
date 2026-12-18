@@ -960,14 +960,14 @@ export const NotebookControllerApiAxiosParamCreator = function (configuration?: 
          * @param {number} [page] 
          * @param {number} [size] 
          * @param {string} [keyword] 
-         * @param {number} [currentLevel] 
-         * @param {string} [status] 
-         * @param {string} [cefrLevel] 
-         * @param {string} [partOfSpeech] 
+         * @param {Array<number>} [currentLevel] 
+         * @param {Array<string>} [status] 
+         * @param {Array<string>} [cefrLevel] 
+         * @param {Array<string>} [partOfSpeech] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEntries: async (page?: number, size?: number, keyword?: string, currentLevel?: number, status?: string, cefrLevel?: string, partOfSpeech?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getEntries: async (page?: number, size?: number, keyword?: string, currentLevel?: Array<number>, status?: Array<string>, cefrLevel?: Array<string>, partOfSpeech?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/notebooks/entries`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -996,19 +996,19 @@ export const NotebookControllerApiAxiosParamCreator = function (configuration?: 
                 localVarQueryParameter['keyword'] = keyword;
             }
 
-            if (currentLevel !== undefined) {
+            if (currentLevel) {
                 localVarQueryParameter['currentLevel'] = currentLevel;
             }
 
-            if (status !== undefined) {
+            if (status) {
                 localVarQueryParameter['status'] = status;
             }
 
-            if (cefrLevel !== undefined) {
+            if (cefrLevel) {
                 localVarQueryParameter['cefrLevel'] = cefrLevel;
             }
 
-            if (partOfSpeech !== undefined) {
+            if (partOfSpeech) {
                 localVarQueryParameter['partOfSpeech'] = partOfSpeech;
             }
 
@@ -1115,9 +1115,9 @@ export const NotebookControllerApiAxiosParamCreator = function (configuration?: 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateEntryStatus: async (entryId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateEntry: async (entryId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'entryId' is not null or undefined
-            assertParamExists('updateEntryStatus', 'entryId', entryId)
+            assertParamExists('updateEntry', 'entryId', entryId)
             const localVarPath = `/v1/notebooks/entries/{entryId}`
                 .replace('{entryId}', encodeURIComponent(String(entryId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
@@ -1184,14 +1184,14 @@ export const NotebookControllerApiFp = function(configuration?: Configuration) {
          * @param {number} [page] 
          * @param {number} [size] 
          * @param {string} [keyword] 
-         * @param {number} [currentLevel] 
-         * @param {string} [status] 
-         * @param {string} [cefrLevel] 
-         * @param {string} [partOfSpeech] 
+         * @param {Array<number>} [currentLevel] 
+         * @param {Array<string>} [status] 
+         * @param {Array<string>} [cefrLevel] 
+         * @param {Array<string>} [partOfSpeech] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getEntries(page?: number, size?: number, keyword?: string, currentLevel?: number, status?: string, cefrLevel?: string, partOfSpeech?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseNotebookEntryPageResponse>> {
+        async getEntries(page?: number, size?: number, keyword?: string, currentLevel?: Array<number>, status?: Array<string>, cefrLevel?: Array<string>, partOfSpeech?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseNotebookEntryPageResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getEntries(page, size, keyword, currentLevel, status, cefrLevel, partOfSpeech, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.getEntries']?.[localVarOperationServerIndex]?.url;
@@ -1229,10 +1229,10 @@ export const NotebookControllerApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseUpdateNotebookEntryResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateEntryStatus(entryId, options);
+        async updateEntry(entryId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseUpdateNotebookEntryResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateEntry(entryId, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.updateEntryStatus']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.updateEntry']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -1267,14 +1267,14 @@ export const NotebookControllerApiFactory = function (configuration?: Configurat
          * @param {number} [page] 
          * @param {number} [size] 
          * @param {string} [keyword] 
-         * @param {number} [currentLevel] 
-         * @param {string} [status] 
-         * @param {string} [cefrLevel] 
-         * @param {string} [partOfSpeech] 
+         * @param {Array<number>} [currentLevel] 
+         * @param {Array<string>} [status] 
+         * @param {Array<string>} [cefrLevel] 
+         * @param {Array<string>} [partOfSpeech] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getEntries(page?: number, size?: number, keyword?: string, currentLevel?: number, status?: string, cefrLevel?: string, partOfSpeech?: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseNotebookEntryPageResponse> {
+        getEntries(page?: number, size?: number, keyword?: string, currentLevel?: Array<number>, status?: Array<string>, cefrLevel?: Array<string>, partOfSpeech?: Array<string>, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseNotebookEntryPageResponse> {
             return localVarFp.getEntries(page, size, keyword, currentLevel, status, cefrLevel, partOfSpeech, options).then((request) => request(axios, basePath));
         },
         /**
@@ -1303,8 +1303,8 @@ export const NotebookControllerApiFactory = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseUpdateNotebookEntryResponse> {
-            return localVarFp.updateEntryStatus(entryId, options).then((request) => request(axios, basePath));
+        updateEntry(entryId: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseUpdateNotebookEntryResponse> {
+            return localVarFp.updateEntry(entryId, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -1338,14 +1338,14 @@ export class NotebookControllerApi extends BaseAPI {
      * @param {number} [page] 
      * @param {number} [size] 
      * @param {string} [keyword] 
-     * @param {number} [currentLevel] 
-     * @param {string} [status] 
-     * @param {string} [cefrLevel] 
-     * @param {string} [partOfSpeech] 
+     * @param {Array<number>} [currentLevel] 
+     * @param {Array<string>} [status] 
+     * @param {Array<string>} [cefrLevel] 
+     * @param {Array<string>} [partOfSpeech] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getEntries(page?: number, size?: number, keyword?: string, currentLevel?: number, status?: string, cefrLevel?: string, partOfSpeech?: string, options?: RawAxiosRequestConfig) {
+    public getEntries(page?: number, size?: number, keyword?: string, currentLevel?: Array<number>, status?: Array<string>, cefrLevel?: Array<string>, partOfSpeech?: Array<string>, options?: RawAxiosRequestConfig) {
         return NotebookControllerApiFp(this.configuration).getEntries(page, size, keyword, currentLevel, status, cefrLevel, partOfSpeech, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1377,8 +1377,8 @@ export class NotebookControllerApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig) {
-        return NotebookControllerApiFp(this.configuration).updateEntryStatus(entryId, options).then((request) => request(this.axios, this.basePath));
+    public updateEntry(entryId: string, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).updateEntry(entryId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
