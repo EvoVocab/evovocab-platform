@@ -94,10 +94,10 @@ public class NotebookController {
         @RequestParam(defaultValue = "0") int page,
         @RequestParam(defaultValue = "20") int size,
         @RequestParam(required = false) String keyword,
-        @RequestParam(required = false) Integer currentLevel,
-        @RequestParam(required = false) String status,
-        @RequestParam(required = false) String cefrLevel,
-        @RequestParam(required = false) String partOfSpeech
+        @RequestParam(required = false) List<Integer> currentLevel,
+        @RequestParam(required = false) List<String> status,
+        @RequestParam(required = false) List<String> cefrLevel,
+        @RequestParam(required = false) List<String> partOfSpeech
     ) {
         return ApiResponse.success(
             getNotebookEntriesService.getEntries(
@@ -127,14 +127,11 @@ public class NotebookController {
     @PatchMapping("/v1/notebooks/entries/{entryId}")
     @SecurityRequirement(name = "bearerAuth")
     @PreAuthorize("isAuthenticated()")
-    public ApiResponse<UpdateNotebookEntryResponse> updateEntryStatus(
+    public ApiResponse<UpdateNotebookEntryResponse> updateEntry(
         @AuthenticationPrincipal CustomUserDetails currentUser,
         @PathVariable UUID entryId
     ) {
-        UpdateNotebookEntryResponse response = updateNotebookEntryService.updateStatus(
-            currentUser.getUsername(),
-            entryId
-        );
-        return ApiResponse.success(response, "Cập nhật trạng thái mục từ thành công");
+        UpdateNotebookEntryResponse response = updateNotebookEntryService.update(currentUser.getUsername(), entryId);
+        return ApiResponse.success(response, "Cập nhật mục từ thành công");
     }
 }

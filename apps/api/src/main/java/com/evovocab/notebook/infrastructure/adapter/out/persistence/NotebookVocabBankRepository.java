@@ -41,10 +41,10 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
           AND (:keyword IS NULL OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%')))
-          AND (:currentLevel IS NULL OR entry.currentLevel = :currentLevel)
-          AND (:status IS NULL OR entry.status = :status)
-          AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel = :cefrLevel)
-          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech = :partOfSpeech)
+          AND (:currentLevel IS NULL OR entry.currentLevel IN :currentLevel)
+          AND (:status IS NULL OR entry.status IN :status)
+          AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel IN :cefrLevel)
+          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech IN :partOfSpeech)
         ORDER BY entry.dueAt ASC, entry.id ASC
         """,
         countQuery = """
@@ -53,19 +53,19 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
           AND (:keyword IS NULL OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%')))
-          AND (:currentLevel IS NULL OR entry.currentLevel = :currentLevel)
-          AND (:status IS NULL OR entry.status = :status)
-          AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel = :cefrLevel)
-          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech = :partOfSpeech)
+          AND (:currentLevel IS NULL OR entry.currentLevel IN :currentLevel)
+          AND (:status IS NULL OR entry.status IN :status)
+          AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel IN :cefrLevel)
+          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech IN :partOfSpeech)
         """
     )
-    Page<NotebookEntryEntity> findNotebookEntriesByAccountId(
+    Page<NotebookEntryEntity> findNotebookEntries(
         @Param("accountId") UUID accountId,
         @Param("keyword") String keyword,
-        @Param("currentLevel") Integer currentLevel,
-        @Param("status") String status,
-        @Param("cefrLevel") String cefrLevel,
-        @Param("partOfSpeech") String partOfSpeech,
+        @Param("currentLevel") List<Integer> currentLevel,
+        @Param("status") List<String> status,
+        @Param("cefrLevel") List<String> cefrLevel,
+        @Param("partOfSpeech") List<String> partOfSpeech,
         Pageable pageable
     );
 
