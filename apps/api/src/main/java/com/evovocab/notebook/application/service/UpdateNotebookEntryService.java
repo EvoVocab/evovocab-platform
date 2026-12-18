@@ -42,7 +42,7 @@ public class UpdateNotebookEntryService {
             throw new AppException(
                 HttpStatus.CONFLICT,
                 "Invalid notebook entry status",
-                "Chỉ có thể chuyển trạng thái giữa REVIEWING và PAUSED."
+                "Chuyển trạng thái không thành công"
             );
         }
 
