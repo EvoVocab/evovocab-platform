@@ -44,7 +44,6 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
           AND (:currentLevel IS NULL OR entry.currentLevel IN :currentLevel)
           AND (:status IS NULL OR entry.status IN :status)
           AND (:cefrLevel IS NULL OR entry.vocabulary.cefrLevel IN :cefrLevel)
-          AND (:partOfSpeech IS NULL OR entry.vocabulary.partOfSpeech IN :partOfSpeech)
         ORDER BY entry.dueAt ASC, entry.id ASC
         """,
         countQuery = """
