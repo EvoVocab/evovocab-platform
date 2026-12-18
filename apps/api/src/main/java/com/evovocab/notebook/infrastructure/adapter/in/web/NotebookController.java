@@ -3,6 +3,7 @@ package com.evovocab.notebook.infrastructure.adapter.in.web;
 import com.evovocab.notebook.application.service.CreateNotebookEntryService;
 import com.evovocab.notebook.application.service.DeleteNotebookEntryService;
 import com.evovocab.notebook.application.service.NotebookVocabBankService;
+import com.evovocab.notebook.application.service.UpdateNotebookEntryService;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.CreateNotebookEntryRequest;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookVocabBankPageResponse;
@@ -17,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -30,6 +32,7 @@ public class NotebookController {
     private final NotebookVocabBankService notebookVocabBankService;
     private final CreateNotebookEntryService createNotebookEntryService;
     private final DeleteNotebookEntryService deleteNotebookEntryService;
+    private final UpdateNotebookEntryService updateNotebookEntryService;
 
     @GetMapping("/v1/notebooks/vocab-bank")
     public ApiResponse<NotebookVocabBankPageResponse> loadVocabBank(
@@ -67,5 +70,14 @@ public class NotebookController {
     ) {
         deleteNotebookEntryService.delete(currentUser.getUsername(), entryId);
         return ApiResponse.success(null, "Xóa mục từ thành công");
+    }
+
+    @PatchMapping("/v1/notebooks/entries/{entryId}")
+    public ApiResponse<String> updateEntryStatus(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @PathVariable UUID entryId
+    ) {
+        String status = updateNotebookEntryService.updateStatus(currentUser.getUsername(), entryId);
+        return ApiResponse.success(status, "Cập nhật trạng thái mục từ thành công");
     }
 }

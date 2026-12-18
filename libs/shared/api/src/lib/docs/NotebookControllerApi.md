@@ -5,7 +5,9 @@ All URIs are relative to *http://localhost:5000/api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**createEntry**](#createentry) | **POST** /v1/notebooks/entries | |
+|[**deleteEntry**](#deleteentry) | **DELETE** /v1/notebooks/entries/{entryId} | |
 |[**loadVocabBank**](#loadvocabbank) | **GET** /v1/notebooks/vocab-bank | |
+|[**updateEntryStatus**](#updateentrystatus) | **PATCH** /v1/notebooks/entries/{entryId} | |
 
 # **createEntry**
 > ApiResponseNotebookEntryResponse createEntry(createNotebookEntryRequest)
@@ -59,6 +61,56 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **deleteEntry**
+> ApiResponseVoid deleteEntry()
+
+
+### Example
+
+```typescript
+import {
+    NotebookControllerApi,
+    Configuration
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new NotebookControllerApi(configuration);
+
+let entryId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.deleteEntry(
+    entryId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **entryId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ApiResponseVoid**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **loadVocabBank**
 > ApiResponseNotebookVocabBankPageResponse loadVocabBank()
 
@@ -100,6 +152,56 @@ const { status, data } = await apiInstance.loadVocabBank(
 ### Return type
 
 **ApiResponseNotebookVocabBankPageResponse**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **updateEntryStatus**
+> ApiResponseString updateEntryStatus()
+
+
+### Example
+
+```typescript
+import {
+    NotebookControllerApi,
+    Configuration
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new NotebookControllerApi(configuration);
+
+let entryId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.updateEntryStatus(
+    entryId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **entryId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ApiResponseString**
 
 ### Authorization
 

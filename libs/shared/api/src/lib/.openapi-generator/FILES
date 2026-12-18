@@ -9,6 +9,7 @@ docs/ApiResponseLoginResponse.md
 docs/ApiResponseNotebookEntryResponse.md
 docs/ApiResponseNotebookVocabBankPageResponse.md
 docs/ApiResponseRegisterResponse.md
+docs/ApiResponseString.md
 docs/ApiResponseTask.md
 docs/ApiResponseUserResponse.md
 docs/ApiResponseVocabulary.md
