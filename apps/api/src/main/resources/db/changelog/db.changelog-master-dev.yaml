@@ -46,3 +46,7 @@ databaseChangeLog:
   - include:
       file: test/20261218-07-create-personalized-examples.sql
       relativeToChangelogFile: true
+
+  - include:
+      file: test/20261218-08-seed-demo-user.sql
+      relativeToChangelogFile: true
