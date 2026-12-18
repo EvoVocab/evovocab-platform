@@ -9,20 +9,22 @@ import {
   Switch,
 } from '@evovocab/ui';
 import { STATUS_LABEL } from '../../__mock__/notebook-mock';
-import type { NotebookEntryItem } from '../../type';
+import type { NotebookEntryItem, NotebookEntryStatus } from '../../type';
 
 export type ToggleableNotebookStatus = typeof STATUS_LABEL.REVIEWING;
 
 type PendingAction = 'status' | null;
 
+interface LocalStatusState {
+  entryId: NotebookEntryItem['id'];
+  status: NotebookEntryItem['status'];
+}
+
 interface EditNotebookEntryDialogProps {
   entry: NotebookEntryItem | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onToggleStatus: (
-    id: NotebookEntryItem['id'],
-    nextStatus: ToggleableNotebookStatus,
-  ) => Promise<void> | void;
+  onToggleStatus: (id: NotebookEntryItem['id']) => Promise<void> | void;
 }
 
 function EditNotebookEntryDialog({
@@ -32,19 +34,33 @@ function EditNotebookEntryDialog({
   onToggleStatus,
 }: EditNotebookEntryDialogProps) {
   const [pendingAction, setPendingAction] = React.useState<PendingAction>(null);
+  const [localStatus, setLocalStatus] = React.useState<LocalStatusState | null>(null);
+
+  const entryId = entry?.id;
+  const entryStatus = entry?.status;
 
   React.useEffect(() => {
     if (!open) {
       setPendingAction(null);
+      return;
     }
-  }, [open]);
+
+    if (entryId !== undefined && entryStatus !== undefined) {
+      setLocalStatus({ entryId, status: entryStatus });
+    }
+  }, [open, entryId, entryStatus]);
 
   if (!entry) return null;
-  const isNewStatus = entry.status === STATUS_LABEL.NEW;
-  const isReviewing = entry.status === STATUS_LABEL.REVIEWING;
+
+  const currentStatus =
+    localStatus && localStatus.entryId === entry.id ? localStatus.status : entry.status;
+
+  const isNewStatus = currentStatus === 'NEW';
+  const isReviewing = currentStatus === 'REVIEWING';
+  const isPaused = currentStatus === 'PAUSED';
+  const canToggle = isReviewing || isPaused;
   const isBusy = pendingAction !== null;
 
-  const statusLabel = STATUS_LABEL.NEW;
   const reviewingLabel = STATUS_LABEL.REVIEWING;
   const pausedLabel = STATUS_LABEL.PAUSED;
 
@@ -54,10 +70,14 @@ function EditNotebookEntryDialog({
   };
 
   const handleToggleStatus = async (checked: boolean) => {
-    if (isNewStatus || isBusy) return;
+    if (!canToggle || isBusy) return;
+
+    const nextStatus: NotebookEntryItem['status'] = checked ? 'REVIEWING' : 'PAUSED';
+
     setPendingAction('status');
     try {
-      await onToggleStatus(entry.id, checked ? STATUS_LABEL.REVIEWING : STATUS_LABEL.PAUSED);
+      await onToggleStatus(entry.id);
+      setLocalStatus({ entryId: entry.id, status: nextStatus });
     } finally {
       setPendingAction(null);
     }
@@ -77,22 +97,18 @@ function EditNotebookEntryDialog({
               <div>
                 <div className="text-sm font-medium">Trạng thái ôn tập</div>
                 <div className="text-muted-foreground text-xs">
-                  Hiện tại: <strong>{statusLabel}</strong>
+                  Hiện tại: <strong>{STATUS_LABEL[currentStatus as NotebookEntryStatus]}</strong>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <span
-                  className={
-                    !isReviewing && !isNewStatus ? 'font-semibold' : 'text-muted-foreground'
-                  }
-                >
+                <span className={isPaused ? 'font-semibold' : 'text-muted-foreground'}>
                   {pausedLabel}
                 </span>
                 <Switch
                   aria-label={`Chuyển trạng thái ôn tập giữa ${reviewingLabel} và ${pausedLabel}`}
                   checked={isReviewing}
-                  disabled={isNewStatus || isBusy}
+                  disabled={!canToggle || isBusy}
                   onCheckedChange={(checked) => {
                     void handleToggleStatus(checked);
                   }}
@@ -106,10 +122,19 @@ function EditNotebookEntryDialog({
               </div>
             </div>
 
-            {isNewStatus && (
+            {!canToggle && (
               <p className="text-muted-foreground text-xs">
-                Từ ở trạng thái &ldquo;{STATUS_LABEL.NEW}&rdquo; sẽ tự động chuyển sang &ldquo;
-                {reviewingLabel}&rdquo; sau lần ôn tập đầu tiên.
+                {isNewStatus ? (
+                  <>
+                    Từ ở trạng thái &ldquo;{STATUS_LABEL.NEW}&rdquo; sẽ tự động chuyển sang &ldquo;
+                    {reviewingLabel}&rdquo; sau lần ôn tập đầu tiên.
+                  </>
+                ) : (
+                  <>
+                    Chỉ có thể chuyển trạng thái khi từ đang ở &ldquo;{reviewingLabel}&rdquo; hoặc
+                    &ldquo;{pausedLabel}&rdquo;.
+                  </>
+                )}
               </p>
             )}
           </div>

@@ -30,13 +30,7 @@ interface AddNotebookEntryProps {
   onSave?: (id: VocabBankItem['id']) => Promise<void> | void;
 }
 
-function AddNotebookEntry({
-  open,
-  pageSize,
-  isSaving,
-  onOpenChange,
-  onSave,
-}: AddNotebookEntryProps) {
+function AddNotebookEntry({ open, pageSize, onOpenChange, onSave }: AddNotebookEntryProps) {
   const [draftKeyword, setDraftKeyword] = React.useState('');
   const [draftCefr, setDraftCefr] = React.useState<Array<CefrLevel>>([]);
 
@@ -126,7 +120,6 @@ function AddNotebookEntry({
 
         <NotebookVocabBankList
           filter={appliedFilters}
-          isSaving={isSaving}
           pageSize={pageSize}
           onResetFilter={handleReset}
           onSave={handleSaveClick}
