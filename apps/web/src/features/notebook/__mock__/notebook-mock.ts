@@ -42,7 +42,7 @@ async function createMockNotebookEntry(index: number): Promise<NotebookEntryItem
   const vocabData = await fetchFakeVocabData();
 
   return {
-    id: faker.number.int({ min: 1, max: 1000000 }),
+    id: faker.string.uuid(),
     vocabId: faker.number.int({ min: 1, max: 1000000 }),
     word: vocabData[index].word ?? '',
     partOfSpeech: vocabData[index].partOfSpeech ?? '',
@@ -53,7 +53,6 @@ async function createMockNotebookEntry(index: number): Promise<NotebookEntryItem
     definitionEn: vocabData[index].definitionEn ?? '',
     exampleEn: vocabData[index].exampleEn ?? '',
     exampleVi: vocabData[index].exampleVi ?? '',
-    thumbnailUrl: null,
     status,
     proficiencyScore,
     nextLevelRequiredScore: currentLevel * 20,
@@ -65,22 +64,20 @@ async function createMockNotebookEntry(index: number): Promise<NotebookEntryItem
       maxAttempts,
     },
     dueAt: isNew ? new Date().toISOString() : faker.date.soon({ days: 5 }).toISOString(),
-    deletedAt: null,
   };
 }
 
 function createMockStatistics(entries: Array<NotebookEntryItem>): NotebookStatistics {
-  const activeEntries = entries.filter((item) => item.deletedAt === null);
   const allLevels: Array<ProficiencyLevel> = [1, 2, 3, 4, 5];
 
   const levels: Array<NotebookLevelStat> = allLevels.map((lvl) => ({
     level: lvl,
     label: `Cấp ${lvl}`,
-    count: activeEntries.filter((item) => item.currentLevel === lvl).length,
+    count: entries.filter((item) => item.currentLevel === lvl).length,
   }));
 
   return {
-    totalWords: activeEntries.length,
+    totalWords: entries.length,
     levels,
   };
 }
@@ -93,8 +90,8 @@ const STATUS_BADGE_CLASS: Record<NotebookEntryStatus, string> = {
 
 const STATUS_LABEL = {
   NEW: 'Mới',
-  REVIEWING: 'Hoạt động',
-  PAUSED: 'Không hoạt động',
+  REVIEWING: 'Đang học',
+  PAUSED: 'Dừng học',
 } satisfies Record<NotebookEntryStatus, string>;
 
 const MOCK_NOTEBOOK_ENTRIES: Promise<Array<NotebookEntryItem>> = Promise.all(
@@ -110,7 +107,7 @@ const MOCK_VOCAB_BANK_ALL: Promise<Array<NotebookEntryItem>> = Promise.all(
 
 const MOCK_VOCAB_BANK: Promise<Array<VocabBankItem>> = MOCK_VOCAB_BANK_ALL.then((entries) => [
   ...entries.slice(0, 5).map((entry) => ({
-    id: entry.id,
+    id: entry.vocabId,
     word: entry.word,
     partOfSpeech: entry.partOfSpeech,
     ipaUs: entry.ipaUs,
@@ -119,7 +116,7 @@ const MOCK_VOCAB_BANK: Promise<Array<VocabBankItem>> = MOCK_VOCAB_BANK_ALL.then(
     isSaved: true,
   })),
   ...entries.slice(5, 10).map((entry) => ({
-    id: entry.id,
+    id: entry.vocabId,
     word: entry.word,
     partOfSpeech: entry.partOfSpeech,
     ipaUs: entry.ipaUs,
