@@ -8,7 +8,7 @@ INSERT INTO user_accounts (
 ) VALUES (
     X'00000000000040008000000000000001',
     'demo@evovocab.local',
-    '$2b$10$9K.1JxMEkOkWM3dbQVxrEOqp49q9QUc4L/krR4y32p4BclLTK1XwS',
+    '$2b$10$lmtMp9cyFt0n9cTRcbU3du7rLf95/B14yB0NBkmVim2fgXntFG2le',
     'ACTIVE',
     'EMAIL',
     NULL,

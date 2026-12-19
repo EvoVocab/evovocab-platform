@@ -2,6 +2,8 @@ package com.evovocab.notebook.application.service;
 
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryPageResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryResponse;
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.ReadyNotebookEntryPageResponse;
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.ReadyNotebookEntryResponse;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookEntryEntity;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookVocabBankRepository;
 import com.evovocab.user.application.port.out.UserFacadePort;
@@ -75,6 +77,39 @@ public class GetNotebookEntriesService {
         );
     }
 
+    @Transactional(readOnly = true)
+    public ReadyNotebookEntryPageResponse getReadyEntries(String accountEmail, int page, int size) {
+        UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
+        int safePage = Math.max(0, page);
+        int safeSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
+        Page<NotebookEntryEntity> entryPage = notebookVocabBankRepository.findReadyEntriesByAccountId(
+            accountId,
+            PageRequest.of(safePage, safeSize)
+        );
+        List<ReadyNotebookEntryResponse> items = entryPage
+            .getContent()
+            .stream()
+            .map((entry) ->
+                new ReadyNotebookEntryResponse(
+                    entry.getId(),
+                    entry.getVocabulary().getWord(),
+                    entry.getVocabulary().getMeaningVi(),
+                    entry.getCurrentLevel(),
+                    entry.getStatus(),
+                    entry.getProficiencyScore(),
+                    entry.getCreatedAt(),
+                    entry.isReady()
+                )
+            )
+            .toList();
+        return new ReadyNotebookEntryPageResponse(
+            items,
+            entryPage.getNumber(),
+            entryPage.hasNext(),
+            entryPage.getTotalElements()
+        );
+    }
+
     private NotebookEntryResponse toResponse(NotebookEntryEntity entry, VocabularyDetails vocabulary) {
         return new NotebookEntryResponse(
             entry.getId(),
@@ -95,8 +130,20 @@ public class GetNotebookEntriesService {
             entry.getCurrentLevel() * 40,
             entry.getCurrentLevel(),
             entry.getHighestLevelReached(),
-            entry.getLevelCounter(),
+            currentLevelCounter(entry),
             entry.getDueAt()
         );
+    }
+
+    private Map<String, Object> currentLevelCounter(NotebookEntryEntity entry) {
+        return entry
+            .getLevelCounter()
+            .stream()
+            .filter(
+                (counter) ->
+                    counter.get("fromLevel") instanceof Number level && level.intValue() == entry.getCurrentLevel()
+            )
+            .findFirst()
+            .orElse(null);
     }
 }

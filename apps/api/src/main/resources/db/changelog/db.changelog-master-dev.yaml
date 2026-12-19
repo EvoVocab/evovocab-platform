@@ -48,5 +48,21 @@ databaseChangeLog:
       relativeToChangelogFile: true
 
   - include:
+      file: test/20261219-09-create-study-sessions.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261219-10-create-session-words.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261219-11-create-question-formats.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261219-12-create-question-attempts.sql
+      relativeToChangelogFile: true
+
+  - include:
       file: test/20261218-08-seed-demo-user.sql
       relativeToChangelogFile: true

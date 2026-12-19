@@ -11,6 +11,7 @@ import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryPage
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookEntryResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookStatisticsResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.NotebookVocabBankPageResponse;
+import com.evovocab.notebook.infrastructure.adapter.in.web.dto.ReadyNotebookEntryPageResponse;
 import com.evovocab.notebook.infrastructure.adapter.in.web.dto.UpdateNotebookEntryResponse;
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.dto.responses.ApiResponse;
@@ -30,7 +31,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -112,6 +112,17 @@ public class NotebookController {
                 cefrLevel
             )
         );
+    }
+
+    @GetMapping("/v1/notebooks/entries/ready")
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<ReadyNotebookEntryPageResponse> getReadyEntries(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "20") int size
+    ) {
+        return ApiResponse.success(getNotebookEntriesService.getReadyEntries(currentUser.getUsername(), page, size));
     }
 
     @DeleteMapping("/v1/notebooks/entries/{entryId}")

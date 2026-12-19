@@ -9,7 +9,9 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -35,8 +37,11 @@ public class NotebookEntryEntity extends IdUUID {
     @Column(name = "status", nullable = false, length = 20)
     private String status;
 
-    @Column(name = "proficiency_score", nullable = false)
-    private int proficiencyScore;
+    @Column(name = "is_ready", nullable = false)
+    private boolean ready;
+
+    @Column(name = "proficiency_score", nullable = false, precision = 5, scale = 2)
+    private BigDecimal proficiencyScore;
 
     @Column(name = "current_level", nullable = false)
     private int currentLevel;
@@ -46,7 +51,7 @@ public class NotebookEntryEntity extends IdUUID {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "level_counter", nullable = false, columnDefinition = "json")
-    private Map<String, Object> levelCounter;
+    private List<Map<String, Object>> levelCounter;
 
     @Column(name = "due_at", nullable = false)
     private Instant dueAt;

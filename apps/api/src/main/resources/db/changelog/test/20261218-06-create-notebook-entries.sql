@@ -8,10 +8,11 @@ CREATE TABLE IF NOT EXISTS notebook_entries (
     account_id BINARY(16) NOT NULL,
     vocabulary_id INT NOT NULL,
     status VARCHAR(20) NOT NULL,
-    proficiency_score INT NOT NULL DEFAULT 0,
+    proficiency_score DECIMAL(5, 2) NOT NULL DEFAULT 0,
     current_level INT NOT NULL DEFAULT 1,
     highest_level_reached INT NOT NULL DEFAULT 1,
     level_counter JSON NOT NULL,
+    is_ready BOOLEAN NOT NULL DEFAULT TRUE,
     due_at TIMESTAMP(6) NOT NULL,
     created_at TIMESTAMP(6) NOT NULL,
     updated_at TIMESTAMP(6) NOT NULL,
@@ -21,6 +22,7 @@ CREATE TABLE IF NOT EXISTS notebook_entries (
         REFERENCES user_accounts (id),
     CONSTRAINT fk_notebook_entries_vocabulary FOREIGN KEY (vocabulary_id)
         REFERENCES vocabularies (id),
+    CONSTRAINT chk_notebook_entries_proficiency_score CHECK (proficiency_score BETWEEN 0 AND 100),
     CONSTRAINT chk_notebook_entries_current_level CHECK (current_level BETWEEN 1 AND 5),
     CONSTRAINT chk_notebook_entries_highest_level CHECK (highest_level_reached BETWEEN current_level AND 5)
 );
