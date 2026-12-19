@@ -62,7 +62,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
   }, [sessionId]);
 
   const defaultAttemptIndex = React.useMemo(() => {
-    const index = session?.attempts.findIndex((attempt) => attempt.isCorrect === null) ?? -1;
+    const index = session?.attempts.findIndex((attempt) => attempt.userAnswer === null) ?? -1;
     return index >= 0 ? index : 0;
   }, [session]);
 
