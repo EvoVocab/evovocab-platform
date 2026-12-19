@@ -116,13 +116,6 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
             </nav>
           </div>
         </div>
-
-        <div className="border-border flex shrink-0 flex-col gap-2 border-t p-3">
-          <Link {...REVIEW_CTA_LINK} className={cn(buttonVariants({ size: 'sm' }), 'h-10 w-full')}>
-            <Sparkles className="size-4" />
-            <span>Bắt đầu ôn tập</span>
-          </Link>
-        </div>
       </aside>
 
       <header className="border-border bg-background/95 sticky top-0 z-10 flex h-full w-full min-w-0 items-center justify-between border-b px-4 sm:px-6 lg:px-8">
