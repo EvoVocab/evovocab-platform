@@ -203,6 +203,9 @@ export interface NotebookVocabBankResponse {
     'topic'?: string;
     'isSaved'?: boolean;
 }
+export interface PauseStudySessionRequest {
+    'sessionId': string;
+}
 export interface RegisterRequest {
     'fullName'?: string;
     'email'?: string;
@@ -210,6 +213,9 @@ export interface RegisterRequest {
 }
 export interface RegisterResponse {
     'email'?: string;
+}
+export interface ResumeStudySessionRequest {
+    'sessionId': string;
 }
 export interface SessionAnswerAttemptResponse {
     'id'?: string;
@@ -1596,6 +1602,82 @@ export const StudySessionControllerApiAxiosParamCreator = function (configuratio
         },
         /**
          * 
+         * @param {PauseStudySessionRequest} pauseStudySessionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        pauseStudySession: async (pauseStudySessionRequest: PauseStudySessionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'pauseStudySessionRequest' is not null or undefined
+            assertParamExists('pauseStudySession', 'pauseStudySessionRequest', pauseStudySessionRequest)
+            const localVarPath = `/v1/study-sessions/pause`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/problem+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(pauseStudySessionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {ResumeStudySessionRequest} resumeStudySessionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resumeStudySession: async (resumeStudySessionRequest: ResumeStudySessionRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'resumeStudySessionRequest' is not null or undefined
+            assertParamExists('resumeStudySession', 'resumeStudySessionRequest', resumeStudySessionRequest)
+            const localVarPath = `/v1/study-sessions/resume`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/problem+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(resumeStudySessionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {SubmitAnswerRequest} submitAnswerRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1683,6 +1765,30 @@ export const StudySessionControllerApiFp = function(configuration?: Configuratio
         },
         /**
          * 
+         * @param {PauseStudySessionRequest} pauseStudySessionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async pauseStudySession(pauseStudySessionRequest: PauseStudySessionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseVoid>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.pauseStudySession(pauseStudySessionRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StudySessionControllerApi.pauseStudySession']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {ResumeStudySessionRequest} resumeStudySessionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async resumeStudySession(resumeStudySessionRequest: ResumeStudySessionRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseVoid>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.resumeStudySession(resumeStudySessionRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StudySessionControllerApi.resumeStudySession']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {SubmitAnswerRequest} submitAnswerRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1735,6 +1841,24 @@ export const StudySessionControllerApiFactory = function (configuration?: Config
         },
         /**
          * 
+         * @param {PauseStudySessionRequest} pauseStudySessionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        pauseStudySession(pauseStudySessionRequest: PauseStudySessionRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseVoid> {
+            return localVarFp.pauseStudySession(pauseStudySessionRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {ResumeStudySessionRequest} resumeStudySessionRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        resumeStudySession(resumeStudySessionRequest: ResumeStudySessionRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseVoid> {
+            return localVarFp.resumeStudySession(resumeStudySessionRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {SubmitAnswerRequest} submitAnswerRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -1781,6 +1905,26 @@ export class StudySessionControllerApi extends BaseAPI {
      */
     public initStudySession(initStudySessionRequest: InitStudySessionRequest, options?: RawAxiosRequestConfig) {
         return StudySessionControllerApiFp(this.configuration).initStudySession(initStudySessionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {PauseStudySessionRequest} pauseStudySessionRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public pauseStudySession(pauseStudySessionRequest: PauseStudySessionRequest, options?: RawAxiosRequestConfig) {
+        return StudySessionControllerApiFp(this.configuration).pauseStudySession(pauseStudySessionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {ResumeStudySessionRequest} resumeStudySessionRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public resumeStudySession(resumeStudySessionRequest: ResumeStudySessionRequest, options?: RawAxiosRequestConfig) {
+        return StudySessionControllerApiFp(this.configuration).resumeStudySession(resumeStudySessionRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

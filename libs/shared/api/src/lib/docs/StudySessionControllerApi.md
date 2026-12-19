@@ -7,6 +7,8 @@ All URIs are relative to *http://localhost:5000/api*
 |[**getStudySessionAttempts**](#getstudysessionattempts) | **GET** /v1/study-sessions/{sessionId} | |
 |[**getStudySessions**](#getstudysessions) | **GET** /v1/study-sessions | |
 |[**initStudySession**](#initstudysession) | **POST** /v1/sessions/init | |
+|[**pauseStudySession**](#pausestudysession) | **POST** /v1/study-sessions/pause | |
+|[**resumeStudySession**](#resumestudysession) | **POST** /v1/study-sessions/resume | |
 |[**submitAnswer**](#submitanswer) | **POST** /v1/study-sessions/attempts/answer | |
 
 # **getStudySessionAttempts**
@@ -154,6 +156,110 @@ const { status, data } = await apiInstance.initStudySession(
 ### Return type
 
 **ApiResponseStudySessionResponse**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**422** | Dữ liệu không hợp lệ |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **pauseStudySession**
+> ApiResponseVoid pauseStudySession(pauseStudySessionRequest)
+
+
+### Example
+
+```typescript
+import {
+    StudySessionControllerApi,
+    Configuration,
+    PauseStudySessionRequest
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new StudySessionControllerApi(configuration);
+
+let pauseStudySessionRequest: PauseStudySessionRequest; //
+
+const { status, data } = await apiInstance.pauseStudySession(
+    pauseStudySessionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **pauseStudySessionRequest** | **PauseStudySessionRequest**|  | |
+
+
+### Return type
+
+**ApiResponseVoid**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**422** | Dữ liệu không hợp lệ |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **resumeStudySession**
+> ApiResponseVoid resumeStudySession(resumeStudySessionRequest)
+
+
+### Example
+
+```typescript
+import {
+    StudySessionControllerApi,
+    Configuration,
+    ResumeStudySessionRequest
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new StudySessionControllerApi(configuration);
+
+let resumeStudySessionRequest: ResumeStudySessionRequest; //
+
+const { status, data } = await apiInstance.resumeStudySession(
+    resumeStudySessionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **resumeStudySessionRequest** | **ResumeStudySessionRequest**|  | |
+
+
+### Return type
+
+**ApiResponseVoid**
 
 ### Authorization
 

@@ -34,8 +34,10 @@ docs/NotebookLevelStatResponse.md
 docs/NotebookStatisticsResponse.md
 docs/NotebookVocabBankPageResponse.md
 docs/NotebookVocabBankResponse.md
+docs/PauseStudySessionRequest.md
 docs/RegisterRequest.md
 docs/RegisterResponse.md
+docs/ResumeStudySessionRequest.md
 docs/SessionAnswerAttemptResponse.md
 docs/SessionState.md
 docs/StudySessionControllerApi.md

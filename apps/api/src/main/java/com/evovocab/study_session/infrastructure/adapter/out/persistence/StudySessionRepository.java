@@ -36,6 +36,7 @@ public interface StudySessionRepository extends JpaRepository<StudySessionEntity
           AND session.deletedAt IS NULL
         """
     )
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<StudySessionEntity> findActiveByIdAndAccountIdForUpdate(
         @Param("sessionId") UUID sessionId,
         @Param("accountId") UUID accountId

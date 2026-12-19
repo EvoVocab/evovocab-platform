@@ -5,10 +5,14 @@ import com.evovocab.shared.dto.responses.ApiResponse;
 import com.evovocab.study_session.application.port.in.GetStudySessionAttemptsUseCase;
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
 import com.evovocab.study_session.application.port.in.InitQuestionAttemptsUseCase;
+import com.evovocab.study_session.application.port.in.PauseStudySessionUseCase;
+import com.evovocab.study_session.application.port.in.ResumeStudySessionUseCase;
 import com.evovocab.study_session.application.port.in.SubmitAnswerUseCase;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.InitStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.PauseStudySessionRequest;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.ResumeStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.SubmitAnswerRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.SubmitAnswerResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -33,6 +37,8 @@ public class StudySessionController {
     private final GetStudySessionAttemptsUseCase getStudySessionAttemptsUseCase;
     private final GetStudySessionsUseCase getStudySessionsUseCase;
     private final InitQuestionAttemptsUseCase initQuestionAttemptsUseCase;
+    private final PauseStudySessionUseCase pauseStudySessionUseCase;
+    private final ResumeStudySessionUseCase resumeStudySessionUseCase;
     private final SubmitAnswerUseCase submitAnswerUseCase;
 
     @PostMapping("/v1/sessions/init")
@@ -60,6 +66,28 @@ public class StudySessionController {
                 request.userAnswer()
             )
         );
+    }
+
+    @PostMapping("/v1/study-sessions/pause")
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<Void> pauseStudySession(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @Valid @RequestBody PauseStudySessionRequest request
+    ) {
+        pauseStudySessionUseCase.pauseStudySession(currentUser.getUsername(), request.sessionId());
+        return ApiResponse.success(null);
+    }
+
+    @PostMapping("/v1/study-sessions/resume")
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<Void> resumeStudySession(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @Valid @RequestBody ResumeStudySessionRequest request
+    ) {
+        resumeStudySessionUseCase.resumeStudySession(currentUser.getUsername(), request.sessionId());
+        return ApiResponse.success(null);
     }
 
     @GetMapping("/v1/study-sessions/{sessionId}")
