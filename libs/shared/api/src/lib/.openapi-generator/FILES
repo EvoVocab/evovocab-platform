@@ -20,6 +20,7 @@ docs/ApiResponseUserResponse.md
 docs/ApiResponseVocabulary.md
 docs/ApiResponseVoid.md
 docs/AuthControllerApi.md
+docs/CancelStudySessionRequest.md
 docs/CreateNotebookEntryRequest.md
 docs/CreateTaskRequest.md
 docs/ErrorResponse.md

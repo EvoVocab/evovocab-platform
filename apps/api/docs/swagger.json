@@ -306,6 +306,62 @@
         ]
       }
     },
+    "/v1/study-sessions/cancel": {
+      "post": {
+        "tags": [
+          "study-session-controller"
+        ],
+        "operationId": "cancelStudySession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelStudySessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dữ liệu không hợp lệ",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Unprocessable Entity",
+                  "status": 422,
+                  "detail": "Dữ liệu không hợp lệ.",
+                  "instance": "/api/v1/...",
+                  "errors": {
+                    "sessionId": "must not be null"
+                  },
+                  "timestamp": 1763188800000
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/v1/study-sessions/attempts/answer": {
       "post": {
         "tags": [
@@ -1464,6 +1520,18 @@
         }
       },
       "PauseStudySessionRequest": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      },
+      "CancelStudySessionRequest": {
         "type": "object",
         "properties": {
           "sessionId": {

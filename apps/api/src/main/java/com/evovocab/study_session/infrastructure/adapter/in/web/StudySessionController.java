@@ -2,6 +2,7 @@ package com.evovocab.study_session.infrastructure.adapter.in.web;
 
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.dto.responses.ApiResponse;
+import com.evovocab.study_session.application.port.in.CancelStudySessionUseCase;
 import com.evovocab.study_session.application.port.in.GetStudySessionAttemptsUseCase;
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
 import com.evovocab.study_session.application.port.in.InitQuestionAttemptsUseCase;
@@ -11,6 +12,7 @@ import com.evovocab.study_session.application.port.in.SubmitAnswerUseCase;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.InitStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.CancelStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.PauseStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.ResumeStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.SubmitAnswerRequest;
@@ -37,6 +39,7 @@ public class StudySessionController {
     private final GetStudySessionAttemptsUseCase getStudySessionAttemptsUseCase;
     private final GetStudySessionsUseCase getStudySessionsUseCase;
     private final InitQuestionAttemptsUseCase initQuestionAttemptsUseCase;
+    private final CancelStudySessionUseCase cancelStudySessionUseCase;
     private final PauseStudySessionUseCase pauseStudySessionUseCase;
     private final ResumeStudySessionUseCase resumeStudySessionUseCase;
     private final SubmitAnswerUseCase submitAnswerUseCase;
@@ -76,6 +79,17 @@ public class StudySessionController {
         @Valid @RequestBody PauseStudySessionRequest request
     ) {
         pauseStudySessionUseCase.pauseStudySession(currentUser.getUsername(), request.sessionId());
+        return ApiResponse.success(null);
+    }
+
+    @PostMapping("/v1/study-sessions/cancel")
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<Void> cancelStudySession(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @Valid @RequestBody CancelStudySessionRequest request
+    ) {
+        cancelStudySessionUseCase.cancelStudySession(currentUser.getUsername(), request.sessionId());
         return ApiResponse.success(null);
     }
 

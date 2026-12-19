@@ -1,5 +1,6 @@
 package com.evovocab.notebook.infrastructure.adapter.out.persistence;
 
+import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -8,10 +9,31 @@ import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntryEntity, UUID> {
+    @Modifying(flushAutomatically = true)
+    @Query(
+        """
+        UPDATE NotebookEntryEntity entry
+        SET entry.ready = true,
+            entry.updatedAt = :updatedAt
+        WHERE entry.id IN (
+            SELECT sessionWord.notebookEntry.id
+            FROM SessionWordEntity sessionWord
+            WHERE sessionWord.studySession.id = :sessionId
+              AND sessionWord.chainStatus IN :chainStatuses
+        )
+        """
+    )
+    int markSessionEntriesReady(
+        @Param("sessionId") UUID sessionId,
+        @Param("chainStatuses") List<String> chainStatuses,
+        @Param("updatedAt") Instant updatedAt
+    );
+
     @Query(
         """
         SELECT entry
