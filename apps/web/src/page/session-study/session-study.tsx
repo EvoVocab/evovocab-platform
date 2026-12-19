@@ -35,14 +35,14 @@ function SessionStudy() {
   const handleContinueSession = (session: StudySessionItem) => {
     void navigate({
       to: '/dashboard/session-study/$id',
-      params: { id: session.sessionId },
+      params: { id: session.id },
     });
   };
 
   const handleViewSessionDetail = (session: StudySessionItem) => {
     void navigate({
       to: '/dashboard/session-study/$id/result',
-      params: { id: session.sessionId },
+      params: { id: session.id },
     });
   };
 

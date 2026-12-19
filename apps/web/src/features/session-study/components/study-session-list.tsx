@@ -101,7 +101,7 @@ export function StudySessionList({
             );
 
             return (
-              <Card key={session.sessionId} className="hover:border-border/80 transition-colors">
+              <Card key={session.id} className="hover:border-border/80 transition-colors">
                 <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 flex-1 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2">

@@ -13,7 +13,7 @@ async function fetchFakeStudySessionDetail(
   sessionId: string,
 ): Promise<StudySessionItem | undefined> {
   await sleep(200);
-  return MOCK_STUDY_SESSIONS.find((session) => session.sessionId === sessionId);
+  return MOCK_STUDY_SESSIONS.find((session) => session.id === sessionId);
 }
 
 export function useGetStudySessionDetail({

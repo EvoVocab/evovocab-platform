@@ -323,7 +323,7 @@ function createInProgressSession(
   });
 
   return {
-    sessionId: faker.string.uuid(),
+    id: faker.string.uuid(),
     createdAt: createdAt.toISOString(),
     updatedAt: pausedAt.toISOString(),
     pausedAt: pausedAt.toISOString(),
@@ -350,7 +350,7 @@ export const MOCK_STUDY_SESSIONS: Array<StudySessionItem> = [
     );
 
     return {
-      sessionId: faker.string.uuid(),
+      id: faker.string.uuid(),
       createdAt: createdDate.toISOString(),
       updatedAt: completedDate.toISOString(),
       pausedAt: null,

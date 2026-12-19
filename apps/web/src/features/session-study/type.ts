@@ -34,7 +34,7 @@ export interface SessionAnswerAttempt {
 }
 
 export interface StudySessionItem {
-  sessionId: string;
+  id: string;
   completedAt: string | null;
   status: SessionStatus;
   targetWordCount: number;
