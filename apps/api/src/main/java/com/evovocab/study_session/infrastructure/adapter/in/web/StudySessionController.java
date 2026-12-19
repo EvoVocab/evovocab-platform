@@ -10,13 +10,13 @@ import com.evovocab.study_session.application.port.in.PauseStudySessionUseCase;
 import com.evovocab.study_session.application.port.in.ResumeStudySessionUseCase;
 import com.evovocab.study_session.application.port.in.SubmitAnswerUseCase;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.InitStudySessionRequest;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.SessionAnswerAttemptResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.CancelStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.PauseStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.ResumeStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.SubmitAnswerRequest;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.SubmitAnswerResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
@@ -57,7 +57,7 @@ public class StudySessionController {
     @PostMapping("/v1/study-sessions/attempts/answer")
     @SecurityRequirement(name = "bearerAuth")
     @PreAuthorize("isAuthenticated()")
-    public ApiResponse<SubmitAnswerResponse> submitAnswer(
+    public ApiResponse<SessionAnswerAttemptResponse> submitAnswer(
         @AuthenticationPrincipal CustomUserDetails currentUser,
         @Valid @RequestBody SubmitAnswerRequest request
     ) {

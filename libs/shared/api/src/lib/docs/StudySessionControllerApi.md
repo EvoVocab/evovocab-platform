@@ -333,7 +333,7 @@ const { status, data } = await apiInstance.resumeStudySession(
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **submitAnswer**
-> ApiResponseSubmitAnswerResponse submitAnswer(submitAnswerRequest)
+> ApiResponseSessionAnswerAttemptResponse submitAnswer(submitAnswerRequest)
 
 
 ### Example
@@ -364,7 +364,7 @@ const { status, data } = await apiInstance.submitAnswer(
 
 ### Return type
 
-**ApiResponseSubmitAnswerResponse**
+**ApiResponseSessionAnswerAttemptResponse**
 
 ### Authorization
 

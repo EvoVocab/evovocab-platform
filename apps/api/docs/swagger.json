@@ -384,7 +384,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseSubmitAnswerResponse"
+                  "$ref": "#/components/schemas/ApiResponseSessionAnswerAttemptResponse"
                 }
               }
             }
@@ -1066,6 +1066,53 @@
         ]
       }
     },
+    "/v1/notebooks/entries/ready": {
+      "get": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "getReadyEntries",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseReadyNotebookEntryPageResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/actuator": {
       "get": {
         "tags": [
@@ -1565,7 +1612,7 @@
           "userAnswer"
         ]
       },
-      "ApiResponseSubmitAnswerResponse": {
+      "ApiResponseSessionAnswerAttemptResponse": {
         "type": "object",
         "properties": {
           "status": {
@@ -1576,7 +1623,7 @@
             "type": "string"
           },
           "data": {
-            "$ref": "#/components/schemas/SubmitAnswerResponse"
+            "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
           },
           "timestamp": {
             "type": "integer",
@@ -1641,46 +1688,6 @@
           },
           "scoreAfter": {
             "type": "number"
-          }
-        }
-      },
-      "SessionState": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string"
-          },
-          "actualWordCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "currentQueueIndex": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "completedAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        }
-      },
-      "SubmitAnswerResponse": {
-        "type": "object",
-        "properties": {
-          "isCorrect": {
-            "type": "boolean"
-          },
-          "correctAnswer": {
-            "type": "string"
-          },
-          "attempt": {
-            "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
-          },
-          "nextAttempt": {
-            "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
-          },
-          "session": {
-            "$ref": "#/components/schemas/SessionState"
           }
         }
       },
@@ -2322,6 +2329,79 @@
           "total": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "ApiResponseReadyNotebookEntryPageResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReadyNotebookEntryPageResponse"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ReadyNotebookEntryPageResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReadyNotebookEntryResponse"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasNext": {
+            "type": "boolean"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ReadyNotebookEntryResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "word": {
+            "type": "string"
+          },
+          "meaningVi": {
+            "type": "string"
+          },
+          "currentLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string"
+          },
+          "proficiencyScore": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isReady": {
+            "type": "boolean"
           }
         }
       },

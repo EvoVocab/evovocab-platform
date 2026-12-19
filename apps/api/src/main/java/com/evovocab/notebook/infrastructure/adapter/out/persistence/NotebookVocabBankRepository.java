@@ -51,6 +51,25 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
     );
 
     @Query(
+        value = """
+        SELECT entry
+        FROM NotebookEntryEntity entry
+        WHERE entry.account.id = :accountId
+          AND entry.deletedAt IS NULL
+          AND entry.ready = true
+        ORDER BY entry.proficiencyScore ASC, entry.createdAt ASC, entry.id ASC
+        """,
+        countQuery = """
+        SELECT COUNT(entry)
+        FROM NotebookEntryEntity entry
+        WHERE entry.account.id = :accountId
+          AND entry.deletedAt IS NULL
+          AND entry.ready = true
+        """
+    )
+    Page<NotebookEntryEntity> findReadyEntriesByAccountId(@Param("accountId") UUID accountId, Pageable pageable);
+
+    @Query(
         """
         SELECT entry.currentLevel AS level, COUNT(entry) AS count
         FROM NotebookEntryEntity entry

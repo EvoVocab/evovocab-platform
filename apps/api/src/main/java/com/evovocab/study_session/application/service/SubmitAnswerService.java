@@ -6,7 +6,6 @@ import com.evovocab.shared.constants.StudySessionRules;
 import com.evovocab.shared.exceptions.AppException;
 import com.evovocab.study_session.application.port.in.SubmitAnswerUseCase;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.SessionAnswerAttemptResponse;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.SubmitAnswerResponse;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptEntity;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptRepository;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.SessionWordEntity;
@@ -51,7 +50,12 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
 
     @Override
     @Transactional
-    public SubmitAnswerResponse submitAnswer(String accountEmail, UUID sessionId, UUID attemptId, String userAnswer) {
+    public SessionAnswerAttemptResponse submitAnswer(
+        String accountEmail,
+        UUID sessionId,
+        UUID attemptId,
+        String userAnswer
+    ) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         StudySessionEntity session = studySessionRepository
             .findActiveByIdAndAccountIdForUpdate(sessionId, accountId)
@@ -132,23 +136,7 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
         session.setUpdatedAt(now);
         studySessionRepository.save(session);
 
-        SessionAnswerAttemptResponse attemptResponse = responseMapper.toResponse(attempt);
-        SessionAnswerAttemptResponse nextAttemptResponse =
-            nextAttempt == null ? null : responseMapper.toResponse(nextAttempt);
-        int currentQueueIndex = nextAttempt == null ? session.getActualSize() : nextAttempt.getQueueOrder();
-
-        return new SubmitAnswerResponse(
-            isCorrect,
-            attempt.getCorrectAnswer(),
-            attemptResponse,
-            nextAttemptResponse,
-            new SubmitAnswerResponse.SessionState(
-                session.getStatus(),
-                session.getActualSize(),
-                currentQueueIndex,
-                session.getCompletedAt()
-            )
-        );
+        return responseMapper.toResponse(attempt);
     }
 
     private void updateFirstAttempt(

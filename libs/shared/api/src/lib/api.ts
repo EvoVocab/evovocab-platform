@@ -65,10 +65,22 @@ export interface ApiResponseNotebookVocabBankPageResponse {
     'data'?: NotebookVocabBankPageResponse;
     'timestamp'?: number;
 }
+export interface ApiResponseReadyNotebookEntryPageResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: ReadyNotebookEntryPageResponse;
+    'timestamp'?: number;
+}
 export interface ApiResponseRegisterResponse {
     'status'?: number;
     'message'?: string;
     'data'?: RegisterResponse;
+    'timestamp'?: number;
+}
+export interface ApiResponseSessionAnswerAttemptResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: SessionAnswerAttemptResponse;
     'timestamp'?: number;
 }
 export interface ApiResponseStudySessionPageResponse {
@@ -81,12 +93,6 @@ export interface ApiResponseStudySessionResponse {
     'status'?: number;
     'message'?: string;
     'data'?: StudySessionResponse;
-    'timestamp'?: number;
-}
-export interface ApiResponseSubmitAnswerResponse {
-    'status'?: number;
-    'message'?: string;
-    'data'?: SubmitAnswerResponse;
     'timestamp'?: number;
 }
 export interface ApiResponseTask {
@@ -209,6 +215,22 @@ export interface NotebookVocabBankResponse {
 export interface PauseStudySessionRequest {
     'sessionId': string;
 }
+export interface ReadyNotebookEntryPageResponse {
+    'items'?: Array<ReadyNotebookEntryResponse>;
+    'page'?: number;
+    'hasNext'?: boolean;
+    'total'?: number;
+}
+export interface ReadyNotebookEntryResponse {
+    'id'?: string;
+    'word'?: string;
+    'meaningVi'?: string;
+    'currentLevel'?: number;
+    'status'?: string;
+    'proficiencyScore'?: number;
+    'createdAt'?: string;
+    'isReady'?: boolean;
+}
 export interface RegisterRequest {
     'fullName'?: string;
     'email'?: string;
@@ -238,12 +260,6 @@ export interface SessionAnswerAttemptResponse {
     'scoreBefore'?: number;
     'scoreAfter'?: number;
 }
-export interface SessionState {
-    'status'?: string;
-    'actualWordCount'?: number;
-    'currentQueueIndex'?: number;
-    'completedAt'?: string;
-}
 export interface StudySessionPageResponse {
     'items'?: Array<StudySessionResponse>;
     'page'?: number;
@@ -267,13 +283,6 @@ export interface SubmitAnswerRequest {
     'sessionId': string;
     'attemptId': string;
     'userAnswer': string;
-}
-export interface SubmitAnswerResponse {
-    'isCorrect'?: boolean;
-    'correctAnswer'?: string;
-    'attempt'?: SessionAnswerAttemptResponse;
-    'nextAttempt'?: SessionAnswerAttemptResponse;
-    'session'?: SessionState;
 }
 export interface Task {
     'id'?: number;
@@ -1105,6 +1114,49 @@ export const NotebookControllerApiAxiosParamCreator = function (configuration?: 
         },
         /**
          * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getReadyEntries: async (page?: number, size?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/notebooks/entries/ready`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1278,6 +1330,19 @@ export const NotebookControllerApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getReadyEntries(page?: number, size?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseReadyNotebookEntryPageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getReadyEntries(page, size, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.getReadyEntries']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1357,6 +1422,16 @@ export const NotebookControllerApiFactory = function (configuration?: Configurat
         },
         /**
          * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getReadyEntries(page?: number, size?: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseReadyNotebookEntryPageResponse> {
+            return localVarFp.getReadyEntries(page, size, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -1424,6 +1499,17 @@ export class NotebookControllerApi extends BaseAPI {
      */
     public getEntries(page?: number, size?: number, keyword?: string, currentLevel?: Array<number>, status?: Array<string>, cefrLevel?: Array<string>, options?: RawAxiosRequestConfig) {
         return NotebookControllerApiFp(this.configuration).getEntries(page, size, keyword, currentLevel, status, cefrLevel, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getReadyEntries(page?: number, size?: number, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).getReadyEntries(page, size, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1846,7 +1932,7 @@ export const StudySessionControllerApiFp = function(configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async submitAnswer(submitAnswerRequest: SubmitAnswerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseSubmitAnswerResponse>> {
+        async submitAnswer(submitAnswerRequest: SubmitAnswerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseSessionAnswerAttemptResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.submitAnswer(submitAnswerRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['StudySessionControllerApi.submitAnswer']?.[localVarOperationServerIndex]?.url;
@@ -1925,7 +2011,7 @@ export const StudySessionControllerApiFactory = function (configuration?: Config
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        submitAnswer(submitAnswerRequest: SubmitAnswerRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseSubmitAnswerResponse> {
+        submitAnswer(submitAnswerRequest: SubmitAnswerRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseSessionAnswerAttemptResponse> {
             return localVarFp.submitAnswer(submitAnswerRequest, options).then((request) => request(axios, basePath));
         },
     };
