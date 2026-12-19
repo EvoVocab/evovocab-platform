@@ -1,5 +1,6 @@
 package com.evovocab.notebook.infrastructure.adapter.in.web.dto;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
@@ -19,7 +20,7 @@ public record NotebookEntryResponse(
     String exampleVi,
     String thumbnailUrl,
     String status,
-    int proficiencyScore,
+    BigDecimal proficiencyScore,
     int nextLevelRequiredScore,
     int currentLevel,
     int highestLevelReached,

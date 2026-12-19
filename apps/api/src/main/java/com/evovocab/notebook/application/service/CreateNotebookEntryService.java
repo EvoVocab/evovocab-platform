@@ -17,6 +17,7 @@ import com.evovocab.user.domain.model.UserProfile;
 import com.evovocab.user.infrastructure.adapter.out.persistence.UserAccountEntity;
 import com.evovocab.vocab.application.port.out.VocabularyDetails;
 import com.evovocab.vocab.application.port.out.VocabularyFacadePort;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -67,7 +68,8 @@ public class CreateNotebookEntryService {
         vocabularyEntity.setId(vocabulary.id());
         entry.setVocabulary(vocabularyEntity);
         entry.setStatus("NEW");
-        entry.setProficiencyScore(0);
+        entry.setReady(true);
+        entry.setProficiencyScore(BigDecimal.ZERO);
         entry.setCurrentLevel(1);
         entry.setHighestLevelReached(1);
         int fromLevel = 1;

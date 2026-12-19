@@ -1175,8 +1175,7 @@
             "type": "string"
           },
           "proficiencyScore": {
-            "type": "integer",
-            "format": "int32"
+            "type": "number"
           },
           "nextLevelRequiredScore": {
             "type": "integer",
