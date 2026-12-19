@@ -82,7 +82,10 @@ public class NotebookController {
         @Valid @RequestBody CreateNotebookEntryRequest request
     ) {
         return ResponseEntity.status(HttpStatus.CREATED).body(
-            ApiResponse.created(createNotebookEntryService.create(currentUser.getUsername(), request.vocabularyId()))
+            ApiResponse.created(
+                createNotebookEntryService.create(currentUser.getUsername(), request.vocabularyId()),
+                "Thêm từ thành công"
+            )
         );
     }
 
@@ -119,7 +122,7 @@ public class NotebookController {
         @PathVariable UUID entryId
     ) {
         deleteNotebookEntryService.delete(currentUser.getUsername(), entryId);
-        return ApiResponse.success(null, "Xóa mục từ thành công");
+        return ApiResponse.success(null, "Xóa từ thành công");
     }
 
     @PatchMapping("/v1/notebooks/entries/{entryId}/status")
@@ -133,6 +136,6 @@ public class NotebookController {
             currentUser.getUsername(),
             entryId
         );
-        return ApiResponse.success(response, "Cập nhật mục từ thành công");
+        return ApiResponse.success(response, "Cập nhật từ thành công");
     }
 }
