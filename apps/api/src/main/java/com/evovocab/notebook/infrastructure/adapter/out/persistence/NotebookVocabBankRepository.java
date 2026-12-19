@@ -14,6 +14,22 @@ import org.springframework.data.repository.query.Param;
 public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntryEntity, UUID> {
     @Query(
         """
+        SELECT entry
+        FROM NotebookEntryEntity entry
+        WHERE entry.account.id = :accountId
+          AND entry.id IN :notebookEntryIds
+          AND entry.deletedAt IS NULL
+          AND entry.ready = true
+          AND entry.status IN ('NEW', 'REVIEWING')
+        """
+    )
+    List<NotebookEntryEntity> findReadyEntriesByAccountIdAndIds(
+        @Param("accountId") UUID accountId,
+        @Param("notebookEntryIds") List<UUID> notebookEntryIds
+    );
+
+    @Query(
+        """
         SELECT entry.currentLevel AS level, COUNT(entry) AS count
         FROM NotebookEntryEntity entry
         WHERE entry.account.id = :accountId

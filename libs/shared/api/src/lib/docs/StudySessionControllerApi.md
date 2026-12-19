@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost:5000/api*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**getStudySessions**](#getstudysessions) | **GET** /v1/study-sessions | |
+|[**initStudySession**](#initstudysession) | **POST** /v1/sessions/init | |
 
 # **getStudySessions**
 > ApiResponseStudySessionPageResponse getStudySessions()
@@ -65,6 +66,58 @@ const { status, data } = await apiInstance.getStudySessions(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **initStudySession**
+> ApiResponseStudySessionResponse initStudySession(initStudySessionRequest)
+
+
+### Example
+
+```typescript
+import {
+    StudySessionControllerApi,
+    Configuration,
+    InitStudySessionRequest
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new StudySessionControllerApi(configuration);
+
+let initStudySessionRequest: InitStudySessionRequest; //
+
+const { status, data } = await apiInstance.initStudySession(
+    initStudySessionRequest
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **initStudySessionRequest** | **InitStudySessionRequest**|  | |
+
+
+### Return type
+
+**ApiResponseStudySessionResponse**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/problem+json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+|**422** | Dữ liệu không hợp lệ |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

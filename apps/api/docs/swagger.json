@@ -194,6 +194,62 @@
         }
       }
     },
+    "/v1/sessions/init": {
+      "post": {
+        "tags": [
+          "study-session-controller"
+        ],
+        "operationId": "initStudySession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitStudySessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseStudySessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dữ liệu không hợp lệ",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Unprocessable Entity",
+                  "status": 422,
+                  "detail": "Dữ liệu không hợp lệ.",
+                  "instance": "/api/v1/...",
+                  "errors": {
+                    "selectedIds": "must not be empty"
+                  },
+                  "timestamp": 1763188800000
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/v1/notebooks/entries": {
       "get": {
         "tags": [
@@ -1172,6 +1228,151 @@
           "title"
         ]
       },
+      "InitStudySessionRequest": {
+        "type": "object",
+        "properties": {
+          "selectedIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "selectedIds"
+        ]
+      },
+      "ApiResponseStudySessionResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/StudySessionResponse"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SessionAnswerAttemptResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sessionWordId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "word": {
+            "type": "string"
+          },
+          "attemptNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "questionType": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "isAudioPrompt": {
+            "type": "boolean"
+          },
+          "distractors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hintPattern": {
+            "type": "string"
+          },
+          "userAnswer": {
+            "type": "string"
+          },
+          "correctAnswer": {
+            "type": "string"
+          },
+          "isCorrect": {
+            "type": "boolean"
+          },
+          "accuracyRate": {
+            "type": "number"
+          },
+          "answeredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scoreBefore": {
+            "type": "number"
+          },
+          "scoreAfter": {
+            "type": "number"
+          }
+        }
+      },
+      "StudySessionResponse": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string"
+          },
+          "targetWordCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "actualWordCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completedWordCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currentQueueIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pausedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "CreateNotebookEntryRequest": {
         "type": "object",
         "properties": {
@@ -1541,66 +1742,6 @@
           }
         }
       },
-      "SessionAnswerAttemptResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "sessionWordId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "word": {
-            "type": "string"
-          },
-          "attemptNumber": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "questionType": {
-            "type": "string"
-          },
-          "prompt": {
-            "type": "string"
-          },
-          "isAudioPrompt": {
-            "type": "boolean"
-          },
-          "distractors": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "hintPattern": {
-            "type": "string"
-          },
-          "userAnswer": {
-            "type": "string"
-          },
-          "correctAnswer": {
-            "type": "string"
-          },
-          "isCorrect": {
-            "type": "boolean"
-          },
-          "accuracyRate": {
-            "type": "number"
-          },
-          "answeredAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "scoreBefore": {
-            "type": "number"
-          },
-          "scoreAfter": {
-            "type": "number"
-          }
-        }
-      },
       "StudySessionPageResponse": {
         "type": "object",
         "properties": {
@@ -1620,56 +1761,6 @@
           "total": {
             "type": "integer",
             "format": "int64"
-          }
-        }
-      },
-      "StudySessionResponse": {
-        "type": "object",
-        "properties": {
-          "sessionId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "completedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "status": {
-            "type": "string"
-          },
-          "targetWordCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "actualWordCount": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "completedWordCount": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "currentQueueIndex": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "attempts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
-            }
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "pausedAt": {
-            "type": "string",
-            "format": "date-time"
           }
         }
       },

@@ -3,14 +3,20 @@ package com.evovocab.study_session.infrastructure.adapter.in.web;
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.dto.responses.ApiResponse;
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
+import com.evovocab.study_session.application.port.in.InitQuestionAttemptsUseCase;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.InitStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -19,6 +25,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class StudySessionController {
 
     private final GetStudySessionsUseCase getStudySessionsUseCase;
+    private final InitQuestionAttemptsUseCase initQuestionAttemptsUseCase;
+
+    @PostMapping("/v1/sessions/init")
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<StudySessionResponse> initStudySession(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @Valid @RequestBody InitStudySessionRequest request
+    ) {
+        return ApiResponse.success(initQuestionAttemptsUseCase.init(currentUser.getUsername(), request.selectedIds()));
+    }
 
     @GetMapping("/v1/study-sessions")
     @SecurityRequirement(name = "bearerAuth")

@@ -1,7 +1,6 @@
 package com.evovocab.study_session.application.service;
 
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.SessionAnswerAttemptResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptEntity;
@@ -10,13 +9,11 @@ import com.evovocab.study_session.infrastructure.adapter.out.persistence.StudySe
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.StudySessionSummary;
 import com.evovocab.user.application.port.out.UserFacadePort;
 import com.evovocab.user.domain.exception.UserIdentityNotFoundException;
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +32,7 @@ public class GetStudySessionsService implements GetStudySessionsUseCase {
     private final UserFacadePort userFacade;
     private final StudySessionRepository studySessionRepository;
     private final QuestionAttemptRepository questionAttemptRepository;
+    private final SessionAnswerAttemptResponseMapper attemptResponseMapper;
 
     @Override
     @Transactional(readOnly = true)
@@ -88,43 +86,10 @@ public class GetStudySessionsService implements GetStudySessionsUseCase {
             session.getActualWordCount(),
             session.getCompletedWordCount(),
             session.getCurrentQueueIndex(),
-            attempts.stream().map(this::toAttemptResponse).toList(),
+            attempts.stream().map(attemptResponseMapper::toResponse).toList(),
             session.getCreatedAt(),
             session.getUpdatedAt(),
             session.getPausedAt()
-        );
-    }
-
-    private SessionAnswerAttemptResponse toAttemptResponse(QuestionAttemptEntity attempt) {
-        String questionType = attempt.getQuestionFormat().getFormat();
-        if ("CLOZE_TO_WORD".equals(questionType)) {
-            questionType = "FILL_BLANK_TO_WORD";
-        }
-        String userAnswer = attempt.getUserAnswer();
-        BigDecimal scoreBefore = Objects.requireNonNullElse(
-            attempt.getPBefore(),
-            attempt.getNotebookEntry().getProficiencyScore()
-        );
-        BigDecimal scoreAfter = Objects.requireNonNullElse(attempt.getPAfter(), scoreBefore);
-        Boolean isCorrect =
-            userAnswer == null ? null : Objects.equals(userAnswer.trim(), attempt.getCorrectAnswer().trim());
-        return new SessionAnswerAttemptResponse(
-            attempt.getId(),
-            attempt.getSessionWord().getId(),
-            attempt.getNotebookEntry().getVocabulary().getWord(),
-            attempt.getAttemptNumber(),
-            questionType,
-            attempt.getPromptContent(),
-            questionType.startsWith("AUDIO_"),
-            attempt.getDistractor(),
-            attempt.getHintMask(),
-            userAnswer,
-            attempt.getCorrectAnswer(),
-            isCorrect,
-            attempt.getAccuracyRate(),
-            attempt.getAnsweredAt(),
-            scoreBefore,
-            scoreAfter
         );
     }
 }

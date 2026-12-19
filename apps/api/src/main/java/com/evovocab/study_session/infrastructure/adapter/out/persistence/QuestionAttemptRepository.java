@@ -1,6 +1,7 @@
 package com.evovocab.study_session.infrastructure.adapter.out.persistence;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -16,4 +17,7 @@ public interface QuestionAttemptRepository extends JpaRepository<QuestionAttempt
         """
     )
     List<QuestionAttemptEntity> findAttemptsBySessionIds(@Param("sessionIds") List<UUID> sessionIds);
+
+    @Query("SELECT questionFormat FROM QuestionFormatEntity questionFormat WHERE questionFormat.format = :format")
+    Optional<QuestionFormatEntity> findByFormat(@Param("format") String format);
 }

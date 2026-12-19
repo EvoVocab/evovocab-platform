@@ -12,6 +12,7 @@ docs/ApiResponseNotebookStatisticsResponse.md
 docs/ApiResponseNotebookVocabBankPageResponse.md
 docs/ApiResponseRegisterResponse.md
 docs/ApiResponseStudySessionPageResponse.md
+docs/ApiResponseStudySessionResponse.md
 docs/ApiResponseTask.md
 docs/ApiResponseUpdateNotebookEntryResponse.md
 docs/ApiResponseUserResponse.md
@@ -21,6 +22,7 @@ docs/AuthControllerApi.md
 docs/CreateNotebookEntryRequest.md
 docs/CreateTaskRequest.md
 docs/ErrorResponse.md
+docs/InitStudySessionRequest.md
 docs/Link.md
 docs/LoginRequest.md
 docs/LoginResponse.md

@@ -23,6 +23,17 @@ public interface VocabularyRepository extends JpaRepository<VocabularyEntity, In
     Optional<VocabularyEntity> findByDeletedAtIsNullAndWord(String word);
 
     @Query(
+        """
+        SELECT vocabulary.word
+        FROM VocabularyEntity vocabulary
+        WHERE vocabulary.deletedAt IS NULL
+          AND LOWER(vocabulary.word) <> LOWER(:targetWord)
+        ORDER BY function('rand')
+        """
+    )
+    List<String> findRandomWordsExcluding(@Param("targetWord") String targetWord, Pageable pageable);
+
+    @Query(
         value = """
         SELECT vocabulary
         FROM VocabularyEntity vocabulary

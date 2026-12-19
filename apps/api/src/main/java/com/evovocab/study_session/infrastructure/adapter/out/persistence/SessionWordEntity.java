@@ -28,6 +28,9 @@ public class SessionWordEntity extends IdUUID {
     @JoinColumn(name = "notebook_entry_id", nullable = false)
     private NotebookEntryEntity notebookEntry;
 
+    @Column(name = "chain_status", nullable = false, length = 20)
+    private String chainStatus;
+
     @Column(name = "chain_finished_at")
     private Instant chainFinishedAt;
 }
