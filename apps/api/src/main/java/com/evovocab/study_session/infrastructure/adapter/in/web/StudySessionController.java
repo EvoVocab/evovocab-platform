@@ -2,6 +2,7 @@ package com.evovocab.study_session.infrastructure.adapter.in.web;
 
 import com.evovocab.security.adapters.CustomUserDetails;
 import com.evovocab.shared.dto.responses.ApiResponse;
+import com.evovocab.study_session.application.port.in.GetStudySessionAttemptsUseCase;
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
 import com.evovocab.study_session.application.port.in.InitQuestionAttemptsUseCase;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.InitStudySessionRequest;
@@ -11,10 +12,12 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,6 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class StudySessionController {
 
+    private final GetStudySessionAttemptsUseCase getStudySessionAttemptsUseCase;
     private final GetStudySessionsUseCase getStudySessionsUseCase;
     private final InitQuestionAttemptsUseCase initQuestionAttemptsUseCase;
 
@@ -35,6 +39,18 @@ public class StudySessionController {
         @Valid @RequestBody InitStudySessionRequest request
     ) {
         return ApiResponse.success(initQuestionAttemptsUseCase.init(currentUser.getUsername(), request.selectedIds()));
+    }
+
+    @GetMapping("/v1/study-sessions/{sessionId}")
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<StudySessionResponse> getStudySessionAttempts(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @PathVariable UUID sessionId
+    ) {
+        return ApiResponse.success(
+            getStudySessionAttemptsUseCase.getStudySessionAttempts(currentUser.getUsername(), sessionId)
+        );
     }
 
     @GetMapping("/v1/study-sessions")

@@ -4,8 +4,59 @@ All URIs are relative to *http://localhost:5000/api*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
+|[**getStudySessionAttempts**](#getstudysessionattempts) | **GET** /v1/study-sessions/{sessionId} | |
 |[**getStudySessions**](#getstudysessions) | **GET** /v1/study-sessions | |
 |[**initStudySession**](#initstudysession) | **POST** /v1/sessions/init | |
+
+# **getStudySessionAttempts**
+> ApiResponseStudySessionResponse getStudySessionAttempts()
+
+
+### Example
+
+```typescript
+import {
+    StudySessionControllerApi,
+    Configuration
+} from './api';
+
+const configuration = new Configuration();
+const apiInstance = new StudySessionControllerApi(configuration);
+
+let sessionId: string; // (default to undefined)
+
+const { status, data } = await apiInstance.getStudySessionAttempts(
+    sessionId
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **sessionId** | [**string**] |  | defaults to undefined|
+
+
+### Return type
+
+**ApiResponseStudySessionResponse**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStudySessions**
 > ApiResponseStudySessionPageResponse getStudySessions()
