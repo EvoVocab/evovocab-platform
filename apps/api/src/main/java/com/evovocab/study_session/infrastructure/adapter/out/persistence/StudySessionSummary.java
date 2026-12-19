@@ -4,17 +4,23 @@ import java.time.Instant;
 import java.util.UUID;
 
 public interface StudySessionSummary {
-    UUID getId();
-
-    long getCompletedCount();
-
-    int getActualSize();
-
-    String getStatus();
+    UUID getSessionId();
 
     Instant getCompletedAt();
 
-    Instant getPausedAt();
+    String getStatus();
+
+    int getTargetWordCount();
+
+    long getActualWordCount();
+
+    long getCompletedWordCount();
+
+    int getCurrentQueueIndex();
 
     Instant getCreatedAt();
+
+    Instant getUpdatedAt();
+
+    Instant getPausedAt();
 }

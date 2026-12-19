@@ -12,14 +12,19 @@ import org.springframework.data.repository.query.Param;
 public interface StudySessionRepository extends JpaRepository<StudySessionEntity, UUID> {
     @Query(
         value = """
-        SELECT session.id AS id,
-               (SELECT COUNT(word.id) FROM SessionWordEntity word
-                WHERE word.studySession.id = session.id AND word.chainFinishedAt IS NOT NULL) AS completedCount,
-               session.actualSize AS actualSize,
-               session.status AS status,
+        SELECT session.id AS sessionId,
                session.completedAt AS completedAt,
-               session.pausedAt AS pausedAt,
-               session.createdAt AS createdAt
+               session.status AS status,
+               session.targetSize AS targetWordCount,
+               (SELECT COUNT(attempt.id) FROM QuestionAttemptEntity attempt
+                WHERE attempt.sessionWord.studySession.id = session.id) AS actualWordCount,
+               (SELECT COUNT(word.id) FROM SessionWordEntity word
+                WHERE word.studySession.id = session.id AND word.chainFinishedAt IS NOT NULL) AS completedWordCount,
+               COALESCE((SELECT attempt.queueOrder FROM QuestionAttemptEntity attempt
+                         WHERE attempt.id = session.continueIndex), session.actualSize) AS currentQueueIndex,
+               session.createdAt AS createdAt,
+               session.updatedAt AS updatedAt,
+               session.pausedAt AS pausedAt
         FROM StudySessionEntity session
         WHERE session.account.id = :accountId
           AND session.deletedAt IS NULL

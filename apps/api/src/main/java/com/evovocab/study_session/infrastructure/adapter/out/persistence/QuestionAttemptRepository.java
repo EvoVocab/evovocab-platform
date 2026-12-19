@@ -1,0 +1,19 @@
+package com.evovocab.study_session.infrastructure.adapter.out.persistence;
+
+import java.util.List;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface QuestionAttemptRepository extends JpaRepository<QuestionAttemptEntity, UUID> {
+    @Query(
+        """
+        SELECT attempt
+        FROM QuestionAttemptEntity attempt
+        WHERE attempt.sessionWord.studySession.id IN :sessionIds
+        ORDER BY attempt.queueOrder ASC, attempt.attemptNumber ASC
+        """
+    )
+    List<QuestionAttemptEntity> findAttemptsBySessionIds(@Param("sessionIds") List<UUID> sessionIds);
+}

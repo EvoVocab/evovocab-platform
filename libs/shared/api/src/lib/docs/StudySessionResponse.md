@@ -5,13 +5,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] [default to undefined]
-**completedCount** | **number** |  | [optional] [default to undefined]
-**actualSize** | **number** |  | [optional] [default to undefined]
-**status** | **string** |  | [optional] [default to undefined]
+**sessionId** | **string** |  | [optional] [default to undefined]
 **completedAt** | **string** |  | [optional] [default to undefined]
-**pausedAt** | **string** |  | [optional] [default to undefined]
+**status** | **string** |  | [optional] [default to undefined]
+**targetWordCount** | **number** |  | [optional] [default to undefined]
+**actualWordCount** | **number** |  | [optional] [default to undefined]
+**completedWordCount** | **number** |  | [optional] [default to undefined]
+**currentQueueIndex** | **number** |  | [optional] [default to undefined]
+**attempts** | [**Array&lt;SessionAnswerAttemptResponse&gt;**](SessionAnswerAttemptResponse.md) |  | [optional] [default to undefined]
 **createdAt** | **string** |  | [optional] [default to undefined]
+**updatedAt** | **string** |  | [optional] [default to undefined]
+**pausedAt** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -19,13 +23,17 @@ Name | Type | Description | Notes
 import { StudySessionResponse } from './api';
 
 const instance: StudySessionResponse = {
-    id,
-    completedCount,
-    actualSize,
-    status,
+    sessionId,
     completedAt,
-    pausedAt,
+    status,
+    targetWordCount,
+    actualWordCount,
+    completedWordCount,
+    currentQueueIndex,
+    attempts,
     createdAt,
+    updatedAt,
+    pausedAt,
 };
 ```
 

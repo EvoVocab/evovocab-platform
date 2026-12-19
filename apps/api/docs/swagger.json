@@ -1541,6 +1541,66 @@
           }
         }
       },
+      "SessionAnswerAttemptResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sessionWordId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "word": {
+            "type": "string"
+          },
+          "attemptNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "questionType": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "isAudioPrompt": {
+            "type": "boolean"
+          },
+          "distractors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hintPattern": {
+            "type": "string"
+          },
+          "userAnswer": {
+            "type": "string"
+          },
+          "correctAnswer": {
+            "type": "string"
+          },
+          "isCorrect": {
+            "type": "boolean"
+          },
+          "accuracyRate": {
+            "type": "number"
+          },
+          "answeredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scoreBefore": {
+            "type": "number"
+          },
+          "scoreAfter": {
+            "type": "number"
+          }
+        }
+      },
       "StudySessionPageResponse": {
         "type": "object",
         "properties": {
@@ -1566,30 +1626,48 @@
       "StudySessionResponse": {
         "type": "object",
         "properties": {
-          "id": {
+          "sessionId": {
             "type": "string",
             "format": "uuid"
-          },
-          "completedCount": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "actualSize": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "status": {
-            "type": "string"
           },
           "completedAt": {
             "type": "string",
             "format": "date-time"
           },
-          "pausedAt": {
+          "status": {
+            "type": "string"
+          },
+          "targetWordCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "actualWordCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completedWordCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currentQueueIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
+            }
+          },
+          "createdAt": {
             "type": "string",
             "format": "date-time"
           },
-          "createdAt": {
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pausedAt": {
             "type": "string",
             "format": "date-time"
           }

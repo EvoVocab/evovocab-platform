@@ -1,14 +1,19 @@
 package com.evovocab.study_session.infrastructure.adapter.in.web.dto;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 public record StudySessionResponse(
-    UUID id,
-    long completedCount,
-    int actualSize,
-    String status,
+    UUID sessionId,
     Instant completedAt,
-    Instant pausedAt,
-    Instant createdAt
+    String status,
+    int targetWordCount,
+    long actualWordCount,
+    long completedWordCount,
+    int currentQueueIndex,
+    List<SessionAnswerAttemptResponse> attempts,
+    Instant createdAt,
+    Instant updatedAt,
+    Instant pausedAt
 ) {}

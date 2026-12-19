@@ -33,6 +33,7 @@ docs/NotebookVocabBankPageResponse.md
 docs/NotebookVocabBankResponse.md
 docs/RegisterRequest.md
 docs/RegisterResponse.md
+docs/SessionAnswerAttemptResponse.md
 docs/StudySessionControllerApi.md
 docs/StudySessionPageResponse.md
 docs/StudySessionResponse.md

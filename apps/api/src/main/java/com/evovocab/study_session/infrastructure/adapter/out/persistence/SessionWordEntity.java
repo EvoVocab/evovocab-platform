@@ -1,5 +1,6 @@
 package com.evovocab.study_session.infrastructure.adapter.out.persistence;
 
+import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookEntryEntity;
 import com.evovocab.shared.entities.IdUUID;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,6 +23,10 @@ public class SessionWordEntity extends IdUUID {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "study_session_id", nullable = false)
     private StudySessionEntity studySession;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "notebook_entry_id", nullable = false)
+    private NotebookEntryEntity notebookEntry;
 
     @Column(name = "chain_finished_at")
     private Instant chainFinishedAt;

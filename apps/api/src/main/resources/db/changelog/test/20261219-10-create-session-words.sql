@@ -8,7 +8,6 @@ CREATE TABLE IF NOT EXISTS session_words (
     notebook_entry_id BINARY(16) NOT NULL,
     study_session_id BINARY(16) NOT NULL,
     is_downgraded BOOLEAN NOT NULL DEFAULT FALSE,
-    queue_order INT NOT NULL,
     chain_status VARCHAR(20) NOT NULL,
     first_try_correct BOOLEAN NOT NULL DEFAULT FALSE,
     chain_finished_at TIMESTAMP(6) NULL,

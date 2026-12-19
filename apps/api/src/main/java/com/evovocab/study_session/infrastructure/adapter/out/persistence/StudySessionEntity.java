@@ -9,9 +9,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "study_sessions")
@@ -32,6 +35,10 @@ public class StudySessionEntity extends IdUUID {
 
     @Column(name = "status", nullable = false, length = 20)
     private String status;
+
+    @JdbcTypeCode(SqlTypes.BINARY)
+    @Column(name = "continue_index")
+    private UUID continueIndex;
 
     @Column(name = "completed_at")
     private Instant completedAt;

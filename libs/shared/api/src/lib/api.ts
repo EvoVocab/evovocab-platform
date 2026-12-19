@@ -196,6 +196,24 @@ export interface RegisterRequest {
 export interface RegisterResponse {
     'email'?: string;
 }
+export interface SessionAnswerAttemptResponse {
+    'id'?: string;
+    'sessionWordId'?: string;
+    'word'?: string;
+    'attemptNumber'?: number;
+    'questionType'?: string;
+    'prompt'?: string;
+    'isAudioPrompt'?: boolean;
+    'distractors'?: Array<string>;
+    'hintPattern'?: string;
+    'userAnswer'?: string;
+    'correctAnswer'?: string;
+    'isCorrect'?: boolean;
+    'accuracyRate'?: number;
+    'answeredAt'?: string;
+    'scoreBefore'?: number;
+    'scoreAfter'?: number;
+}
 export interface StudySessionPageResponse {
     'items'?: Array<StudySessionResponse>;
     'page'?: number;
@@ -203,13 +221,17 @@ export interface StudySessionPageResponse {
     'total'?: number;
 }
 export interface StudySessionResponse {
-    'id'?: string;
-    'completedCount'?: number;
-    'actualSize'?: number;
-    'status'?: string;
+    'sessionId'?: string;
     'completedAt'?: string;
-    'pausedAt'?: string;
+    'status'?: string;
+    'targetWordCount'?: number;
+    'actualWordCount'?: number;
+    'completedWordCount'?: number;
+    'currentQueueIndex'?: number;
+    'attempts'?: Array<SessionAnswerAttemptResponse>;
     'createdAt'?: string;
+    'updatedAt'?: string;
+    'pausedAt'?: string;
 }
 export interface Task {
     'id'?: number;

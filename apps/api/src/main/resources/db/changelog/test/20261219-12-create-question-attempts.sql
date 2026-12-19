@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS question_attempts (
     hint_mask VARCHAR(255) NULL,
     user_answer TEXT NULL,
     accuracy_rate DECIMAL(5, 2) NULL,
+    queue_order INT NOT NULL,
     s_factor TINYINT NULL,
     p_before DECIMAL(5, 2) NULL,
     p_after DECIMAL(5, 2) NULL,
