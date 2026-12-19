@@ -31,6 +31,12 @@ public class SessionWordEntity extends IdUUID {
     @Column(name = "chain_status", nullable = false, length = 20)
     private String chainStatus;
 
+    @Column(name = "is_downgraded", nullable = false)
+    private boolean downgraded;
+
+    @Column(name = "first_try_correct", nullable = false)
+    private boolean firstTryCorrect;
+
     @Column(name = "chain_finished_at")
     private Instant chainFinishedAt;
 }

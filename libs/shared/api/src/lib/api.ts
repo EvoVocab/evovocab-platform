@@ -83,6 +83,12 @@ export interface ApiResponseStudySessionResponse {
     'data'?: StudySessionResponse;
     'timestamp'?: number;
 }
+export interface ApiResponseSubmitAnswerResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: SubmitAnswerResponse;
+    'timestamp'?: number;
+}
 export interface ApiResponseTask {
     'status'?: number;
     'message'?: string;
@@ -223,6 +229,12 @@ export interface SessionAnswerAttemptResponse {
     'scoreBefore'?: number;
     'scoreAfter'?: number;
 }
+export interface SessionState {
+    'status'?: string;
+    'actualWordCount'?: number;
+    'currentQueueIndex'?: number;
+    'completedAt'?: string;
+}
 export interface StudySessionPageResponse {
     'items'?: Array<StudySessionResponse>;
     'page'?: number;
@@ -241,6 +253,18 @@ export interface StudySessionResponse {
     'createdAt'?: string;
     'updatedAt'?: string;
     'pausedAt'?: string;
+}
+export interface SubmitAnswerRequest {
+    'sessionId': string;
+    'attemptId': string;
+    'userAnswer': string;
+}
+export interface SubmitAnswerResponse {
+    'isCorrect'?: boolean;
+    'correctAnswer'?: string;
+    'attempt'?: SessionAnswerAttemptResponse;
+    'nextAttempt'?: SessionAnswerAttemptResponse;
+    'session'?: SessionState;
 }
 export interface Task {
     'id'?: number;
@@ -1570,6 +1594,44 @@ export const StudySessionControllerApiAxiosParamCreator = function (configuratio
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {SubmitAnswerRequest} submitAnswerRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitAnswer: async (submitAnswerRequest: SubmitAnswerRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'submitAnswerRequest' is not null or undefined
+            assertParamExists('submitAnswer', 'submitAnswerRequest', submitAnswerRequest)
+            const localVarPath = `/v1/study-sessions/attempts/answer`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = '*/*,application/problem+json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(submitAnswerRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -1619,6 +1681,18 @@ export const StudySessionControllerApiFp = function(configuration?: Configuratio
             const localVarOperationServerBasePath = operationServerMap['StudySessionControllerApi.initStudySession']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * 
+         * @param {SubmitAnswerRequest} submitAnswerRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async submitAnswer(submitAnswerRequest: SubmitAnswerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseSubmitAnswerResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.submitAnswer(submitAnswerRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StudySessionControllerApi.submitAnswer']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -1659,6 +1733,15 @@ export const StudySessionControllerApiFactory = function (configuration?: Config
         initStudySession(initStudySessionRequest: InitStudySessionRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseStudySessionResponse> {
             return localVarFp.initStudySession(initStudySessionRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {SubmitAnswerRequest} submitAnswerRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        submitAnswer(submitAnswerRequest: SubmitAnswerRequest, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseSubmitAnswerResponse> {
+            return localVarFp.submitAnswer(submitAnswerRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -1698,6 +1781,16 @@ export class StudySessionControllerApi extends BaseAPI {
      */
     public initStudySession(initStudySessionRequest: InitStudySessionRequest, options?: RawAxiosRequestConfig) {
         return StudySessionControllerApiFp(this.configuration).initStudySession(initStudySessionRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {SubmitAnswerRequest} submitAnswerRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public submitAnswer(submitAnswerRequest: SubmitAnswerRequest, options?: RawAxiosRequestConfig) {
+        return StudySessionControllerApiFp(this.configuration).submitAnswer(submitAnswerRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

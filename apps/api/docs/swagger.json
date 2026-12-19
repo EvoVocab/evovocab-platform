@@ -194,6 +194,64 @@
         }
       }
     },
+    "/v1/study-sessions/attempts/answer": {
+      "post": {
+        "tags": [
+          "study-session-controller"
+        ],
+        "operationId": "submitAnswer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseSubmitAnswerResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dữ liệu không hợp lệ",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "type": "about:blank",
+                  "title": "Unprocessable Entity",
+                  "status": 422,
+                  "detail": "Dữ liệu không hợp lệ.",
+                  "instance": "/api/v1/...",
+                  "errors": {
+                    "sessionId": "must not be null",
+                    "attemptId": "must not be null",
+                    "userAnswer": "must not be blank"
+                  },
+                  "timestamp": 1763188800000
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/v1/sessions/init": {
       "post": {
         "tags": [
@@ -1264,23 +1322,29 @@
           "title"
         ]
       },
-      "InitStudySessionRequest": {
+      "SubmitAnswerRequest": {
         "type": "object",
         "properties": {
-          "selectedIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "minItems": 1
+          "sessionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "attemptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userAnswer": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
-          "selectedIds"
+          "attemptId",
+          "sessionId",
+          "userAnswer"
         ]
       },
-      "ApiResponseStudySessionResponse": {
+      "ApiResponseSubmitAnswerResponse": {
         "type": "object",
         "properties": {
           "status": {
@@ -1291,7 +1355,7 @@
             "type": "string"
           },
           "data": {
-            "$ref": "#/components/schemas/StudySessionResponse"
+            "$ref": "#/components/schemas/SubmitAnswerResponse"
           },
           "timestamp": {
             "type": "integer",
@@ -1356,6 +1420,81 @@
           },
           "scoreAfter": {
             "type": "number"
+          }
+        }
+      },
+      "SessionState": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "actualWordCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentQueueIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SubmitAnswerResponse": {
+        "type": "object",
+        "properties": {
+          "isCorrect": {
+            "type": "boolean"
+          },
+          "correctAnswer": {
+            "type": "string"
+          },
+          "attempt": {
+            "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
+          },
+          "nextAttempt": {
+            "$ref": "#/components/schemas/SessionAnswerAttemptResponse"
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionState"
+          }
+        }
+      },
+      "InitStudySessionRequest": {
+        "type": "object",
+        "properties": {
+          "selectedIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "selectedIds"
+        ]
+      },
+      "ApiResponseStudySessionResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/StudySessionResponse"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },

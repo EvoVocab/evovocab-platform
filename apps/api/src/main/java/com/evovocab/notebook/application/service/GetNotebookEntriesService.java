@@ -95,8 +95,20 @@ public class GetNotebookEntriesService {
             entry.getCurrentLevel() * 40,
             entry.getCurrentLevel(),
             entry.getHighestLevelReached(),
-            entry.getLevelCounter(),
+            currentLevelCounter(entry),
             entry.getDueAt()
         );
+    }
+
+    private Map<String, Object> currentLevelCounter(NotebookEntryEntity entry) {
+        return entry
+            .getLevelCounter()
+            .stream()
+            .filter(
+                (counter) ->
+                    counter.get("fromLevel") instanceof Number level && level.intValue() == entry.getCurrentLevel()
+            )
+            .findFirst()
+            .orElse(null);
     }
 }

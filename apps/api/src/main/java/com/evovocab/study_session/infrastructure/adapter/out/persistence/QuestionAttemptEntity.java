@@ -36,6 +36,10 @@ public class QuestionAttemptEntity extends IdUUID {
     @JoinColumn(name = "question_format_id", nullable = false)
     private QuestionFormatEntity questionFormat;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "downgrades_to_id")
+    private QuestionAttemptEntity downgradesTo;
+
     @Column(name = "prompt_content", nullable = false, columnDefinition = "text")
     private String promptContent;
 
@@ -66,6 +70,9 @@ public class QuestionAttemptEntity extends IdUUID {
 
     @Column(name = "p_after", precision = 5, scale = 2)
     private BigDecimal pAfter;
+
+    @Column(name = "s_factor")
+    private Byte sFactor;
 
     @Column(name = "answered_at")
     private Instant answeredAt;

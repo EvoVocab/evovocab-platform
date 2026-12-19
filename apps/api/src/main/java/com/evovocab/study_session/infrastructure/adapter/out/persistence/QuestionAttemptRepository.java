@@ -20,4 +20,28 @@ public interface QuestionAttemptRepository extends JpaRepository<QuestionAttempt
 
     @Query("SELECT questionFormat FROM QuestionFormatEntity questionFormat WHERE questionFormat.format = :format")
     Optional<QuestionFormatEntity> findByFormat(@Param("format") String format);
+
+    @Query(
+        """
+        SELECT attempt
+        FROM QuestionAttemptEntity attempt
+        WHERE attempt.id = :attemptId
+          AND attempt.sessionWord.studySession.id = :sessionId
+        """
+    )
+    Optional<QuestionAttemptEntity> findByIdAndSessionId(
+        @Param("attemptId") UUID attemptId,
+        @Param("sessionId") UUID sessionId
+    );
+
+    @Query(
+        """
+        SELECT attempt
+        FROM QuestionAttemptEntity attempt
+        WHERE attempt.sessionWord.studySession.id = :sessionId
+          AND attempt.answeredAt IS NULL
+        ORDER BY attempt.queueOrder ASC, attempt.attemptNumber ASC
+        """
+    )
+    List<QuestionAttemptEntity> findUnansweredBySessionId(@Param("sessionId") UUID sessionId);
 }

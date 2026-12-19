@@ -11,6 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -50,7 +51,7 @@ public class NotebookEntryEntity extends IdUUID {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "level_counter", nullable = false, columnDefinition = "json")
-    private Map<String, Object> levelCounter;
+    private List<Map<String, Object>> levelCounter;
 
     @Column(name = "due_at", nullable = false)
     private Instant dueAt;

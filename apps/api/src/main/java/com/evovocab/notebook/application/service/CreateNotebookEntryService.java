@@ -5,6 +5,7 @@ import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookEntr
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookVocabBankRepository;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.PersonalizedExampleEntity;
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.PersonalizedExampleRepository;
+import com.evovocab.shared.constants.StudySessionRules;
 import com.evovocab.shared.dto.requests.PersonalizedExampleRequest;
 import com.evovocab.shared.dto.responses.N8nResponse;
 import com.evovocab.shared.dto.responses.PersonalizedExampleResponse;
@@ -20,6 +21,7 @@ import com.evovocab.vocab.application.port.out.VocabularyFacadePort;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -31,8 +33,6 @@ import org.springframework.web.client.RestClientException;
 @Service
 @RequiredArgsConstructor
 public class CreateNotebookEntryService {
-
-    private static final Map<Integer, Integer> MAX_ATTEMPTS_BY_LEVEL = Map.of(1, 7, 2, 7, 3, 8, 4, 12);
 
     private final UserFacadePort userFacade;
     private final VocabularyFacadePort vocabularyFacade;
@@ -73,13 +73,15 @@ public class CreateNotebookEntryService {
         entry.setCurrentLevel(1);
         entry.setHighestLevelReached(1);
         int fromLevel = 1;
-        Map<String, Object> levelCounter = Map.of(
-            "fromLevel",
-            fromLevel,
-            "attemptCount",
-            0,
-            "maxAttempts",
-            MAX_ATTEMPTS_BY_LEVEL.get(fromLevel)
+        List<Map<String, Object>> levelCounter = List.of(
+            Map.of(
+                "fromLevel",
+                fromLevel,
+                "attemptCount",
+                0,
+                "maxAttempts",
+                StudySessionRules.MAX_ATTEMPTS_BY_LEVEL.get(fromLevel)
+            )
         );
         entry.setLevelCounter(levelCounter);
         entry.setDueAt(now);
@@ -108,7 +110,7 @@ public class CreateNotebookEntryService {
             savedEntry.getCurrentLevel() * 40,
             savedEntry.getCurrentLevel(),
             savedEntry.getHighestLevelReached(),
-            levelCounter,
+            levelCounter.getFirst(),
             savedEntry.getDueAt()
         );
     }

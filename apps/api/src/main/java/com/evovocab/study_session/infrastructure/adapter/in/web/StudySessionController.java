@@ -5,9 +5,12 @@ import com.evovocab.shared.dto.responses.ApiResponse;
 import com.evovocab.study_session.application.port.in.GetStudySessionAttemptsUseCase;
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
 import com.evovocab.study_session.application.port.in.InitQuestionAttemptsUseCase;
+import com.evovocab.study_session.application.port.in.SubmitAnswerUseCase;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.InitStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.SubmitAnswerRequest;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.SubmitAnswerResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
@@ -30,6 +33,7 @@ public class StudySessionController {
     private final GetStudySessionAttemptsUseCase getStudySessionAttemptsUseCase;
     private final GetStudySessionsUseCase getStudySessionsUseCase;
     private final InitQuestionAttemptsUseCase initQuestionAttemptsUseCase;
+    private final SubmitAnswerUseCase submitAnswerUseCase;
 
     @PostMapping("/v1/sessions/init")
     @SecurityRequirement(name = "bearerAuth")
@@ -39,6 +43,23 @@ public class StudySessionController {
         @Valid @RequestBody InitStudySessionRequest request
     ) {
         return ApiResponse.success(initQuestionAttemptsUseCase.init(currentUser.getUsername(), request.selectedIds()));
+    }
+
+    @PostMapping("/v1/study-sessions/attempts/answer")
+    @SecurityRequirement(name = "bearerAuth")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<SubmitAnswerResponse> submitAnswer(
+        @AuthenticationPrincipal CustomUserDetails currentUser,
+        @Valid @RequestBody SubmitAnswerRequest request
+    ) {
+        return ApiResponse.success(
+            submitAnswerUseCase.submitAnswer(
+                currentUser.getUsername(),
+                request.sessionId(),
+                request.attemptId(),
+                request.userAnswer()
+            )
+        );
     }
 
     @GetMapping("/v1/study-sessions/{sessionId}")
