@@ -71,6 +71,12 @@ export interface ApiResponseRegisterResponse {
     'data'?: RegisterResponse;
     'timestamp'?: number;
 }
+export interface ApiResponseStudySessionPageResponse {
+    'status'?: number;
+    'message'?: string;
+    'data'?: StudySessionPageResponse;
+    'timestamp'?: number;
+}
 export interface ApiResponseTask {
     'status'?: number;
     'message'?: string;
@@ -189,6 +195,21 @@ export interface RegisterRequest {
 }
 export interface RegisterResponse {
     'email'?: string;
+}
+export interface StudySessionPageResponse {
+    'items'?: Array<StudySessionResponse>;
+    'page'?: number;
+    'hasNext'?: boolean;
+    'total'?: number;
+}
+export interface StudySessionResponse {
+    'id'?: string;
+    'completedCount'?: number;
+    'actualSize'?: number;
+    'status'?: string;
+    'completedAt'?: string;
+    'pausedAt'?: string;
+    'createdAt'?: string;
 }
 export interface Task {
     'id'?: number;
@@ -1371,6 +1392,144 @@ export class NotebookControllerApi extends BaseAPI {
      */
     public updateEntryStatus(entryId: string, options?: RawAxiosRequestConfig) {
         return NotebookControllerApiFp(this.configuration).updateEntryStatus(entryId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+
+/**
+ * StudySessionControllerApi - axios parameter creator
+ */
+export const StudySessionControllerApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {Array<string>} [status] 
+         * @param {string} [fromDate] 
+         * @param {string} [toDate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getStudySessions: async (page?: number, size?: number, status?: Array<string>, fromDate?: string, toDate?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/v1/study-sessions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+            if (status) {
+                localVarQueryParameter['status'] = status;
+            }
+
+            if (fromDate !== undefined) {
+                localVarQueryParameter['fromDate'] = (fromDate as any instanceof Date) ?
+                    (fromDate as any).toISOString().substring(0,10) :
+                    fromDate;
+            }
+
+            if (toDate !== undefined) {
+                localVarQueryParameter['toDate'] = (toDate as any instanceof Date) ?
+                    (toDate as any).toISOString().substring(0,10) :
+                    toDate;
+            }
+
+            localVarHeaderParameter['Accept'] = '*/*';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * StudySessionControllerApi - functional programming interface
+ */
+export const StudySessionControllerApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = StudySessionControllerApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {Array<string>} [status] 
+         * @param {string} [fromDate] 
+         * @param {string} [toDate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getStudySessions(page?: number, size?: number, status?: Array<string>, fromDate?: string, toDate?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseStudySessionPageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getStudySessions(page, size, status, fromDate, toDate, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['StudySessionControllerApi.getStudySessions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * StudySessionControllerApi - factory interface
+ */
+export const StudySessionControllerApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = StudySessionControllerApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {Array<string>} [status] 
+         * @param {string} [fromDate] 
+         * @param {string} [toDate] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getStudySessions(page?: number, size?: number, status?: Array<string>, fromDate?: string, toDate?: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseStudySessionPageResponse> {
+            return localVarFp.getStudySessions(page, size, status, fromDate, toDate, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * StudySessionControllerApi - object-oriented interface
+ */
+export class StudySessionControllerApi extends BaseAPI {
+    /**
+     * 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {Array<string>} [status] 
+     * @param {string} [fromDate] 
+     * @param {string} [toDate] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public getStudySessions(page?: number, size?: number, status?: Array<string>, fromDate?: string, toDate?: string, options?: RawAxiosRequestConfig) {
+        return StudySessionControllerApiFp(this.configuration).getStudySessions(page, size, status, fromDate, toDate, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

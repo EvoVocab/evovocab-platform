@@ -11,6 +11,7 @@ docs/ApiResponseNotebookEntryResponse.md
 docs/ApiResponseNotebookStatisticsResponse.md
 docs/ApiResponseNotebookVocabBankPageResponse.md
 docs/ApiResponseRegisterResponse.md
+docs/ApiResponseStudySessionPageResponse.md
 docs/ApiResponseTask.md
 docs/ApiResponseUpdateNotebookEntryResponse.md
 docs/ApiResponseUserResponse.md
@@ -32,6 +33,9 @@ docs/NotebookVocabBankPageResponse.md
 docs/NotebookVocabBankResponse.md
 docs/RegisterRequest.md
 docs/RegisterResponse.md
+docs/StudySessionControllerApi.md
+docs/StudySessionPageResponse.md
+docs/StudySessionResponse.md
 docs/Task.md
 docs/TaskControllerApi.md
 docs/UpdateNotebookEntryResponse.md
