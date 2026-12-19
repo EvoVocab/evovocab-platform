@@ -14,7 +14,7 @@ import {
 import { ResponsiveBar } from '@nivo/bar';
 import { Plus, Search, RotateCcw, X } from 'lucide-react';
 import type { CefrLevel } from '@/features/vocab/type';
-import type { NotebookEntryItem, ProficiencyLevel } from '@/features/notebook/type';
+import type { NotebookEntryItem, ProficiencyLevel, VocabBankItem } from '@/features/notebook/type';
 import { AddNotebookEntry } from '@/features/notebook/components/dialog/add-notebook-entry-dialog';
 import { useGetNotebookStatistics } from '@/features/notebook/hooks/use-get-notebook-statistics';
 import { DeleteNotebookEntryAlertDialog } from '@/features/notebook/components/alert-dialog/delete-notebook-entry-alert-dialog';
@@ -24,6 +24,12 @@ import { NoteBookEntryList } from '@/features/notebook/components/notebook-entry
 import { NotebookEntryDetailSheet } from '@/features/notebook/components/sheet/notebook-entry-detail-sheet';
 import { STATUS_LABEL } from '@/features/notebook/__mock__/notebook-mock';
 import type { Filter } from '@/features/notebook/hooks/use-get-notebook-entries';
+import { useAddNotebookVocabBank } from '@/features/notebook/hooks/use-add-notebook-vocab-bank';
+import { toast } from 'sonner';
+import type { ErrorResponse } from '@evovocab/shared-api';
+import { isAxiosError } from 'axios';
+import { useDeleteNotebookEntry } from '@/features/notebook/hooks/use-delete-notebook-entry';
+import { useUpdateNotebookEntryStatus } from '@/features/notebook/hooks/use-update-notebook-entry-status';
 
 const CEFR_OPTIONS: Array<CefrLevel> = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const LEVEL_OPTIONS: Array<ProficiencyLevel> = [1, 2, 3, 4, 5];
@@ -38,6 +44,9 @@ const INITIAL_FILTERS: Filter = {
 function Notebook() {
   const { data: stats, isPending: isStatsPending } = useGetNotebookStatistics({});
   const chartData = stats?.levels ?? [];
+  const { mutateAsync: addNotebookVocabBank } = useAddNotebookVocabBank();
+  const { mutateAsync: deleteNotebookEntry, isPending: isDeleteLoading } = useDeleteNotebookEntry();
+  const { mutateAsync: editNotebookEntry } = useUpdateNotebookEntryStatus();
 
   const [draftFilters, setDraftFilters] = React.useState<Filter>(INITIAL_FILTERS);
   const [appliedFilters, setAppliedFilters] = React.useState<Filter>(INITIAL_FILTERS);
@@ -60,16 +69,53 @@ function Notebook() {
     setAppliedFilters(INITIAL_FILTERS);
   };
 
-  const handleSaveWordFromBank = async (id: NotebookEntryItem['id']) => {
-    /* empty */
+  const handleSaveWordFromBank = async (id: VocabBankItem['id']) => {
+    await addNotebookVocabBank(id, {
+      onSuccess: (response) => {
+        toast.info(response.message);
+      },
+      onError: (error) => {
+        if (isAxiosError<ErrorResponse>(error)) {
+          const responseData = error.response?.data;
+          const statusCode = error.response?.status;
+
+          toast.error(responseData?.detail || `Đã xảy ra lỗi (Mã lỗi: ${statusCode})`);
+        }
+      },
+    });
   };
 
-  const handleToggleStatus = (id: NotebookEntryItem['id'], nextStatus: string) => {
-    /* empty */
+  const handleToggleStatus = (id: NotebookEntryItem['id']) => {
+    void editNotebookEntry(id, {
+      onSuccess: (response) => {
+        toast.success(response.message);
+      },
+      onError: (error) => {
+        if (isAxiosError<ErrorResponse>(error)) {
+          const responseData = error.response?.data;
+
+          toast.error(responseData?.detail);
+        }
+      },
+    });
   };
 
   const handleDelete = () => {
-    /* empty */
+    if (!deletingEntry) return;
+
+    void deleteNotebookEntry(deletingEntry.id, {
+      onSuccess: (response) => {
+        setDeletingEntry(null);
+        toast.success(response.message);
+      },
+      onError: (error) => {
+        if (isAxiosError<ErrorResponse>(error)) {
+          const responseData = error.response?.data;
+
+          toast.error(responseData?.detail);
+        }
+      },
+    });
   };
 
   return (
@@ -304,6 +350,7 @@ function Notebook() {
       />
 
       <DeleteNotebookEntryAlertDialog
+        isLoading={isDeleteLoading}
         open={deletingEntry !== null}
         word={deletingEntry?.word || ''}
         onConfirm={handleDelete}

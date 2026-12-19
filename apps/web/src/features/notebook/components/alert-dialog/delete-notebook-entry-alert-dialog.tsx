@@ -12,6 +12,7 @@ import {
 interface DeleteNotebookEntryAlertDialogProps {
   open: boolean;
   word: string;
+  isLoading?: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
 }
@@ -19,6 +20,7 @@ interface DeleteNotebookEntryAlertDialogProps {
 function DeleteNotebookEntryAlertDialog({
   open,
   word,
+  isLoading,
   onOpenChange,
   onConfirm,
 }: DeleteNotebookEntryAlertDialogProps) {
@@ -33,9 +35,10 @@ function DeleteNotebookEntryAlertDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Hủy</AlertDialogCancel>
+          <AlertDialogCancel disabled={isLoading}>Hủy</AlertDialogCancel>
           <AlertDialogAction
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            disabled={isLoading}
             onClick={onConfirm}
           >
             Xác nhận

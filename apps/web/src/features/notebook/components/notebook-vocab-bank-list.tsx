@@ -7,19 +7,18 @@ import type { VocabBankItem } from '../type';
 interface NotebookVocabBankListProps {
   filter: Filter;
   pageSize?: number;
-  isSaving?: boolean;
   onResetFilter: () => void;
-  onSave?: (id: VocabBankItem['id']) => Promise<void> | void;
+  onSave?: (id: VocabBankItem['id']) => Promise<void>;
 }
 
 function NotebookVocabBankList({
   filter,
   pageSize,
-  isSaving,
   onResetFilter,
   onSave,
 }: NotebookVocabBankListProps) {
   const [scrollContainer, setScrollContainer] = React.useState<HTMLDivElement | null>(null);
+  const [savingIds, setSavingIds] = React.useState<Set<VocabBankItem['id']>>(() => new Set());
 
   const {
     data,
@@ -49,6 +48,26 @@ function NotebookVocabBankList({
   const totalCount = data?.pages[0]?.total ?? 0;
 
   const hasActiveFilter = filter.keyword.trim().length > 0 || filter.cefrLevels.length > 0;
+
+  const handleSave = async (id: VocabBankItem['id']) => {
+    if (!onSave) return;
+
+    setSavingIds((previous) => {
+      const next = new Set(previous);
+      next.add(id);
+      return next;
+    });
+
+    try {
+      await onSave(id);
+    } finally {
+      setSavingIds((previous) => {
+        const next = new Set(previous);
+        next.delete(id);
+        return next;
+      });
+    }
+  };
 
   const renderContent = () => {
     if (isPending || (isPlaceholderData && vocabBank.length === 0)) {
@@ -131,6 +150,8 @@ function NotebookVocabBankList({
           }
         >
           {vocabBank.map((item) => {
+            const isSavingItem = savingIds.has(item.id);
+
             return (
               <div
                 key={item.id}
@@ -156,14 +177,14 @@ function NotebookVocabBankList({
 
                 <Button
                   className="w-full shrink-0 sm:w-auto"
-                  disabled={item.isSaved || isSaving}
+                  disabled={item.isSaved || isSavingItem}
                   size="sm"
                   variant={item.isSaved ? 'secondary' : 'default'}
                   onClick={() => {
-                    void onSave?.(item.id);
+                    void handleSave(item.id);
                   }}
                 >
-                  {isSaving ? (
+                  {isSavingItem ? (
                     <>
                       <Loader2 className="mr-1.5 size-3.5 animate-spin" />
                       Đang lưu

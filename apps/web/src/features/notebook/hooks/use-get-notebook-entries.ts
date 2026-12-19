@@ -4,6 +4,7 @@ import type { NotebookEntryItem, NotebookEntryStatus, ProficiencyLevel } from '.
 import type { CefrLevel } from '@/features/vocab/type';
 import { MOCK_NOTEBOOK_ENTRIES } from '../__mock__/notebook-mock';
 import { sleep } from '@evovocab/shared-utils';
+import { notebookApi } from '../api';
 
 export interface Filter {
   keyword: string;
@@ -64,6 +65,32 @@ async function fetchFakeNotebookEntries({
   };
 }
 
+async function fetchRealNotebookEntries({
+  filter,
+  pageParam,
+  pageSize,
+}: {
+  filter: Filter;
+  pageParam: number;
+  pageSize: number;
+}): Promise<NotebookEntriesPage> {
+  const response = await notebookApi.getEntries(
+    pageParam,
+    pageSize,
+    filter.keyword === '' ? undefined : filter.keyword,
+    filter.currentLevels.length > 0 ? filter.currentLevels : undefined,
+    filter.statuses.length > 0 ? filter.statuses : undefined,
+    filter.cefrLevels.length > 0 ? filter.cefrLevels : undefined,
+  );
+
+  return {
+    items: response.data.data?.items ?? [],
+    page: pageParam,
+    hasNext: response.data.data?.hasNext ?? false,
+    total: response.data.data?.total ?? 0,
+  };
+}
+
 export function useGetNotebookEntries({
   filter,
   pageSize = DEFAULT_PAGE_SIZE,
@@ -72,13 +99,12 @@ export function useGetNotebookEntries({
   return useInfiniteQuery({
     queryKey: ['notebook', 'entries', filter, pageSize, useFakeApi ? 'fake' : 'api'],
     initialPageParam: 0,
-    queryFn: async ({ pageParam, signal }) => {
+    queryFn: async ({ pageParam }) => {
       if (useFakeApi) {
         return fetchFakeNotebookEntries({ filter, pageParam, pageSize });
       }
 
-      void signal;
-      throw new Error('Chưa tích hợp API thật cho sổ tay từ vựng');
+      return fetchRealNotebookEntries({ filter, pageParam, pageSize });
     },
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.page + 1 : undefined),
     placeholderData: keepPreviousData,

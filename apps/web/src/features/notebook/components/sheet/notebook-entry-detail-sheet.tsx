@@ -27,12 +27,16 @@ function NotebookEntryDetailSheet({
 
   const scorePercent = Math.min(
     100,
-    Math.round((entry.proficiencyScore / Math.max(1, entry.nextLevelRequiredScore)) * 100),
+    Math.round(
+      ((entry.proficiencyScore ?? 0) / Math.max(1, entry.nextLevelRequiredScore ?? 0)) * 100,
+    ),
   );
   const attemptPercent = Math.min(
     100,
     Math.round(
-      (entry.levelCounter.attemptCount / Math.max(1, entry.levelCounter.maxAttempts)) * 100,
+      (entry.levelCounter?.attemptCount /
+        Math.max(1, (entry.levelCounter?.maxAttempts as number) ?? 0)) *
+        100,
     ),
   );
 
@@ -156,7 +160,7 @@ function NotebookEntryDetailSheet({
                   <CalendarClock className="size-3 shrink-0" /> Đến hạn
                 </div>
                 <div className="mt-0.5 text-xs font-semibold sm:text-sm">
-                  {new Date(entry.dueAt).toLocaleDateString('vi-VN')}
+                  {entry.dueAt ? new Date(entry.dueAt).toLocaleDateString('vi-VN') : '—'}
                 </div>
               </div>
             </div>
@@ -175,7 +179,8 @@ function NotebookEntryDetailSheet({
               <div className="flex justify-between gap-2 text-xs">
                 <span className="text-muted-foreground">Số lần đúng ở cấp hiện tại</span>
                 <span className="font-medium">
-                  {entry.levelCounter.attemptCount} / {entry.levelCounter.maxAttempts} lần
+                  {entry.levelCounter?.attemptCount ?? 0} / {entry.levelCounter?.maxAttempts ?? 0}{' '}
+                  lần
                 </span>
               </div>
               <Progress value={attemptPercent} />
