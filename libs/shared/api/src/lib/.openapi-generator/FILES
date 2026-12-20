@@ -41,7 +41,6 @@ docs/ReadyNotebookEntryPageResponse.md
 docs/ReadyNotebookEntryResponse.md
 docs/RegisterRequest.md
 docs/RegisterResponse.md
-docs/ResumeStudySessionRequest.md
 docs/SessionAnswerAttemptResponse.md
 docs/StudySessionControllerApi.md
 docs/StudySessionPageResponse.md

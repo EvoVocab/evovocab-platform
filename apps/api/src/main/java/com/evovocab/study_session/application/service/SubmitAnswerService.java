@@ -69,7 +69,13 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
             .findByIdAndSessionId(attemptId, sessionId)
             .orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND, "Not Found", "Không tìm thấy lượt trả lời."));
 
-        if (attempt.getAnsweredAt() != null || !Objects.equals(session.getContinueIndex(), attempt.getId())) {
+        List<QuestionAttemptEntity> unansweredAttempts = questionAttemptRepository.findUnansweredBySessionId(sessionId);
+        boolean isNextAttempt = unansweredAttempts
+            .stream()
+            .findFirst()
+            .map((unansweredAttempt) -> unansweredAttempt.getId().equals(attempt.getId()))
+            .orElse(false);
+        if (attempt.getAnsweredAt() != null || !isNextAttempt) {
             throw conflict();
         }
 
@@ -129,9 +135,6 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
         if (nextAttempt == null) {
             session.setStatus(SESSION_COMPLETED);
             session.setCompletedAt(now);
-            session.setContinueIndex(null);
-        } else {
-            session.setContinueIndex(nextAttempt.getId());
         }
         session.setUpdatedAt(now);
         studySessionRepository.save(session);

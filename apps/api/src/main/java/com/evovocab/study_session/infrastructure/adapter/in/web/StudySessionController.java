@@ -7,12 +7,10 @@ import com.evovocab.study_session.application.port.in.GetStudySessionAttemptsUse
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
 import com.evovocab.study_session.application.port.in.InitQuestionAttemptsUseCase;
 import com.evovocab.study_session.application.port.in.PauseStudySessionUseCase;
-import com.evovocab.study_session.application.port.in.ResumeStudySessionUseCase;
 import com.evovocab.study_session.application.port.in.SubmitAnswerUseCase;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.CancelStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.InitStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.PauseStudySessionRequest;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.ResumeStudySessionRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests.SubmitAnswerRequest;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.SessionAnswerAttemptResponse;
 import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.StudySessionPageResponse;
@@ -41,7 +39,6 @@ public class StudySessionController {
     private final InitQuestionAttemptsUseCase initQuestionAttemptsUseCase;
     private final CancelStudySessionUseCase cancelStudySessionUseCase;
     private final PauseStudySessionUseCase pauseStudySessionUseCase;
-    private final ResumeStudySessionUseCase resumeStudySessionUseCase;
     private final SubmitAnswerUseCase submitAnswerUseCase;
 
     @PostMapping("/v1/sessions/init")
@@ -90,17 +87,6 @@ public class StudySessionController {
         @Valid @RequestBody CancelStudySessionRequest request
     ) {
         cancelStudySessionUseCase.cancelStudySession(currentUser.getUsername(), request.sessionId());
-        return ApiResponse.success(null);
-    }
-
-    @PostMapping("/v1/study-sessions/resume")
-    @SecurityRequirement(name = "bearerAuth")
-    @PreAuthorize("isAuthenticated()")
-    public ApiResponse<Void> resumeStudySession(
-        @AuthenticationPrincipal CustomUserDetails currentUser,
-        @Valid @RequestBody ResumeStudySessionRequest request
-    ) {
-        resumeStudySessionUseCase.resumeStudySession(currentUser.getUsername(), request.sessionId());
         return ApiResponse.success(null);
     }
 

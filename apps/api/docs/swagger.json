@@ -194,62 +194,6 @@
         }
       }
     },
-    "/v1/study-sessions/resume": {
-      "post": {
-        "tags": [
-          "study-session-controller"
-        ],
-        "operationId": "resumeStudySession",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ResumeStudySessionRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseVoid"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Dữ liệu không hợp lệ",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "example": {
-                  "type": "about:blank",
-                  "title": "Unprocessable Entity",
-                  "status": 422,
-                  "detail": "Dữ liệu không hợp lệ.",
-                  "instance": "/api/v1/...",
-                  "errors": {
-                    "sessionId": "must not be null"
-                  },
-                  "timestamp": 1763188800000
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
-      }
-    },
     "/v1/study-sessions/pause": {
       "post": {
         "tags": [
@@ -1545,7 +1489,7 @@
           "title"
         ]
       },
-      "ResumeStudySessionRequest": {
+      "PauseStudySessionRequest": {
         "type": "object",
         "properties": {
           "sessionId": {
@@ -1573,18 +1517,6 @@
             "format": "int64"
           }
         }
-      },
-      "PauseStudySessionRequest": {
-        "type": "object",
-        "properties": {
-          "sessionId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        },
-        "required": [
-          "sessionId"
-        ]
       },
       "CancelStudySessionRequest": {
         "type": "object",

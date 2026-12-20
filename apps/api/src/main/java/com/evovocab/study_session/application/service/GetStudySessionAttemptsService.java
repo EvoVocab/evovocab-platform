@@ -38,9 +38,9 @@ public class GetStudySessionAttemptsService implements GetStudySessionAttemptsUs
         long completedWordCount = sessionWordRepository.countCompletedBySessionId(sessionId);
         int currentQueueIndex = attempts
             .stream()
-            .filter((attempt) -> attempt.getId().equals(session.getContinueIndex()))
+            .filter((attempt) -> attempt.getAnsweredAt() == null)
             .mapToInt(QuestionAttemptEntity::getQueueOrder)
-            .findFirst()
+            .min()
             .orElse(session.getActualSize());
 
         return new StudySessionResponse(

@@ -52,8 +52,9 @@ public interface StudySessionRepository extends JpaRepository<StudySessionEntity
                 WHERE attempt.sessionWord.studySession.id = session.id) AS actualWordCount,
                (SELECT COUNT(word.id) FROM SessionWordEntity word
                 WHERE word.studySession.id = session.id AND word.chainFinishedAt IS NOT NULL) AS completedWordCount,
-               COALESCE((SELECT attempt.queueOrder FROM QuestionAttemptEntity attempt
-                         WHERE attempt.id = session.continueIndex), session.actualSize) AS currentQueueIndex,
+               COALESCE((SELECT MIN(attempt.queueOrder) FROM QuestionAttemptEntity attempt
+                         WHERE attempt.sessionWord.studySession.id = session.id
+                           AND attempt.answeredAt IS NULL), session.actualSize) AS currentQueueIndex,
                session.createdAt AS createdAt,
                session.updatedAt AS updatedAt,
                session.pausedAt AS pausedAt

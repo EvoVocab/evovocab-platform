@@ -20,6 +20,7 @@ import com.evovocab.user.domain.exception.UserIdentityNotFoundException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -127,8 +128,7 @@ public class InitQuestionAttemptsService implements InitQuestionAttemptsUseCase 
             );
 
         List<QuestionAttemptEntity> attempts = new ArrayList<>(sessionWords.size());
-        for (int queueOrder = 0; queueOrder < sessionWords.size(); queueOrder++) {
-            SessionWordEntity sessionWord = sessionWords.get(queueOrder);
+        for (SessionWordEntity sessionWord : sessionWords) {
             String word = sessionWord.getNotebookEntry().getVocabulary().getWord();
             String personalizedExample = personalizedExamplesByEntryId.get(sessionWord.getNotebookEntry().getId());
             if (personalizedExample == null) {
@@ -153,15 +153,18 @@ public class InitQuestionAttemptsService implements InitQuestionAttemptsUseCase 
             attempt.setHintMask("");
             attempt.setUserAnswer(null);
             attempt.setAccuracyRate(null);
-            attempt.setQueueOrder(queueOrder);
             attempt.setPBefore(score);
             attempt.setPAfter(score);
             attempt.setAnsweredAt(null);
             attempts.add(attempt);
         }
 
-        List<QuestionAttemptEntity> savedAttempts = questionAttemptRepository.saveAll(attempts);
-        session.setContinueIndex(savedAttempts.getFirst().getId());
+        List<QuestionAttemptEntity> savedAttempts = new ArrayList<>(questionAttemptRepository.saveAll(attempts));
+        Collections.shuffle(savedAttempts);
+        for (int queueOrder = 0; queueOrder < savedAttempts.size(); queueOrder++) {
+            savedAttempts.get(queueOrder).setQueueOrder(queueOrder);
+        }
+        savedAttempts = questionAttemptRepository.saveAll(savedAttempts);
         return new StudySessionResponse(
             session.getId(),
             session.getCompletedAt(),
