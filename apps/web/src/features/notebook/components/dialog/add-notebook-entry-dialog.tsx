@@ -64,7 +64,7 @@ function AddNotebookEntry({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog disablePointerDismissal={isSaving} open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-none flex-col gap-4 overflow-hidden p-4 sm:w-full sm:max-w-2xl sm:p-6 lg:max-w-4xl">
         <DialogHeader className="shrink-0 text-left">
           <DialogTitle>Thêm từ vựng vào sổ tay</DialogTitle>
