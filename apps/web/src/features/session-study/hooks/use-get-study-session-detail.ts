@@ -3,6 +3,7 @@ import { DEFAULT_USE_FAKE_API } from '@/utilities';
 import { sleep } from '@evovocab/shared-utils';
 import type { StudySessionItem } from '../type';
 import { MOCK_STUDY_SESSIONS } from '../__mock__/session-study-mock';
+import { sessionStudyApi } from '../api';
 
 interface UseGetStudySessionDetailProps {
   sessionId: string;
@@ -13,7 +14,15 @@ async function fetchFakeStudySessionDetail(
   sessionId: string,
 ): Promise<StudySessionItem | undefined> {
   await sleep(200);
-  return MOCK_STUDY_SESSIONS.find((session) => session.id === sessionId);
+  return MOCK_STUDY_SESSIONS.find((session) => session.sessionId === sessionId);
+}
+
+async function fetchRealStudySessionDetail(
+  sessionId: string,
+): Promise<StudySessionItem | undefined> {
+  const response = await sessionStudyApi.getStudySessionAttempts(sessionId);
+
+  return response.data.data ?? undefined;
 }
 
 export function useGetStudySessionDetail({
@@ -21,14 +30,13 @@ export function useGetStudySessionDetail({
   useFakeApi = DEFAULT_USE_FAKE_API,
 }: UseGetStudySessionDetailProps) {
   return useQuery<StudySessionItem | undefined>({
-    queryKey: ['session-study', 'detail', sessionId, useFakeApi ? 'fake' : 'api'],
-    queryFn: ({ signal }) => {
+    queryKey: ['study-session', 'detail', sessionId, useFakeApi ? 'fake' : 'api'],
+    queryFn: () => {
       if (useFakeApi) {
         return fetchFakeStudySessionDetail(sessionId);
       }
 
-      void signal;
-      throw new Error('Chưa tích hợp API thật cho chi tiết phiên ôn tập');
+      return fetchRealStudySessionDetail(sessionId);
     },
     enabled: Boolean(sessionId),
     staleTime: useFakeApi ? Infinity : 5 * 60 * 1000,
