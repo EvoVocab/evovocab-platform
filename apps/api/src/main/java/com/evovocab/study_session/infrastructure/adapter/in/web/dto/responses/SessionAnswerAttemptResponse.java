@@ -1,4 +1,4 @@
-package com.evovocab.study_session.infrastructure.adapter.in.web.dto;
+package com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.math.BigDecimal;

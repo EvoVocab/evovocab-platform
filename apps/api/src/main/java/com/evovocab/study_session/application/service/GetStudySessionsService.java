@@ -1,8 +1,8 @@
 package com.evovocab.study_session.application.service;
 
 import com.evovocab.study_session.application.port.in.GetStudySessionsUseCase;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.StudySessionPageResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.StudySessionResponse;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptEntity;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptRepository;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.StudySessionRepository;

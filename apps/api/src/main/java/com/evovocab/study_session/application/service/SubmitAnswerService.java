@@ -5,7 +5,7 @@ import com.evovocab.notebook.infrastructure.adapter.out.persistence.NotebookVoca
 import com.evovocab.shared.constants.StudySessionRules;
 import com.evovocab.shared.exceptions.AppException;
 import com.evovocab.study_session.application.port.in.SubmitAnswerUseCase;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.SessionAnswerAttemptResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.SessionAnswerAttemptResponse;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptEntity;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptRepository;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.SessionWordEntity;

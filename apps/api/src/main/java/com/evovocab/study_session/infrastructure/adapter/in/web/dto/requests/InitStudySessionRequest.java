@@ -1,4 +1,4 @@
-package com.evovocab.study_session.infrastructure.adapter.in.web.dto;
+package com.evovocab.study_session.infrastructure.adapter.in.web.dto.requests;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;

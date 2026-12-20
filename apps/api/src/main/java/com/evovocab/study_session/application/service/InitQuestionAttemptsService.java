@@ -6,7 +6,7 @@ import com.evovocab.notebook.infrastructure.adapter.out.persistence.Personalized
 import com.evovocab.notebook.infrastructure.adapter.out.persistence.PersonalizedExampleRepository;
 import com.evovocab.shared.exceptions.AppException;
 import com.evovocab.study_session.application.port.in.InitQuestionAttemptsUseCase;
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.StudySessionResponse;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptEntity;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptRepository;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionFormatEntity;

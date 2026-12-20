@@ -1,6 +1,6 @@
 package com.evovocab.study_session.application.service;
 
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.SessionAnswerAttemptResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.SessionAnswerAttemptResponse;
 import com.evovocab.study_session.infrastructure.adapter.out.persistence.QuestionAttemptEntity;
 import java.math.BigDecimal;
 import java.util.Objects;

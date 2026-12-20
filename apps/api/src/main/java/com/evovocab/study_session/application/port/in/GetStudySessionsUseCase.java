@@ -1,6 +1,6 @@
 package com.evovocab.study_session.application.port.in;
 
-import com.evovocab.study_session.infrastructure.adapter.in.web.dto.StudySessionPageResponse;
+import com.evovocab.study_session.infrastructure.adapter.in.web.dto.responses.StudySessionPageResponse;
 import java.time.LocalDate;
 import java.util.List;
 
