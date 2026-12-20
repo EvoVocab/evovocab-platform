@@ -9,7 +9,6 @@ CREATE TABLE IF NOT EXISTS study_sessions (
     target_size INT NOT NULL,
     actual_size INT NOT NULL DEFAULT 0,
     status VARCHAR(20) NOT NULL,
-    continue_index BINARY(16) NULL,
     completed_at TIMESTAMP(6) NULL,
     paused_at TIMESTAMP(6) NULL,
     created_at TIMESTAMP(6) NOT NULL,

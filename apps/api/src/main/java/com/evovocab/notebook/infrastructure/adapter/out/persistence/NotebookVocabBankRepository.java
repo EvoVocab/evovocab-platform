@@ -57,6 +57,7 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
           AND entry.ready = true
+          AND entry.dueAt <= CURRENT_TIMESTAMP
           AND (
               :keyword IS NULL
               OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%'))
@@ -70,6 +71,7 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
           AND entry.ready = true
+          AND entry.dueAt <= CURRENT_TIMESTAMP
           AND (
               :keyword IS NULL
               OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%'))
