@@ -196,10 +196,12 @@ const apiInstance = new NotebookControllerApi(configuration);
 
 let page: number; // (optional) (default to 0)
 let size: number; // (optional) (default to 20)
+let keyword: string; // (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getReadyEntries(
     page,
-    size
+    size,
+    keyword
 );
 ```
 
@@ -209,6 +211,7 @@ const { status, data } = await apiInstance.getReadyEntries(
 |------------- | ------------- | ------------- | -------------|
 | **page** | [**number**] |  | (optional) defaults to 0|
 | **size** | [**number**] |  | (optional) defaults to 20|
+| **keyword** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type

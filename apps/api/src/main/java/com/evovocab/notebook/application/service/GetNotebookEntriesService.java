@@ -78,12 +78,14 @@ public class GetNotebookEntriesService {
     }
 
     @Transactional(readOnly = true)
-    public ReadyNotebookEntryPageResponse getReadyEntries(String accountEmail, int page, int size) {
+    public ReadyNotebookEntryPageResponse getReadyEntries(String accountEmail, int page, int size, String keyword) {
         UUID accountId = userFacade.findAccountIdByEmail(accountEmail).orElseThrow(UserIdentityNotFoundException::new);
         int safePage = Math.max(0, page);
         int safeSize = Math.max(1, Math.min(size, MAX_PAGE_SIZE));
-        Page<NotebookEntryEntity> entryPage = notebookVocabBankRepository.findReadyEntriesByAccountId(
+        String normalizedKeyword = keyword == null || keyword.isBlank() ? null : keyword.trim();
+        Page<NotebookEntryEntity> entryPage = notebookVocabBankRepository.findReadyEntriesByAccountIdAndKeyword(
             accountId,
+            normalizedKeyword,
             PageRequest.of(safePage, safeSize)
         );
         List<ReadyNotebookEntryResponse> items = entryPage

@@ -57,6 +57,11 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
           AND entry.ready = true
+          AND (
+              :keyword IS NULL
+              OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%'))
+              OR LOWER(entry.vocabulary.meaningVi) LIKE LOWER(CONCAT('%', :keyword, '%'))
+          )
         ORDER BY entry.proficiencyScore ASC, entry.createdAt ASC, entry.id ASC
         """,
         countQuery = """
@@ -65,9 +70,18 @@ public interface NotebookVocabBankRepository extends JpaRepository<NotebookEntry
         WHERE entry.account.id = :accountId
           AND entry.deletedAt IS NULL
           AND entry.ready = true
+          AND (
+              :keyword IS NULL
+              OR LOWER(entry.vocabulary.word) LIKE LOWER(CONCAT('%', :keyword, '%'))
+              OR LOWER(entry.vocabulary.meaningVi) LIKE LOWER(CONCAT('%', :keyword, '%'))
+          )
         """
     )
-    Page<NotebookEntryEntity> findReadyEntriesByAccountId(@Param("accountId") UUID accountId, Pageable pageable);
+    Page<NotebookEntryEntity> findReadyEntriesByAccountIdAndKeyword(
+        @Param("accountId") UUID accountId,
+        @Param("keyword") String keyword,
+        Pageable pageable
+    );
 
     @Query(
         """

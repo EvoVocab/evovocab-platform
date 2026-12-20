@@ -1092,6 +1092,14 @@
               "format": "int32",
               "default": 20
             }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {

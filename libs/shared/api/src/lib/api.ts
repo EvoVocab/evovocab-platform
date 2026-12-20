@@ -1116,10 +1116,11 @@ export const NotebookControllerApiAxiosParamCreator = function (configuration?: 
          * 
          * @param {number} [page] 
          * @param {number} [size] 
+         * @param {string} [keyword] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getReadyEntries: async (page?: number, size?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getReadyEntries: async (page?: number, size?: number, keyword?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/notebooks/entries/ready`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1142,6 +1143,10 @@ export const NotebookControllerApiAxiosParamCreator = function (configuration?: 
 
             if (size !== undefined) {
                 localVarQueryParameter['size'] = size;
+            }
+
+            if (keyword !== undefined) {
+                localVarQueryParameter['keyword'] = keyword;
             }
 
             localVarHeaderParameter['Accept'] = '*/*';
@@ -1332,11 +1337,12 @@ export const NotebookControllerApiFp = function(configuration?: Configuration) {
          * 
          * @param {number} [page] 
          * @param {number} [size] 
+         * @param {string} [keyword] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getReadyEntries(page?: number, size?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseReadyNotebookEntryPageResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getReadyEntries(page, size, options);
+        async getReadyEntries(page?: number, size?: number, keyword?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseReadyNotebookEntryPageResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getReadyEntries(page, size, keyword, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['NotebookControllerApi.getReadyEntries']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -1424,11 +1430,12 @@ export const NotebookControllerApiFactory = function (configuration?: Configurat
          * 
          * @param {number} [page] 
          * @param {number} [size] 
+         * @param {string} [keyword] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getReadyEntries(page?: number, size?: number, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseReadyNotebookEntryPageResponse> {
-            return localVarFp.getReadyEntries(page, size, options).then((request) => request(axios, basePath));
+        getReadyEntries(page?: number, size?: number, keyword?: string, options?: RawAxiosRequestConfig): AxiosPromise<ApiResponseReadyNotebookEntryPageResponse> {
+            return localVarFp.getReadyEntries(page, size, keyword, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -1505,11 +1512,12 @@ export class NotebookControllerApi extends BaseAPI {
      * 
      * @param {number} [page] 
      * @param {number} [size] 
+     * @param {string} [keyword] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public getReadyEntries(page?: number, size?: number, options?: RawAxiosRequestConfig) {
-        return NotebookControllerApiFp(this.configuration).getReadyEntries(page, size, options).then((request) => request(this.axios, this.basePath));
+    public getReadyEntries(page?: number, size?: number, keyword?: string, options?: RawAxiosRequestConfig) {
+        return NotebookControllerApiFp(this.configuration).getReadyEntries(page, size, keyword, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

@@ -120,9 +120,12 @@ public class NotebookController {
     public ApiResponse<ReadyNotebookEntryPageResponse> getReadyEntries(
         @AuthenticationPrincipal CustomUserDetails currentUser,
         @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "20") int size
+        @RequestParam(defaultValue = "20") int size,
+        @RequestParam(required = false) String keyword
     ) {
-        return ApiResponse.success(getNotebookEntriesService.getReadyEntries(currentUser.getUsername(), page, size));
+        return ApiResponse.success(
+            getNotebookEntriesService.getReadyEntries(currentUser.getUsername(), page, size, keyword)
+        );
     }
 
     @DeleteMapping("/v1/notebooks/entries/{entryId}")
