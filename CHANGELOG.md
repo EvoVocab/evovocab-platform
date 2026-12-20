@@ -1,3 +1,13 @@
+## 0.5.1 (2026-12-20)
+
+### 🩹 Fixes
+
+- **web:** remove handle delete file vocab ([970203d](https://github.com/EvoVocab/evovocab-platform/commit/970203d))
+
+### ❤️ Thank You
+
+- Huỳnh Nam Kha
+
 ## 0.5.0 (2026-12-20)
 
 ### 🚀 Features
