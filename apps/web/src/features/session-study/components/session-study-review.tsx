@@ -25,6 +25,7 @@ import { speakText } from '@/features/vocab/utilities';
 import { usePauseStudySession } from '../hooks/use-pause-study-session';
 import { useCancelStudySession } from '../hooks/use-cancel-study-session';
 import { useSubmitAnswerQuestion } from '../hooks/use-submit-answer-question';
+import { DEFAULT_USE_FAKE_API } from '@/utilities';
 
 interface SessionStudyReviewProps {
   sessionId: string;
@@ -35,6 +36,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
   const { data: session, isPending, isError } = useGetStudySessionDetail({ sessionId });
 
   const allowLeaveRef = React.useRef(false);
+  const isLeavingRef = React.useRef(false);
   const isReviewInProgress = (session?.status as SessionStatus) === 'IN_PROGRESS';
 
   const blocker = useBlocker({
@@ -56,12 +58,45 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
   const { mutateAsync: submitAnswerQuestion } = useSubmitAnswerQuestion();
 
   React.useEffect(() => {
+    allowLeaveRef.current = false;
+    isLeavingRef.current = false;
     setCompletedAttemptIds([]);
     setCheckedAttempt(null);
     setIsCheckingAnswer(false);
     setSelectedChoice('');
     setTypedAnswer('');
   }, [sessionId]);
+
+  React.useEffect(() => {
+    if (DEFAULT_USE_FAKE_API || !isReviewInProgress) return;
+
+    const targetSessionId = session?.sessionId ?? sessionId;
+    if (!targetSessionId) return;
+
+    let hasSentPause = false;
+
+    const handleLeaveSite = () => {
+      if (allowLeaveRef.current || hasSentPause) return;
+      hasSentPause = true;
+      void pauseStudySession({ sessionId: targetSessionId }).catch(() => {
+        // Nếu pause thất bại thì không làm gì cả, người dùng vẫn rời khỏi trang
+      });
+    };
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        hasSentPause = false;
+      }
+    };
+
+    window.addEventListener('pagehide', handleLeaveSite);
+    window.addEventListener('pageshow', handlePageShow);
+
+    return () => {
+      window.removeEventListener('pagehide', handleLeaveSite);
+      window.removeEventListener('pageshow', handlePageShow);
+    };
+  }, [isReviewInProgress, pauseStudySession, session?.sessionId, sessionId]);
 
   const attempts = React.useMemo(() => session?.attempts ?? [], [session]);
 
@@ -134,7 +169,9 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
           void navigate({ to: '/dashboard/session-study' });
         },
       },
-    );
+    ).catch(() => {
+      // Giữ người dùng ở lại trang nếu pause thất bại
+    });
   };
 
   const handleCancelSession = () => {
@@ -147,7 +184,9 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
           void navigate({ to: '/dashboard/session-study' });
         },
       },
-    );
+    ).catch(() => {
+      // Giữ người dùng ở lại trang nếu hủy thất bại
+    });
   };
 
   const handleViewResult = () => {
@@ -157,6 +196,36 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
       params: { id: sessionId },
     });
   };
+
+  const handleLeaveSession = React.useCallback(() => {
+    if (blocker.status !== 'blocked' || isLeavingRef.current) return;
+
+    if (DEFAULT_USE_FAKE_API) {
+      allowLeaveRef.current = true;
+      blocker.proceed?.();
+      return;
+    }
+
+    const targetSessionId = session?.sessionId ?? sessionId;
+    if (!targetSessionId) {
+      allowLeaveRef.current = true;
+      blocker.proceed?.();
+      return;
+    }
+
+    isLeavingRef.current = true;
+    void pauseStudySession({ sessionId: targetSessionId })
+      .then(() => {
+        allowLeaveRef.current = true;
+        blocker.proceed?.();
+      })
+      .catch(() => {
+        // Pause thất bại thì giữ người dùng ở lại trang
+      })
+      .finally(() => {
+        isLeavingRef.current = false;
+      });
+  }, [blocker, pauseStudySession, session?.sessionId, sessionId]);
 
   if (isPending) {
     return (
@@ -411,9 +480,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
 
       <LeaveSessionAlertDialog
         open={blocker.status === 'blocked'}
-        onLeave={() => {
-          if (blocker.status === 'blocked') blocker.proceed();
-        }}
+        onLeave={handleLeaveSession}
         onStay={() => {
           if (blocker.status === 'blocked') blocker.reset();
         }}
