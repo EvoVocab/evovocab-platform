@@ -101,8 +101,8 @@ function buildDistractors(
 ): Array<string> {
   if (vocabPool.length === 0) return [];
 
-  const targetWord = target.word.trim().toLowerCase();
-  const targetValue = target[field].trim().toLowerCase();
+  const targetWord = target.word?.trim().toLowerCase() ?? '';
+  const targetValue = target[field]?.trim().toLowerCase() ?? '';
   const result: Array<string> = [];
   const seen = new Set<string>([targetValue]);
 
@@ -147,12 +147,15 @@ function buildQuestionPayload(
 > {
   switch (questionType) {
     case 'FILL_BLANK_TO_WORD': {
-      const rawExample = vocabByWord.get(item.word.trim().toLowerCase())?.exampleEn?.trim() ?? '';
-      const maskedFromVocab = rawExample ? maskWordInSentence(rawExample, item.word) : '';
+      const rawExample = item.word
+        ? (vocabByWord.get(item.word.trim().toLowerCase())?.exampleEn?.trim() ?? '')
+        : '';
+      const maskedFromVocab =
+        rawExample && item.word ? maskWordInSentence(rawExample, item.word) : '';
       const prompt =
         maskedFromVocab && maskedFromVocab !== rawExample
           ? maskedFromVocab
-          : maskWordInSentence(buildExampleSentence(item.word, index), item.word);
+          : maskWordInSentence(buildExampleSentence(item.word ?? '', index), item.word ?? '');
 
       return {
         questionType,
@@ -246,9 +249,10 @@ function createCompletedSessionAttempts(
         ...payload,
         userAnswer: payload.distractors?.[0] ?? 'Đáp án không chính xác',
         isCorrect: false,
+        accuracyRate: 0,
         answeredAt,
         scoreBefore,
-        scoreAfter: Math.max(0, scoreBefore - 5),
+        scoreAfter: Math.max(0, scoreBefore ?? 0) - 5,
       });
       return;
     }
@@ -262,16 +266,17 @@ function createCompletedSessionAttempts(
       ...payload,
       userAnswer: payload.correctAnswer,
       isCorrect: true,
+      accuracyRate: 1,
       answeredAt,
       scoreBefore,
-      scoreAfter: Math.min(100, scoreBefore + scoreDelta),
+      scoreAfter: Math.min(100, (scoreBefore ?? 0) + scoreDelta),
     });
   });
 
   const retryItem = selected[2];
   if (retryItem) {
     const retryPayload = buildQuestionPayload(retryItem, 'MEANING_TO_WORD', 2, pool, byWord);
-    const scoreAfterFirst = Math.max(0, retryItem.proficiencyScore - 5);
+    const scoreAfterFirst = Math.max(0, (retryItem.proficiencyScore ?? 0) - 5);
 
     attempts.push({
       id: faker.string.uuid(),
@@ -282,6 +287,7 @@ function createCompletedSessionAttempts(
       distractors: [...(retryPayload.distractors ?? [])].reverse(),
       userAnswer: retryPayload.correctAnswer,
       isCorrect: true,
+      accuracyRate: 1,
       answeredAt: new Date(baseTime.getTime() + 11 * 35 * 1000).toISOString(),
       scoreBefore: scoreAfterFirst,
       scoreAfter: scoreAfterFirst,
@@ -312,22 +318,27 @@ function createInProgressSession(
       word: item.word,
       attemptNumber: 1,
       ...payload,
-      userAnswer: isAnswered ? payload.correctAnswer : null,
-      isCorrect: isAnswered ? true : null,
-      answeredAt: isAnswered
-        ? new Date(createdAt.getTime() + (index + 1) * 40 * 1000).toISOString()
-        : null,
+      ...(isAnswered
+        ? {
+            userAnswer: payload.correctAnswer,
+            isCorrect: true,
+            accuracyRate: 1,
+            answeredAt: new Date(createdAt.getTime() + (index + 1) * 40 * 1000).toISOString(),
+            scoreAfter: Math.min(100, (item.proficiencyScore ?? 0) + 6),
+          }
+        : {}),
       scoreBefore: item.proficiencyScore,
-      scoreAfter: isAnswered ? Math.min(100, item.proficiencyScore + 6) : item.proficiencyScore,
+      scoreAfter: isAnswered
+        ? Math.min(100, (item.proficiencyScore ?? 0) + 6)
+        : item.proficiencyScore,
     };
   });
 
   return {
-    id: faker.string.uuid(),
+    sessionId: faker.string.uuid(),
     createdAt: createdAt.toISOString(),
     updatedAt: pausedAt.toISOString(),
     pausedAt: pausedAt.toISOString(),
-    completedAt: null,
     status: 'IN_PROGRESS',
     targetWordCount: 10,
     actualWordCount: 10,
@@ -350,10 +361,9 @@ export const MOCK_STUDY_SESSIONS: Array<StudySessionItem> = [
     );
 
     return {
-      id: faker.string.uuid(),
+      sessionId: faker.string.uuid(),
       createdAt: createdDate.toISOString(),
       updatedAt: completedDate.toISOString(),
-      pausedAt: null,
       completedAt: completedDate.toISOString(),
       status: 'COMPLETED',
       targetWordCount: 10,
