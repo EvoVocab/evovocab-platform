@@ -20,14 +20,14 @@ import { Play, Search, X } from 'lucide-react';
 import type { ReadyNotebookWord } from '../../type';
 import {
   useGetReadyNotebookWords,
-  type ReadyWordFilter,
-} from '../../hooks/use-get-ready-notebook-words';
+  type Filter,
+} from '../../../notebook/hooks/use-get-ready-notebook-words';
 import type { NotebookEntryStatus } from '@/features/notebook/type';
 import { STATUS_BADGE_CLASS, STATUS_LABEL } from '@/features/notebook/__mock__/notebook-mock';
 
 const TARGET_WORDS_PER_SESSION = 10;
 
-const INITIAL_WORD_FILTER: ReadyWordFilter = {
+const INITIAL_WORD_FILTER: Filter = {
   keyword: '',
 };
 
@@ -44,7 +44,7 @@ export function CreateStudySessionDialog({
 }: CreateStudySessionDialogProps) {
   const [selectedIds, setSelectedIds] = React.useState<Array<string>>([]);
   const [draftKeyword, setDraftKeyword] = React.useState('');
-  const [appliedFilter, setAppliedFilter] = React.useState<ReadyWordFilter>(INITIAL_WORD_FILTER);
+  const [appliedFilter, setAppliedFilter] = React.useState<Filter>(INITIAL_WORD_FILTER);
 
   React.useEffect(() => {
     if (open) {
@@ -102,7 +102,7 @@ export function CreateStudySessionDialog({
       ) : (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {items.map((item) => {
-            const checked = selectedIds.includes(item.id);
+            const checked = selectedIds.includes(item.id ?? '');
             const disabled = !checked && isTargetReached;
             const status = item.status as NotebookEntryStatus;
 
@@ -120,7 +120,7 @@ export function CreateStudySessionDialog({
                     checked={checked}
                     disabled={disabled}
                     onCheckedChange={() => {
-                      toggleSelect(item.id);
+                      toggleSelect(item.id ?? '');
                     }}
                   />
                   <div className="min-w-0">

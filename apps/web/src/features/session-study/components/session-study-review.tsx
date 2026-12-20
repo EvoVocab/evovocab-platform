@@ -1,14 +1,6 @@
 import * as React from 'react';
 import { useBlocker, useNavigate } from '@tanstack/react-router';
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
   Badge,
   Button,
   Card,
@@ -20,12 +12,19 @@ import {
   cn,
 } from '@evovocab/ui';
 import { ArrowLeft, ArrowRight, Layers, Pause, Trophy, Volume2, XCircle } from 'lucide-react';
-import type { SessionAnswerAttempt, SessionStatus } from '@/features/session-study/type';
+import type {
+  QuestionType,
+  SessionAnswerAttempt,
+  SessionStatus,
+} from '@/features/session-study/type';
 import { useGetStudySessionDetail } from '@/features/session-study/hooks/use-get-study-session-detail';
 import { CancelSessionAlertDialog } from '@/features/session-study/components/alert-dialog/cancel-session-alert-dialog';
 import { LeaveSessionAlertDialog } from '@/features/session-study/components/alert-dialog/leave-session-alert-dialog';
 import { QUESTION_TYPE_LABEL } from '../__mock__/session-study-mock';
 import { speakText } from '@/features/vocab/utilities';
+import { usePauseStudySession } from '../hooks/use-pause-study-session';
+import { useCancelStudySession } from '../hooks/use-cancel-study-session';
+import { useSubmitAnswerQuestion } from '../hooks/use-submit-answer-question';
 
 interface SessionStudyReviewProps {
   sessionId: string;
@@ -47,55 +46,65 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
   const [selectedChoice, setSelectedChoice] = React.useState('');
   const [typedAnswer, setTypedAnswer] = React.useState('');
   const [isCancelDialogOpen, setIsCancelDialogOpen] = React.useState(false);
-  const [isFinishedDialogOpen, setIsFinishedDialogOpen] = React.useState(false);
 
-  const [currentAttemptIndex, setCurrentAttemptIndex] = React.useState<number | null>(null);
+  const [completedAttemptIds, setCompletedAttemptIds] = React.useState<Array<string>>([]);
   const [checkedAttempt, setCheckedAttempt] = React.useState<SessionAnswerAttempt | null>(null);
   const [isCheckingAnswer, setIsCheckingAnswer] = React.useState(false);
 
+  const { mutateAsync: pauseStudySession } = usePauseStudySession();
+  const { mutateAsync: cancelStudySession } = useCancelStudySession();
+  const { mutateAsync: submitAnswerQuestion } = useSubmitAnswerQuestion();
+
   React.useEffect(() => {
-    setCurrentAttemptIndex(null);
+    setCompletedAttemptIds([]);
     setCheckedAttempt(null);
     setIsCheckingAnswer(false);
     setSelectedChoice('');
     setTypedAnswer('');
   }, [sessionId]);
 
-  const defaultAttemptIndex = React.useMemo(() => {
-    const index = session?.attempts.findIndex((attempt) => attempt.userAnswer === null) ?? -1;
-    return index >= 0 ? index : 0;
-  }, [session]);
+  const attempts = React.useMemo(() => session?.attempts ?? [], [session]);
 
-  const resolvedAttemptIndex = currentAttemptIndex ?? defaultAttemptIndex;
-  const activeAttempt = checkedAttempt ?? session?.attempts[resolvedAttemptIndex] ?? null;
+  const nextUnansweredAttempt = React.useMemo(
+    () =>
+      attempts.find(
+        (attempt) =>
+          attempt.userAnswer == null && !(attempt.id && completedAttemptIds.includes(attempt.id)),
+      ) ?? null,
+    [attempts, completedAttemptIds],
+  );
 
-  const shuffledOptions = React.useMemo(() => {
-    if (!activeAttempt?.distractors) return [];
-    return Array.from(new Set([activeAttempt.correctAnswer, ...activeAttempt.distractors])).sort(
-      (a, b) => a.localeCompare(b),
-    );
-  }, [activeAttempt]);
+  const activeAttempt: SessionAnswerAttempt | null = checkedAttempt
+    ? { ...nextUnansweredAttempt, ...checkedAttempt }
+    : nextUnansweredAttempt;
+
+  const hasOptions = Boolean(activeAttempt?.distractors && activeAttempt.distractors.length > 0);
+
+  const options = hasOptions
+    ? Array.from(new Set([activeAttempt?.correctAnswer, ...(activeAttempt?.distractors ?? [])]))
+        .filter((option): option is string => Boolean(option))
+        .sort((a, b) => a.localeCompare(b))
+    : [];
 
   const handleBackToList = () => {
     void navigate({ to: '/dashboard/session-study' });
   };
 
-  const handleCheckAnswer = (event: React.FormEvent) => {
+  const handleCheckAnswer = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!activeAttempt || isCheckingAnswer || checkedAttempt) return;
 
-    const answer = activeAttempt.distractors ? selectedChoice : typedAnswer.trim();
+    const answer = hasOptions ? selectedChoice : typedAnswer.trim();
     if (!answer) return;
 
     setIsCheckingAnswer(true);
     try {
-      // TODO: Gửi request kiểm tra đáp án lên backend
-      // const result = await checkAnswerMutation.mutateAsync({
-      //   sessionId,
-      //   attemptId: activeAttempt.id,
-      //   userAnswer: answer,
-      // });
-      // setCheckedAttempt(result);
+      const result = await submitAnswerQuestion({
+        attemptId: activeAttempt.id ?? '',
+        userAnswer: answer,
+        sessionId: sessionId,
+      });
+      setCheckedAttempt(result.data ?? null);
     } finally {
       setIsCheckingAnswer(false);
     }
@@ -104,25 +113,49 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
   const handleNextQuestion = () => {
     if (!session) return;
 
-    const nextIndex = resolvedAttemptIndex + 1;
+    const finishedId = checkedAttempt?.id ?? activeAttempt?.id;
+    const nextCompletedIds = finishedId
+      ? Array.from(new Set([...completedAttemptIds, finishedId]))
+      : completedAttemptIds;
 
+    setCompletedAttemptIds(nextCompletedIds);
     setSelectedChoice('');
     setTypedAnswer('');
     setCheckedAttempt(null);
-
-    if (nextIndex < session.attempts.length) {
-      setCurrentAttemptIndex(nextIndex);
-    } else {
-      setIsFinishedDialogOpen(true);
-    }
   };
 
   const handlePauseSession = () => {
-    /* empty - khi nối API: await pauseSession() -> allowLeaveRef.current = true -> navigate */
+    if (!session) return;
+    void pauseStudySession(
+      { sessionId: session.sessionId ?? '' },
+      {
+        onSuccess: () => {
+          allowLeaveRef.current = true;
+          void navigate({ to: '/dashboard/session-study' });
+        },
+      },
+    );
   };
 
   const handleCancelSession = () => {
-    /* empty - khi nối API: await cancelSession() -> allowLeaveRef.current = true -> navigate */
+    if (!session) return;
+    void cancelStudySession(
+      { sessionId: session.sessionId ?? '' },
+      {
+        onSuccess: () => {
+          allowLeaveRef.current = true;
+          void navigate({ to: '/dashboard/session-study' });
+        },
+      },
+    );
+  };
+
+  const handleViewResult = () => {
+    allowLeaveRef.current = true;
+    void navigate({
+      to: '/dashboard/session-study/$id/result',
+      params: { id: sessionId },
+    });
   };
 
   if (isPending) {
@@ -160,21 +193,31 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
           <Trophy className="mb-3 size-10 text-amber-400" />
           <p className="text-foreground text-base font-medium">Phiên ôn tập này đã hoàn thành</p>
           <p className="text-muted-foreground mt-1 mb-4 text-sm">
-            Bạn có thể quay lại trang danh sách để xem chi tiết kết quả hoặc tạo phiên mới.
+            Bạn có thể xem chi tiết kết quả hoặc quay lại trang danh sách để tạo phiên mới.
           </p>
-          <Button variant="outline" onClick={handleBackToList}>
-            <ArrowLeft className="mr-1.5 size-4" />
-            Quay lại danh sách
-          </Button>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <Button variant="outline" onClick={handleBackToList}>
+              <ArrowLeft className="mr-1.5 size-4" />
+              Quay lại danh sách
+            </Button>
+            <Button onClick={handleViewResult}>
+              <Trophy className="mr-1.5 size-4" />
+              Xem kết quả
+            </Button>
+          </div>
         </CardContent>
       </Card>
     );
   }
 
-  const answeredCount = session.attempts.filter((attempt) => attempt.isCorrect !== null).length;
+  const answeredCount = attempts.filter(
+    (attempt) =>
+      attempt.isCorrect != null || (attempt.id && completedAttemptIds.includes(attempt.id)),
+  ).length;
+
   const progressValue = Math.min(
     100,
-    Math.round((answeredCount / Math.max(1, session.actualWordCount)) * 100),
+    Math.round((answeredCount / Math.max(1, session.actualWordCount ?? 0)) * 100),
   );
 
   return (
@@ -191,7 +234,8 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-medium">
               <span>
-                Câu {Math.min(answeredCount + (checkedAttempt ? 0 : 1), session.actualWordCount)} /{' '}
+                Câu{' '}
+                {Math.min(answeredCount + (checkedAttempt ? 0 : 1), session.actualWordCount ?? 0)} /{' '}
                 {session.actualWordCount}
               </span>
               {activeAttempt?.attemptNumber === 2 && (
@@ -228,13 +272,12 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
       </Card>
 
       {activeAttempt && (
-        <Card>
+        <Card key={activeAttempt.id}>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between gap-2">
-              <Badge variant="secondary">{QUESTION_TYPE_LABEL[activeAttempt.questionType]}</Badge>
-              <span className="text-muted-foreground text-xs">
-                Điểm trước câu hỏi: {activeAttempt.scoreBefore}
-              </span>
+              <Badge variant="secondary">
+                {QUESTION_TYPE_LABEL[activeAttempt.questionType as QuestionType]}
+              </Badge>
             </div>
             <CardTitle className="pt-2 text-lg leading-snug sm:text-xl">
               {activeAttempt.prompt}
@@ -248,7 +291,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
                 type="button"
                 variant="outline"
                 onClick={() => {
-                  speakText(activeAttempt.word, 'en-US');
+                  activeAttempt.word && speakText(activeAttempt.word, 'en-US');
                 }}
               >
                 <Volume2 className="mr-1.5 size-4" />
@@ -257,9 +300,9 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
             )}
 
             <form className="space-y-4" onSubmit={handleCheckAnswer}>
-              {activeAttempt.distractors ? (
+              {hasOptions ? (
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {shuffledOptions.map((option) => {
+                  {options.map((option) => {
                     const isPicked = selectedChoice === option;
                     const isRightAnswer =
                       checkedAttempt !== null && option === checkedAttempt.correctAnswer;
@@ -269,23 +312,28 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
                       option === checkedAttempt.userAnswer;
 
                     return (
-                      <button
+                      <Button
                         key={option}
                         disabled={Boolean(checkedAttempt) || isCheckingAnswer}
                         type="button"
+                        variant="outline"
                         className={cn(
-                          'border-border flex items-center justify-between rounded-lg border p-3.5 text-left text-sm font-medium transition-colors',
-                          !checkedAttempt && isPicked && 'border-primary bg-primary/10',
-                          !checkedAttempt && !isPicked && 'hover:bg-accent/50',
-                          isRightAnswer && 'border-emerald-500 bg-emerald-500/15 text-emerald-300',
-                          isWrongPicked && 'border-destructive bg-destructive/15 text-red-300',
+                          'h-auto min-h-12 w-full justify-start p-3.5 text-left text-sm font-medium whitespace-normal transition-colors disabled:opacity-100',
+                          !checkedAttempt &&
+                            isPicked &&
+                            'border-primary bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary dark:border-primary dark:bg-primary/10 dark:hover:bg-primary/15',
+                          checkedAttempt && !isRightAnswer && !isWrongPicked && 'opacity-50',
+                          isRightAnswer &&
+                            'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:border-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-300',
+                          isWrongPicked &&
+                            'border-destructive bg-destructive/15 text-destructive dark:border-destructive dark:bg-destructive/15 dark:text-red-300',
                         )}
                         onClick={() => {
                           setSelectedChoice(option);
                         }}
                       >
-                        <span>{option}</span>
-                      </button>
+                        {option}
+                      </Button>
                     );
                   })}
                 </div>
@@ -321,7 +369,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
                     <span>
                       {checkedAttempt.isCorrect ? 'Chính xác!' : 'Chưa chính xác!'}
                       {typeof checkedAttempt.accuracyRate === 'number' &&
-                        ` (Tỷ lệ đúng: ${checkedAttempt.accuracyRate}%)`}
+                        ` (Tỷ lệ đúng: ${checkedAttempt.accuracyRate * 100}%)`}
                     </span>
                     <span className="text-xs">
                       Điểm P: {checkedAttempt.scoreBefore} → {checkedAttempt.scoreAfter}
@@ -344,7 +392,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
                   type="submit"
                   disabled={
                     isCheckingAnswer ||
-                    (activeAttempt.distractors ? !selectedChoice : typedAnswer.trim().length === 0)
+                    (hasOptions ? !selectedChoice : typedAnswer.trim().length === 0)
                   }
                 >
                   {isCheckingAnswer ? 'Đang kiểm tra...' : 'Kiểm tra'}
@@ -371,7 +419,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
         }}
       />
 
-      <AlertDialog open={isFinishedDialogOpen} onOpenChange={setIsFinishedDialogOpen}>
+      {/* <AlertDialog open={isFinishedDialogOpen} onOpenChange={setIsFinishedDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
@@ -398,7 +446,7 @@ function SessionStudyReview({ sessionId }: SessionStudyReviewProps) {
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
-      </AlertDialog>
+      </AlertDialog> */}
     </div>
   );
 }

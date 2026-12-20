@@ -21,7 +21,7 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import type { SessionAnswerAttempt } from '@/features/session-study/type';
+import type { QuestionType, SessionStatus } from '@/features/session-study/type';
 import { useGetStudySessionDetail } from '@/features/session-study/hooks/use-get-study-session-detail';
 import {
   QUESTION_TYPE_LABEL,
@@ -42,16 +42,6 @@ function formatDuration(startIso: string | null, endIso: string | null): string 
   if (minutes === 0) return `${seconds} giây`;
   return `${minutes} phút ${seconds} giây`;
 }
-
-function sortAttemptsByTime(attempts: Array<SessionAnswerAttempt>): Array<SessionAnswerAttempt> {
-  return [...attempts].sort((a, b) => {
-    if (!a.answeredAt && !b.answeredAt) return 0;
-    if (!a.answeredAt) return 1;
-    if (!b.answeredAt) return -1;
-    return a.answeredAt.localeCompare(b.answeredAt);
-  });
-}
-
 interface SessionStudyDetailProps {
   sessionId: string;
 }
@@ -59,6 +49,7 @@ interface SessionStudyDetailProps {
 function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
   const navigate = useNavigate();
   const { data: session, isPending, isError } = useGetStudySessionDetail({ sessionId });
+  const attempts = React.useMemo(() => session?.attempts ?? [], [session?.attempts]);
 
   const [attemptFilter, setAttemptFilter] = React.useState<AttemptFilter>('ALL');
 
@@ -73,41 +64,36 @@ function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
     });
   };
 
-  const sortedAttempts = React.useMemo(
-    () => (session ? sortAttemptsByTime(session.attempts) : []),
-    [session],
-  );
-
   const summary = React.useMemo(() => {
-    const answered = sortedAttempts.filter((item) => item.isCorrect !== null);
+    const answered = attempts.filter((item) => item.isCorrect !== null);
     const correctCount = answered.filter((item) => item.isCorrect === true).length;
     const wrongCount = answered.filter((item) => item.isCorrect === false).length;
-    const retryCount = sortedAttempts.filter((item) => item.attemptNumber === 2).length;
+    const retryCount = attempts.filter((item) => item.attemptNumber === 2).length;
     const accuracyPercent =
       answered.length > 0 ? Math.round((correctCount / answered.length) * 100) : 0;
 
     return {
-      totalAttempts: sortedAttempts.length,
+      totalAttempts: attempts.length,
       answeredCount: answered.length,
       correctCount,
       wrongCount,
       retryCount,
       accuracyPercent,
     };
-  }, [sortedAttempts]);
+  }, [attempts]);
 
   const filteredAttempts = React.useMemo(() => {
     switch (attemptFilter) {
       case 'CORRECT':
-        return sortedAttempts.filter((item) => item.isCorrect === true);
+        return attempts.filter((item) => item.isCorrect === true);
       case 'WRONG':
-        return sortedAttempts.filter((item) => item.isCorrect === false);
+        return attempts.filter((item) => item.isCorrect === false);
       case 'RETRY':
-        return sortedAttempts.filter((item) => item.attemptNumber === 2);
+        return attempts.filter((item) => item.attemptNumber === 2);
       case 'ALL':
-        return sortedAttempts;
+        return attempts;
     }
-  }, [sortedAttempts, attemptFilter]);
+  }, [attempts, attemptFilter]);
 
   if (isPending) {
     return (
@@ -163,22 +149,25 @@ function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
                 Chi tiết phiên ôn tập
               </h1>
               <Badge
-                className={cn('border font-medium', SESSION_STATUS_BADGE[session.status])}
                 variant="outline"
+                className={cn(
+                  'border font-medium',
+                  SESSION_STATUS_BADGE[session.status as SessionStatus],
+                )}
               >
-                {SESSION_STATUS_LABEL[session.status]}
+                {SESSION_STATUS_LABEL[session.status as SessionStatus]}
               </Badge>
             </div>
             <p className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="size-3.5 shrink-0" />
-                Tạo lúc: {formatDateTime(session.createdAt)}
+                Tạo lúc: {formatDateTime(session.createdAt ?? '')}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="size-3.5 shrink-0" />
                 {isInProgress
-                  ? `Tạm dừng: ${formatDateTime(session.pausedAt)}`
-                  : `Hoàn thành: ${formatDateTime(session.completedAt)}`}
+                  ? `Tạm dừng: ${formatDateTime(session.pausedAt ?? '')}`
+                  : `Hoàn thành: ${formatDateTime(session.completedAt ?? '')}`}
               </span>
             </p>
           </div>
@@ -256,10 +245,12 @@ function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
           </CardHeader>
           <CardContent className="space-y-1">
             <div className="text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
-              {isInProgress ? 'Đang làm' : formatDuration(session.createdAt, session.completedAt)}
+              {isInProgress
+                ? 'Đang làm'
+                : formatDuration(session.createdAt ?? '', session.completedAt ?? '')}
             </div>
             <p className="text-muted-foreground text-xs">
-              Cập nhật: {formatDateTime(session.updatedAt)}
+              Cập nhật: {formatDateTime(session.updatedAt ?? '')}
             </p>
           </CardContent>
         </Card>
@@ -297,7 +288,7 @@ function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
         ) : (
           <div className="space-y-3">
             {filteredAttempts.map((item, index) => {
-              const scoreDelta = item.scoreAfter - item.scoreBefore;
+              const scoreDelta = (item.scoreAfter ?? 0) - (item.scoreBefore ?? 0);
 
               return (
                 <Card key={item.id}>
@@ -317,7 +308,9 @@ function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
                         >
                           Lượt {item.attemptNumber}
                         </Badge>
-                        <Badge variant="secondary">{QUESTION_TYPE_LABEL[item.questionType]}</Badge>
+                        <Badge variant="secondary">
+                          {QUESTION_TYPE_LABEL[item.questionType as QuestionType]}
+                        </Badge>
                       </div>
 
                       {item.isCorrect === null ? (
@@ -343,7 +336,8 @@ function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
                             <XCircle className="mr-1 size-3" />
                           )}
                           {item.isCorrect ? 'Đúng' : 'Sai'}
-                          {typeof item.accuracyRate === 'number' && ` (${item.accuracyRate}%)`}
+                          {typeof item.accuracyRate === 'number' &&
+                            ` (${item.accuracyRate * 100}%)`}
                         </Badge>
                       )}
                     </div>
@@ -395,7 +389,7 @@ function SessionStudyDetail({ sessionId }: SessionStudyDetailProps) {
                           </span>
                         )}
                       </span>
-                      <span>Trả lời lúc: {formatDateTime(item.answeredAt)}</span>
+                      <span>Trả lời lúc: {formatDateTime(item.answeredAt ?? '')}</span>
                     </div>
                   </CardContent>
                 </Card>

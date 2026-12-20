@@ -7,6 +7,7 @@ import type { Filter } from '@/features/session-study/hooks/use-get-study-sessio
 import { SESSION_STATUS_LABEL } from '@/features/session-study/__mock__/session-study-mock';
 import { StudySessionList } from '@/features/session-study/components/study-session-list';
 import { CreateStudySessionDialog } from '@/features/session-study/components/dialog/create-study-session-dialog';
+import { useInitStudySession } from '@/features/session-study/hooks/use-init-study-session';
 
 const INITIAL_FILTERS: Filter = {
   statuses: [],
@@ -19,6 +20,7 @@ function SessionStudy() {
 
   const [draftFilters, setDraftFilters] = React.useState<Filter>(INITIAL_FILTERS);
   const [appliedFilters, setAppliedFilters] = React.useState<Filter>(INITIAL_FILTERS);
+  const { mutateAsync: initStudySession } = useInitStudySession();
 
   const [isCreateModalOpen, setIsCreateModalOpen] = React.useState(false);
 
@@ -35,19 +37,29 @@ function SessionStudy() {
   const handleContinueSession = (session: StudySessionItem) => {
     void navigate({
       to: '/dashboard/session-study/$id',
-      params: { id: session.id },
+      params: { id: session.sessionId ?? '' },
     });
   };
 
   const handleViewSessionDetail = (session: StudySessionItem) => {
     void navigate({
       to: '/dashboard/session-study/$id/result',
-      params: { id: session.id },
+      params: { id: session.sessionId ?? '' },
     });
   };
 
   const handleStartNewSession = (_selectedIds: Array<string>) => {
-    /* empty - sẽ nối API tạo phiên mới rồi điều hướng sang trang thực hiện */
+    void initStudySession(
+      { selectedIds: _selectedIds },
+      {
+        onSuccess: (data) => {
+          void navigate({
+            to: '/dashboard/session-study/$id',
+            params: { id: data.data?.sessionId ?? '' },
+          });
+        },
+      },
+    );
   };
 
   return (

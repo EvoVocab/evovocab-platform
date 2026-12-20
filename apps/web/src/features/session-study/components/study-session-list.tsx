@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Badge, Button, Card, CardContent, Progress, cn } from '@evovocab/ui';
 import { Calendar, Clock, Eye, Layers, Play, RotateCcw, Sparkles } from 'lucide-react';
-import type { StudySessionItem } from '../type';
+import type { SessionStatus, StudySessionItem } from '../type';
 import { useGetStudySessions, type Filter } from '../hooks/use-get-study-sessions';
 import { SESSION_STATUS_BADGE, formatDateTime } from '../utilities';
 import { SESSION_STATUS_LABEL } from '../__mock__/session-study-mock';
@@ -24,7 +24,11 @@ export function StudySessionList({
   const { data, isPending, isError, isFetching, isFetchingNextPage, hasNextPage, fetchNextPage } =
     useGetStudySessions({ filter });
 
-  const sessions = React.useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
+  const sessions = React.useMemo<Array<StudySessionItem>>(
+    () => data?.pages.flatMap((page) => page.items) ?? [],
+    [data],
+  );
+
   const total = data?.pages[0]?.total ?? 0;
 
   if (isPending) {
@@ -94,26 +98,31 @@ export function StudySessionList({
       ) : (
         <div className="space-y-3">
           {sessions.map((session) => {
-            const isInProgress = session.status === 'IN_PROGRESS';
+            const status: SessionStatus = (session.status as SessionStatus) ?? 'COMPLETED';
+
+            const isInProgress = status === 'IN_PROGRESS';
             const progressPercent = Math.min(
               100,
-              Math.round((session.completedWordCount / Math.max(1, session.targetWordCount)) * 100),
+              Math.round(
+                ((session.completedWordCount ?? 0) / Math.max(1, session.targetWordCount ?? 1)) *
+                  100,
+              ),
             );
 
             return (
-              <Card key={session.id} className="hover:border-border/80 transition-colors">
+              <Card key={session.sessionId} className="hover:border-border/80 transition-colors">
                 <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 flex-1 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge
-                        className={cn('border font-medium', SESSION_STATUS_BADGE[session.status])}
+                        className={cn('border font-medium', SESSION_STATUS_BADGE[status])}
                         variant="outline"
                       >
-                        {SESSION_STATUS_LABEL[session.status]}
+                        {SESSION_STATUS_LABEL[status]}
                       </Badge>
                       <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
                         <Calendar className="size-3.5 shrink-0" />
-                        Tạo lúc: {formatDateTime(session.createdAt)}
+                        Tạo lúc: {formatDateTime(session.createdAt ?? '')}
                       </span>
                     </div>
 
@@ -134,14 +143,14 @@ export function StudySessionList({
                         <span>
                           Tạm dừng lần cuối:{' '}
                           <strong className="text-foreground font-medium">
-                            {formatDateTime(session.pausedAt)}
+                            {formatDateTime(session.pausedAt ?? '')}
                           </strong>
                         </span>
                       ) : (
                         <span>
                           Hoàn thành lúc:{' '}
                           <strong className="text-foreground font-medium">
-                            {formatDateTime(session.completedAt)}
+                            {formatDateTime(session.completedAt ?? '')}
                           </strong>
                         </span>
                       )}
