@@ -104,8 +104,14 @@ public class InitQuestionAttemptsService implements InitQuestionAttemptsUseCase 
             })
             .toList();
         sessionWords = sessionWordRepository.saveAll(sessionWords);
+        Instant updatedAt = Instant.now();
         session.setActualSize(sessionWords.size());
-        session.setUpdatedAt(Instant.now());
+        session.setUpdatedAt(updatedAt);
+        selectedEntries.forEach((entry) -> {
+            entry.setReady(false);
+            entry.setUpdatedAt(updatedAt);
+        });
+        notebookVocabBankRepository.saveAll(selectedEntries);
         List<UUID> notebookEntryIds = sessionWords
             .stream()
             .map((sessionWord) -> sessionWord.getNotebookEntry().getId())
