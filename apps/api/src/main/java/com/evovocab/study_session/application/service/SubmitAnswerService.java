@@ -178,6 +178,7 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
             return;
         }
 
+        int nextQueueOrder = questionAttemptRepository.findMaxQueueOrderBySessionId(session.getId()) + 1;
         session.setActualSize(session.getActualSize() + 1);
         sessionWord.setChainStatus(CHAIN_INCOMPLETE);
         sessionWord.setFirstTryCorrect(false);
@@ -191,7 +192,7 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
             notebookEntry.setCurrentLevel(currentLevel - 1);
         }
 
-        QuestionAttemptEntity retry = createRetryAttempt(attempt, session.getActualSize(), pAfter);
+        QuestionAttemptEntity retry = createRetryAttempt(attempt, nextQueueOrder, pAfter);
         QuestionAttemptEntity savedRetry = questionAttemptRepository.save(retry);
         attempt.setDowngradesTo(savedRetry);
     }
@@ -206,7 +207,7 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
         notebookEntry.setUpdatedAt(now);
     }
 
-    private QuestionAttemptEntity createRetryAttempt(QuestionAttemptEntity attempt, int actualSize, BigDecimal pAfter) {
+    private QuestionAttemptEntity createRetryAttempt(QuestionAttemptEntity attempt, int queueOrder, BigDecimal pAfter) {
         QuestionAttemptEntity retry = new QuestionAttemptEntity();
         retry.setId(UUID.randomUUID());
         retry.setSessionWord(attempt.getSessionWord());
@@ -219,7 +220,7 @@ public class SubmitAnswerService implements SubmitAnswerUseCase {
         retry.setDistractor(distractors);
         retry.setAttemptNumber(2);
         retry.setHintMask(attempt.getHintMask());
-        retry.setQueueOrder(actualSize);
+        retry.setQueueOrder(queueOrder);
         retry.setPBefore(pAfter);
         retry.setPAfter(pAfter);
         return retry;

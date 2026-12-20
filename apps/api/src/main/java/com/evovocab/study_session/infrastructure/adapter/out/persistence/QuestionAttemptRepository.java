@@ -44,4 +44,13 @@ public interface QuestionAttemptRepository extends JpaRepository<QuestionAttempt
         """
     )
     List<QuestionAttemptEntity> findUnansweredBySessionId(@Param("sessionId") UUID sessionId);
+
+    @Query(
+        """
+        SELECT COALESCE(MAX(attempt.queueOrder), -1)
+        FROM QuestionAttemptEntity attempt
+        WHERE attempt.sessionWord.studySession.id = :sessionId
+        """
+    )
+    int findMaxQueueOrderBySessionId(@Param("sessionId") UUID sessionId);
 }
