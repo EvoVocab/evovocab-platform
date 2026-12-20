@@ -1,3 +1,50 @@
+## 0.5.0 (2026-12-20)
+
+### 🚀 Features
+
+- **api:** [EVOVOCAB-14] create rest controller and validation for api creating account ([#19](https://github.com/EvoVocab/evovocab-platform/pull/19))
+- **api:** [EVOVOCAB-16] integrate api to register page ([#25](https://github.com/EvoVocab/evovocab-platform/pull/25))
+- **api:** add api for public searching vocabularies ([#29](https://github.com/EvoVocab/evovocab-platform/pull/29))
+- **api:** add filder authentication for handle validate jwt ([9265dcb](https://github.com/EvoVocab/evovocab-platform/commit/9265dcb))
+- **api:** build api get info user basic and add auth beaser token for swagger ([3542d5e](https://github.com/EvoVocab/evovocab-platform/commit/3542d5e))
+- **api:** write api for notebook management ([#43](https://github.com/EvoVocab/evovocab-platform/pull/43))
+- **api:** write api study session management ([#48](https://github.com/EvoVocab/evovocab-platform/pull/48))
+- **ui:** add infinite scroll hook for infinite scrolling functionality ([e250006](https://github.com/EvoVocab/evovocab-platform/commit/e250006))
+- **web:** Thiết kế giao diện đăng ký bằng biểu mẫu ([c9e9803](https://github.com/EvoVocab/evovocab-platform/commit/c9e9803))
+- **web:** sử dụng sheet menu dành cho thiết bị mobile ([8eb0747](https://github.com/EvoVocab/evovocab-platform/commit/8eb0747))
+- **web:** completed build ui for search vocab ([c80c3d2](https://github.com/EvoVocab/evovocab-platform/commit/c80c3d2))
+- **web:** integrate three vocab apis to web ([#31](https://github.com/EvoVocab/evovocab-platform/pull/31))
+- **web:** build login ui ([d5e7dc7](https://github.com/EvoVocab/evovocab-platform/commit/d5e7dc7))
+- **web:** build layout dashboard basic ([a9f3361](https://github.com/EvoVocab/evovocab-platform/commit/a9f3361))
+- **web:** chỉnh lại cho nav trên header chuyển sang chế độ menu ở màn tablet ([59673a2](https://github.com/EvoVocab/evovocab-platform/commit/59673a2))
+- **web:** sử dụng component goback thay vì link ([bb14ffb](https://github.com/EvoVocab/evovocab-platform/commit/bb14ffb))
+- **web:** thêm giao diện vocab lookup để sử lý tra cứu cho dashboard ([3938828](https://github.com/EvoVocab/evovocab-platform/commit/3938828))
+- **web:** write api for login ([86fe0be](https://github.com/EvoVocab/evovocab-platform/commit/86fe0be))
+- **web:** build ui and render ui with fake data ([954610e](https://github.com/EvoVocab/evovocab-platform/commit/954610e))
+- **web:** intergration api login ([150c9d5](https://github.com/EvoVocab/evovocab-platform/commit/150c9d5))
+- **web:** intergration api get info user and handle logout ([93300f9](https://github.com/EvoVocab/evovocab-platform/commit/93300f9))
+- **web:** guard route while logged in or logged out ([e2e0618](https://github.com/EvoVocab/evovocab-platform/commit/e2e0618))
+- **web:** navigate to the route to login after registering successfully ([4776a87](https://github.com/EvoVocab/evovocab-platform/commit/4776a87))
+- **web:** integration api for notebook management ([8055648](https://github.com/EvoVocab/evovocab-platform/commit/8055648))
+- **web:** build all ui for feature session study ([2856d00](https://github.com/EvoVocab/evovocab-platform/commit/2856d00))
+- **web:** build all ui for feature session study ([3ea302f](https://github.com/EvoVocab/evovocab-platform/commit/3ea302f))
+- **web:** modify notebook handle ready word for study session ([4e6336a](https://github.com/EvoVocab/evovocab-platform/commit/4e6336a))
+- **web:** modify ui fit with type api ([97ed01e](https://github.com/EvoVocab/evovocab-platform/commit/97ed01e))
+- **web:** intergation api for session study managment ([b02ffd8](https://github.com/EvoVocab/evovocab-platform/commit/b02ffd8))
+- **web:** change condition for refresh data ([384cf76](https://github.com/EvoVocab/evovocab-platform/commit/384cf76))
+- **web:** handle pause session study while user leave site ([8f94673](https://github.com/EvoVocab/evovocab-platform/commit/8f94673))
+- **web:** handle action is pending ([0c3aa28](https://github.com/EvoVocab/evovocab-platform/commit/0c3aa28))
+
+### 🩹 Fixes
+
+- **ui:** khắc phục nhấp vào button mà link không được kích hoạt ([944e563](https://github.com/EvoVocab/evovocab-platform/commit/944e563))
+
+### ❤️ Thank You
+
+- Huỳnh Nam Kha
+- osamuharu
+- Van Manh Phan @VanManhPhan
+
 ## 0.4.1 (2026-12-07)
 
 ### 🩹 Fixes
