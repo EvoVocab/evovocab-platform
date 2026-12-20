@@ -20,7 +20,7 @@ function SessionStudy() {
 
   const [draftFilters, setDraftFilters] = React.useState<Filter>(INITIAL_FILTERS);
   const [appliedFilters, setAppliedFilters] = React.useState<Filter>(INITIAL_FILTERS);
-  const { mutateAsync: initStudySession } = useInitStudySession();
+  const { mutateAsync: initStudySession, isPending } = useInitStudySession();
 
   const [isCreateModalOpen, setIsCreateModalOpen] = React.useState(false);
 
@@ -169,6 +169,7 @@ function SessionStudy() {
       </section>
 
       <CreateStudySessionDialog
+        isLoading={isPending}
         open={isCreateModalOpen}
         onOpenChange={setIsCreateModalOpen}
         onStartSession={handleStartNewSession}

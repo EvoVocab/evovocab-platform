@@ -33,12 +33,14 @@ const INITIAL_WORD_FILTER: Filter = {
 
 interface CreateStudySessionDialogProps {
   open: boolean;
+  isLoading: boolean;
   onOpenChange: (open: boolean) => void;
   onStartSession: (selectedIds: Array<string>) => void;
 }
 
 export function CreateStudySessionDialog({
   open,
+  isLoading,
   onOpenChange,
   onStartSession,
 }: CreateStudySessionDialogProps) {
@@ -145,8 +147,13 @@ export function CreateStudySessionDialog({
     </div>
   );
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (isLoading && !nextOpen) return;
+    onOpenChange(nextOpen);
+  };
+
   return (
-    <Dialog disablePointerDismissal open={open} onOpenChange={onOpenChange}>
+    <Dialog disablePointerDismissal open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-none flex-col gap-4 overflow-hidden p-4 sm:w-full sm:max-w-2xl sm:p-6 lg:max-w-4xl">
         <DialogHeader className="shrink-0 text-left">
           <DialogTitle>Tạo phiên ôn tập</DialogTitle>
@@ -235,6 +242,7 @@ export function CreateStudySessionDialog({
         <DialogFooter className="shrink-0 flex-col-reverse gap-2 sm:flex-row">
           <Button
             className="w-full sm:w-auto"
+            disabled={isLoading}
             type="button"
             variant="outline"
             onClick={() => {
@@ -245,7 +253,7 @@ export function CreateStudySessionDialog({
           </Button>
           <Button
             className="w-full sm:w-auto"
-            disabled={!canStart}
+            disabled={!canStart || isLoading}
             type="button"
             onClick={() => {
               onStartSession(selectedIds);
