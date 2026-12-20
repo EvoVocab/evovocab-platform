@@ -109,5 +109,6 @@ export function useGetNotebookEntries({
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.page + 1 : undefined),
     placeholderData: keepPreviousData,
     staleTime: useFakeApi ? Infinity : 5 * 60 * 1000,
+    refetchOnMount: 'always',
   });
 }

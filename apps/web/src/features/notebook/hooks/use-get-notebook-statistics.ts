@@ -29,5 +29,6 @@ export function useGetNotebookStatistics({ useFakeApi = DEFAULT_USE_FAKE_API }: 
       return fetchRealNotebookStatistics();
     },
     staleTime: useFakeApi ? Infinity : 5 * 60 * 1000,
+    refetchOnMount: 'always',
   });
 }

@@ -40,5 +40,6 @@ export function useGetStudySessionDetail({
     },
     enabled: Boolean(sessionId),
     staleTime: useFakeApi ? Infinity : 5 * 60 * 1000,
+    refetchOnMount: 'always',
   });
 }

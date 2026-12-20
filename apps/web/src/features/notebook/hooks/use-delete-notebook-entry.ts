@@ -20,7 +20,6 @@ function useDeleteNotebookEntry() {
       void Promise.all([
         queryClient.invalidateQueries({ queryKey: ['notebook', 'entries'] }),
         queryClient.invalidateQueries({ queryKey: ['notebook', 'statistics'] }),
-        queryClient.invalidateQueries({ queryKey: ['notebook', 'ready-words'] }),
       ]);
     },
   });
