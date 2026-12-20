@@ -1,10 +1,11 @@
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { DEFAULT_USE_FAKE_API } from '@/utilities';
 import { sleep } from '@evovocab/shared-utils';
-import type { ReadyNotebookWord } from '../type';
-import { MOCK_READY_NOTEBOOK_WORDS } from '../__mock__/session-study-mock';
+import type { ReadyNotebookWord } from '../../session-study/type';
+import { MOCK_READY_NOTEBOOK_WORDS } from '../../session-study/__mock__/session-study-mock';
+import { notebookApi } from '@/features/notebook/api';
 
-export interface ReadyWordFilter {
+export interface Filter {
   keyword: string;
 }
 
@@ -16,7 +17,7 @@ export interface ReadyNotebookWordsPage {
 }
 
 interface UseGetReadyNotebookWordsProps {
-  filter: ReadyWordFilter;
+  filter: Filter;
   pageSize?: number;
   enabled?: boolean;
   useFakeApi?: boolean;
@@ -29,7 +30,7 @@ async function fetchFakeReadyNotebookWords({
   pageParam,
   pageSize,
 }: {
-  filter: ReadyWordFilter;
+  filter: Filter;
   pageParam: number;
   pageSize: number;
 }): Promise<ReadyNotebookWordsPage> {
@@ -40,7 +41,9 @@ async function fetchFakeReadyNotebookWords({
     if (!item.isReady) return false;
     if (
       keyword &&
+      item.word &&
       !item.word.toLowerCase().includes(keyword) &&
+      item.meaningVi &&
       !item.meaningVi.toLowerCase().includes(keyword)
     ) {
       return false;
@@ -59,6 +62,29 @@ async function fetchFakeReadyNotebookWords({
   };
 }
 
+async function fetchRealReadyNotebookWords({
+  filter,
+  pageParam,
+  pageSize,
+}: {
+  filter: Filter;
+  pageParam: number;
+  pageSize: number;
+}): Promise<ReadyNotebookWordsPage> {
+  const response = await notebookApi.getReadyEntries(
+    pageParam,
+    pageSize,
+    filter.keyword === '' ? undefined : filter.keyword,
+  );
+
+  return {
+    items: response.data.data?.items ?? [],
+    page: pageParam,
+    hasNext: response.data.data?.hasNext ?? false,
+    total: response.data.data?.total ?? 0,
+  };
+}
+
 export function useGetReadyNotebookWords({
   filter,
   pageSize = DEFAULT_PAGE_SIZE,
@@ -66,15 +92,14 @@ export function useGetReadyNotebookWords({
   useFakeApi = DEFAULT_USE_FAKE_API,
 }: UseGetReadyNotebookWordsProps) {
   return useInfiniteQuery({
-    queryKey: ['session-study', 'ready-words', filter, pageSize, useFakeApi ? 'fake' : 'api'],
+    queryKey: ['notebook', 'ready-words', filter, pageSize, useFakeApi ? 'fake' : 'api'],
     initialPageParam: 0,
-    queryFn: async ({ pageParam, signal }) => {
+    queryFn: async ({ pageParam }) => {
       if (useFakeApi) {
         return fetchFakeReadyNotebookWords({ filter, pageParam, pageSize });
       }
 
-      void signal;
-      throw new Error('Chưa tích hợp API thật cho danh sách từ sẵn sàng');
+      return fetchRealReadyNotebookWords({ filter, pageParam, pageSize });
     },
     getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.page + 1 : undefined),
     placeholderData: keepPreviousData,

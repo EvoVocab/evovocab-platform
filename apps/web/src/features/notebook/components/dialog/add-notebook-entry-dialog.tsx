@@ -30,7 +30,13 @@ interface AddNotebookEntryProps {
   onSave?: (id: VocabBankItem['id']) => Promise<void> | void;
 }
 
-function AddNotebookEntry({ open, pageSize, onOpenChange, onSave }: AddNotebookEntryProps) {
+function AddNotebookEntry({
+  open,
+  pageSize,
+  isSaving,
+  onOpenChange,
+  onSave,
+}: AddNotebookEntryProps) {
   const [draftKeyword, setDraftKeyword] = React.useState('');
   const [draftCefr, setDraftCefr] = React.useState<Array<CefrLevel>>([]);
 
@@ -101,10 +107,12 @@ function AddNotebookEntry({ open, pageSize, onOpenChange, onSave }: AddNotebookE
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
-              <Button type="button" variant="outline" onClick={handleReset}>
+              <Button disabled={isSaving} type="button" variant="outline" onClick={handleReset}>
                 Đặt lại
               </Button>
-              <Button type="submit">Tìm kiếm</Button>
+              <Button disabled={isSaving} type="submit">
+                Tìm kiếm
+              </Button>
             </div>
           </div>
 
@@ -128,6 +136,7 @@ function AddNotebookEntry({ open, pageSize, onOpenChange, onSave }: AddNotebookE
         <DialogFooter className="shrink-0">
           <Button
             className="w-full sm:w-auto"
+            disabled={isSaving}
             type="button"
             onClick={() => {
               onOpenChange(false);

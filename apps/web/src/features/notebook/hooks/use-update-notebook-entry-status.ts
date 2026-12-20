@@ -17,7 +17,10 @@ function useUpdateNotebookEntryStatus() {
       return response.data;
     },
     onSuccess: () => {
-      void Promise.all([queryClient.invalidateQueries({ queryKey: ['notebook', 'entries'] })]);
+      void Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['notebook', 'entries'] }),
+        queryClient.invalidateQueries({ queryKey: ['notebook', 'ready-words'] }),
+      ]);
     },
   });
 }

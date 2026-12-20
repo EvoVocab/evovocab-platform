@@ -1,9 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { NotebookControllerApiFactory } from '@evovocab/shared-api';
-import { config } from '@/config/api-config';
 import type { VocabBankItem } from '../type';
-
-const notebookApi = NotebookControllerApiFactory(config);
+import { notebookApi } from '../api';
 
 function useAddNotebookVocabBank() {
   const queryClient = useQueryClient();
@@ -26,6 +23,7 @@ function useAddNotebookVocabBank() {
         queryClient.invalidateQueries({ queryKey: ['notebook', 'vocab-bank'] }),
         queryClient.invalidateQueries({ queryKey: ['notebook', 'entries'] }),
         queryClient.invalidateQueries({ queryKey: ['notebook', 'statistics'] }),
+        queryClient.invalidateQueries({ queryKey: ['notebook', 'ready-words'] }),
       ]);
     },
   });

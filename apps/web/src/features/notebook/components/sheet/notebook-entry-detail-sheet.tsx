@@ -13,6 +13,7 @@ import type { NotebookEntryItem, NotebookEntryStatus } from '../../type';
 import { STATUS_BADGE_CLASS, STATUS_LABEL } from '../../__mock__/notebook-mock';
 import { speakText } from '@/features/vocab/utilities';
 import { CalendarClock, Trophy, Volume2 } from 'lucide-react';
+import { formatDueAt } from '../../utilities';
 
 function NotebookEntryDetailSheet({
   entry,
@@ -160,7 +161,7 @@ function NotebookEntryDetailSheet({
                   <CalendarClock className="size-3 shrink-0" /> Đến hạn
                 </div>
                 <div className="mt-0.5 text-xs font-semibold sm:text-sm">
-                  {entry.dueAt ? new Date(entry.dueAt).toLocaleDateString('vi-VN') : '—'}
+                  {formatDueAt(entry.dueAt)}
                 </div>
               </div>
             </div>

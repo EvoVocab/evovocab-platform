@@ -44,7 +44,7 @@ const INITIAL_FILTERS: Filter = {
 function Notebook() {
   const { data: stats, isPending: isStatsPending } = useGetNotebookStatistics({});
   const chartData = stats?.levels ?? [];
-  const { mutateAsync: addNotebookVocabBank } = useAddNotebookVocabBank();
+  const { mutateAsync: addNotebookVocabBank, isPending: isAddLoading } = useAddNotebookVocabBank();
   const { mutateAsync: deleteNotebookEntry, isPending: isDeleteLoading } = useDeleteNotebookEntry();
   const { mutateAsync: editNotebookEntry } = useUpdateNotebookEntryStatus();
 
@@ -327,6 +327,7 @@ function Notebook() {
       </section>
 
       <AddNotebookEntry
+        isSaving={isAddLoading}
         open={isAddModalOpen}
         onOpenChange={setIsAddModalOpen}
         onSave={handleSaveWordFromBank}
