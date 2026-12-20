@@ -1,6 +1,6 @@
 package com.evovocab.test.vocab;
 
-import com.evovocab.shared.dto.responses.ApiResponseDto;
+import com.evovocab.shared.dto.responses.ApiResponse;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,20 +15,20 @@ public class VocabularyController {
     private final VocabularyService service;
 
     @GetMapping("/v1/vocabs/search")
-    public ApiResponseDto<List<Vocabulary>> search(
+    public ApiResponse<List<Vocabulary>> search(
         @RequestParam String keyword,
         @RequestParam(required = false) Integer limit
     ) {
-        return ApiResponseDto.success(service.search(keyword, limit));
+        return ApiResponse.success(service.search(keyword, limit));
     }
 
     @GetMapping("/v1/vocabs/{id}")
-    public ApiResponseDto<Vocabulary> findById(@PathVariable Integer id) {
-        return ApiResponseDto.success(service.findDetailedVocabularyById(id));
+    public ApiResponse<Vocabulary> findById(@PathVariable Integer id) {
+        return ApiResponse.success(service.findDetailedVocabularyById(id));
     }
 
     @GetMapping("/v1/vocabs/members/{id}")
-    public ApiResponseDto<List<Vocabulary>> findWordFamily(@PathVariable("id") Integer vocabularyId) {
-        return ApiResponseDto.success(service.findAllFamilyMemebers(vocabularyId));
+    public ApiResponse<List<Vocabulary>> findWordFamily(@PathVariable("id") Integer vocabularyId) {
+        return ApiResponse.success(service.findAllFamilyMemebers(vocabularyId));
     }
 }

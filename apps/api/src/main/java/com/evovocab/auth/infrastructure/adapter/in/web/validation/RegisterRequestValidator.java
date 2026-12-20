@@ -1,6 +1,7 @@
 package com.evovocab.auth.infrastructure.adapter.in.web.validation;
 
-import com.evovocab.auth.infrastructure.adapter.in.web.dto.RegisterRequest;
+import com.evovocab.auth.infrastructure.adapter.in.web.annotations.ValidRegisterRequest;
+import com.evovocab.auth.infrastructure.adapter.in.web.dto.requests.RegisterRequest;
 import com.evovocab.shared.utils.ConstraintValidatorUtils;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

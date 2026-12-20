@@ -9,7 +9,7 @@ All URIs are relative to *http://localhost:5000/api*
 |[**search**](#search) | **GET** /v1/vocabs/search | |
 
 # **findById**
-> ApiResponseDtoVocabulary findById()
+> ApiResponseVocabulary findById()
 
 
 ### Example
@@ -39,7 +39,7 @@ const { status, data } = await apiInstance.findById(
 
 ### Return type
 
-**ApiResponseDtoVocabulary**
+**ApiResponseVocabulary**
 
 ### Authorization
 
@@ -59,7 +59,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **findWordFamily**
-> ApiResponseDtoListVocabulary findWordFamily()
+> ApiResponseListVocabulary findWordFamily()
 
 
 ### Example
@@ -89,7 +89,7 @@ const { status, data } = await apiInstance.findWordFamily(
 
 ### Return type
 
-**ApiResponseDtoListVocabulary**
+**ApiResponseListVocabulary**
 
 ### Authorization
 
@@ -109,7 +109,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **search**
-> ApiResponseDtoListVocabulary search()
+> ApiResponseListVocabulary search()
 
 
 ### Example
@@ -142,7 +142,7 @@ const { status, data } = await apiInstance.search(
 
 ### Return type
 
-**ApiResponseDtoListVocabulary**
+**ApiResponseListVocabulary**
 
 ### Authorization
 

@@ -14,6 +14,7 @@ const VPS_SSH_KEY_PATH = resolvePath(process.env.VPS_SSH_KEY_PATH);
 const GH_TOKEN_PATH = resolvePath(process.env.GH_TOKEN_PATH);
 const WEB_ENV_PATH = resolvePath(process.env.WEB_ENV_PATH);
 const API_ENV_PATH = resolvePath(process.env.API_ENV_PATH);
+const REPO_ENV_PATH = resolvePath(process.env.REPO_ENV_PATH);
 
 if (!VPS_HOST) {
   console.error('❌ VPS_HOST không được để trống! Vui lòng cấu hình trong file .env');
@@ -70,6 +71,14 @@ if (fs.existsSync(API_ENV_PATH)) {
   console.log(`✅ Đã cập nhật: API_ENV_FILE (${API_ENV_PATH})`);
 } else {
   console.log(`⚠️ Không tìm thấy ${API_ENV_PATH}, bỏ qua API_ENV_FILE`);
+}
+
+if (fs.existsSync(REPO_ENV_PATH)) {
+  const content = fs.readFileSync(REPO_ENV_PATH, 'utf-8');
+  runCmd(`gh secret set REPO_ENV_FILE --repo "${REPO}"`, content);
+  console.log(`✅ Đã cập nhật: REPO_ENV_FILE (${REPO_ENV_PATH})`);
+} else {
+  console.log(`⚠️ Không tìm thấy ${REPO_ENV_PATH}, bỏ qua REPO_ENV_FILE`);
 }
 
 // ĐẨY THÔNG TIN KẾT NỐI VPS

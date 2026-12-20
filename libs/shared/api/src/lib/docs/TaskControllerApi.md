@@ -10,7 +10,7 @@ All URIs are relative to *http://localhost:5000/api*
 |[**update**](#update) | **PUT** /v1/tasks/{id} | |
 
 # **_delete**
-> ApiResponseDtoVoid _delete()
+> ApiResponseVoid _delete()
 
 
 ### Example
@@ -40,7 +40,7 @@ const { status, data } = await apiInstance._delete(
 
 ### Return type
 
-**ApiResponseDtoVoid**
+**ApiResponseVoid**
 
 ### Authorization
 
@@ -60,7 +60,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create**
-> ApiResponseDtoTask create(createTaskRequest)
+> ApiResponseTask create(createTaskRequest)
 
 
 ### Example
@@ -91,7 +91,7 @@ const { status, data } = await apiInstance.create(
 
 ### Return type
 
-**ApiResponseDtoTask**
+**ApiResponseTask**
 
 ### Authorization
 
@@ -112,7 +112,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAll**
-> ApiResponseDtoListTask getAll()
+> ApiResponseListTask getAll()
 
 
 ### Example
@@ -135,7 +135,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**ApiResponseDtoListTask**
+**ApiResponseListTask**
 
 ### Authorization
 
@@ -155,7 +155,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update**
-> ApiResponseDtoTask update(updateTaskRequest)
+> ApiResponseTask update(updateTaskRequest)
 
 
 ### Example
@@ -189,7 +189,7 @@ const { status, data } = await apiInstance.update(
 
 ### Return type
 
-**ApiResponseDtoTask**
+**ApiResponseTask**
 
 ### Authorization
 

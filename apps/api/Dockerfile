@@ -10,6 +10,7 @@ COPY package*.json ./
 RUN npm ci --legacy-peer-deps
 
 COPY . .
+ENV NX_GRADLE_PROJECT_GRAPH_TIMEOUT=600
 RUN npx nx build api
 
 FROM eclipse-temurin:21-jre

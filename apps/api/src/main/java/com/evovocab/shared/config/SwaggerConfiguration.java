@@ -1,8 +1,10 @@
 package com.evovocab.shared.config;
 
-import com.evovocab.shared.dto.responses.ErrorResponseDto;
+import com.evovocab.shared.dto.responses.ErrorResponse;
 import com.evovocab.shared.properties.AppProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
@@ -33,6 +35,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @Configuration
 @RequiredArgsConstructor
+@SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
 public class SwaggerConfiguration {
 
     private final BuildProperties buildProperties;
@@ -83,7 +86,7 @@ public class SwaggerConfiguration {
                     continue;
                 }
 
-                ErrorResponseDto example = ErrorResponseDto.builder()
+                ErrorResponse example = ErrorResponse.builder()
                     .type("about:blank")
                     .title("Unprocessable Entity")
                     .status(422)
@@ -94,7 +97,7 @@ public class SwaggerConfiguration {
                     .build();
 
                 MediaType mediaType = new MediaType()
-                    .schema(new Schema<>().$ref("#/components/schemas/ErrorResponseDto"))
+                    .schema(new Schema<>().$ref("#/components/schemas/ErrorResponse"))
                     .example(MAPPER.valueToTree(example));
 
                 operation

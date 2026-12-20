@@ -9,7 +9,7 @@ import {
   cn,
 } from '@evovocab/ui';
 import { useGetVocab } from '@/features/vocab/hooks/use-get-vocab';
-import { Link, useParams } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -24,6 +24,8 @@ import { useState } from 'react';
 import type { CefrLevel } from '@/features/vocab/type';
 import { toast } from 'sonner';
 import { useRelatedVocabs } from '@/features/vocab/hooks/use-related-vocabs';
+import { speakText } from '@/features/vocab/utilities';
+import { GoBack } from '@/components/go-back';
 
 const CEFR_BADGE_STYLES: Record<CefrLevel, string> = {
   A1: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',
@@ -34,18 +36,12 @@ const CEFR_BADGE_STYLES: Record<CefrLevel, string> = {
   C2: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/20',
 };
 
-function speakText(text: string, lang: 'en-GB' | 'en-US') {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang;
-  utterance.rate = 0.95;
-  window.speechSynthesis.speak(utterance);
+interface VocabDetailProps {
+  vocabId: number;
 }
 
-function VocabDetail() {
-  const { id } = useParams({ from: '/_main/vocab/$id/' });
-  const { data: vocab } = useGetVocab({ id: Number(id) });
+function VocabDetail({ vocabId }: VocabDetailProps) {
+  const { data: vocab } = useGetVocab({ id: vocabId });
   const { data: relatedVocabs = [] } = useRelatedVocabs({ currentVocab: vocab });
   const [copied, setCopied] = useState(false);
 
@@ -64,8 +60,8 @@ function VocabDetail() {
     return (
       <div className="col-span-full mx-auto flex w-full max-w-3xl flex-col items-center justify-center gap-4 py-16 text-center">
         <p className="text-muted-foreground text-base">
-          Không tìm thấy từ vựng với mã <span className="text-foreground font-semibold">#{id}</span>
-          .
+          Không tìm thấy từ vựng với mã{' '}
+          <span className="text-foreground font-semibold">#{vocabId}</span>.
         </p>
         <Link className={buttonVariants({ variant: 'link' })} to="/">
           <ArrowLeft className="mr-2 size-4" />
@@ -79,11 +75,7 @@ function VocabDetail() {
     <div className="col-span-full mx-auto w-full max-w-3xl space-y-6 py-6 sm:space-y-8 sm:py-10">
       <div className="space-y-4 sm:space-y-6">
         <div className="flex items-center justify-between gap-2">
-          <Link className={cn(buttonVariants({ size: 'sm', variant: 'link' }), '-ml-2.5')} to="/">
-            <ArrowLeft className="mr-1.5 size-4" />
-            Quay lại
-          </Link>
-
+          <GoBack />
           <span className="text-muted-foreground font-mono text-xs">ID #{vocab.id}</span>
         </div>
 
@@ -289,4 +281,4 @@ function VocabDetail() {
   );
 }
 
-export { VocabDetail };
+export default VocabDetail;

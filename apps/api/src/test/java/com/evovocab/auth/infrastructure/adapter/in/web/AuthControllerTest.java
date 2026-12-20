@@ -10,9 +10,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.evovocab.auth.application.port.in.LoginUseCase;
 import com.evovocab.auth.application.port.in.RegisterByEmailCommand;
 import com.evovocab.auth.application.port.in.RegisterUseCase;
-import com.evovocab.auth.infrastructure.adapter.in.web.dto.RegisterRequest;
+import com.evovocab.auth.infrastructure.adapter.in.web.dto.requests.RegisterRequest;
 import com.evovocab.user.domain.exception.EmailAlreadyExistsException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.stream.Stream;
@@ -43,6 +44,9 @@ public class AuthControllerTest {
 
     @MockitoBean
     private RegisterUseCase registerUseCase;
+
+    @MockitoBean
+    private LoginUseCase loginUseCase;
 
     private ResultActions performRegister(RegisterRequest request) throws Exception {
         return mockMvc.perform(

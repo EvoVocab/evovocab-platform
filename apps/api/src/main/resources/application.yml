@@ -34,7 +34,7 @@ spring doc:
 security:
   cors:
     allowed-origins: ${CLIENT_URL}
-    allowed-methods: GET, POST, PUT, DELETE, OPTIONS
+    allowed-methods: GET, POST, PUT, DELETE, OPTIONS, PATCH
     allowed-headers: "*"
     allow-credentials: true
   public-urls:
@@ -57,3 +57,10 @@ security:
 logging:
   level:
     org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG
+
+integration:
+  n8n:
+    base-url: ${N8N_BASE_URL}
+    webhook-secret: ${N8N_WEBHOOK_SECRET}
+    connection-timeout: ${N8N_CONNECTION_TIMEOUT}
+    read-timeout: ${N8N_READ_TIMEOUT}

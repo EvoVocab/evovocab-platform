@@ -32,6 +32,9 @@
         "args": ["--args=--spring.profiles.active=dev"]
       },
       "configurations": {
+        "test": {
+          "args": ["--args=--spring.profiles.active=test"]
+        },
         "staging": {
           "args": ["--args=--spring.profiles.active=staging"]
         },

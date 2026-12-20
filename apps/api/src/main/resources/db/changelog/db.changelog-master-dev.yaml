@@ -30,3 +30,39 @@ databaseChangeLog:
   - include:
       file: test/20261203-03-create-vocabularies.sql
       relativeToChangelogFile: true
+
+  - include:
+      file: test/20261217-04-drop-user-profiles.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261217-05-create-learner-profiles.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261218-06-create-notebook-entries.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261218-07-create-personalized-examples.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261219-09-create-study-sessions.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261219-10-create-session-words.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261219-11-create-question-formats.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261219-12-create-question-attempts.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: test/20261218-08-seed-demo-user.sql
+      relativeToChangelogFile: true

@@ -61,7 +61,12 @@ dependencies {
 
     // --- Database & Migration ---
     implementation libs.liquibase.core
-    runtimeOnly libs.mysql
+    runtimeOnly (libs.mysql) {
+        // Loại bỏ thư viện protobuf-java khi chưa cần sử dụng
+        // - Giảm kích thước file JAR
+        exclude group: 'com.google.protobuf', module: 'protobuf-java'
+    }
+
 
     implementation libs.mapstruct
     compileOnly libs.lombok
